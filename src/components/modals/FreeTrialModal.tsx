@@ -1,19 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, CheckCircle2, ArrowRight, Send, Loader2 } from 'lucide-react';
+import { X, CheckCircle2, ArrowRight, Send, Loader2, RefreshCw } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { submitToDigitalSystem } from '../../utils/dsApi';
 import { submitToGoogleSheets } from '../../utils/googleSheets';
+import {
+  fetchStudentApplicantBranches,
+  fetchStudentApplicantOptions,
+  submitStudentApplicant,
+  type StudentApplicantBranch,
+} from '../../utils/studentApplicantApi';
 import { SPI_CONFIG } from '../../constants/config';
 import { ASSETS } from '../../constants/assets';
 import { useLanguage } from '../../i18n';
 import {
-  BRANCH_OPTIONS,
   EMPTY_VALUES,
   EXPERIENCE_OPTIONS,
   FIELD_NAMES,
   FIELD_ORDER,
-  PROGRAM_OPTIONS,
-  findCategory,
   normalizePhone,
   todayISO,
   validateForm,
@@ -118,6 +120,14 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [branches, setBranches] = useState<StudentApplicantBranch[]>([]);
+  const [isLoadingBranches, setIsLoadingBranches] = useState(false);
+  const [branchLoadError, setBranchLoadError] = useState(false);
+  const [branchReloadKey, setBranchReloadKey] = useState(0);
+  const [programs, setPrograms] = useState<string[]>([]);
+  const [isLoadingPrograms, setIsLoadingPrograms] = useState(false);
+  const [programLoadError, setProgramLoadError] = useState(false);
+  const [programReloadKey, setProgramReloadKey] = useState(0);
   // Honeypot: a hidden field that people never fill in. Bots that fill every input reveal themselves through it.
   const [honeypot, setHoneypot] = useState('');
   const submittingRef = useRef(false);
@@ -172,11 +182,79 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
     if (isSubmitted) successRef.current?.focus();
   }, [isSubmitted]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    let active = true;
+    setIsLoadingBranches(true);
+    setBranchLoadError(false);
+
+    void fetchStudentApplicantBranches()
+      .then((nextBranches) => {
+        if (!active) return;
+        setBranches(nextBranches);
+        setValues((previous) => nextBranches.some((branch) => branch.endpoint === previous.branch)
+          ? previous
+          : { ...previous, branch: '', programCategory: '' });
+      })
+      .catch(() => {
+        if (!active) return;
+        setBranches([]);
+        setBranchLoadError(true);
+      })
+      .finally(() => {
+        if (active) setIsLoadingBranches(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, branchReloadKey]);
+
+  useEffect(() => {
+    if (!isOpen || !values.branch) {
+      setPrograms([]);
+      setIsLoadingPrograms(false);
+      setProgramLoadError(false);
+      return undefined;
+    }
+
+    let active = true;
+    setPrograms([]);
+    setIsLoadingPrograms(true);
+    setProgramLoadError(false);
+
+    void fetchStudentApplicantOptions(values.branch)
+      .then((options) => {
+        if (!active) return;
+        setPrograms(options.programs);
+        setValues((previous) => options.programs.includes(previous.programCategory)
+          ? previous
+          : { ...previous, programCategory: '' });
+      })
+      .catch(() => {
+        if (active) setProgramLoadError(true);
+      })
+      .finally(() => {
+        if (active) setIsLoadingPrograms(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, values.branch, programReloadKey]);
+
   if (!isOpen) return null;
 
   const setField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  const setBranch = (branch: string) => {
+    setValues((previous) => ({ ...previous, branch, programCategory: '' }));
+    setErrors((previous) => ({ ...previous, branch: undefined, programCategory: undefined }));
+    if (submitError) setSubmitError('');
   };
 
   /** Shared accessibility props for a field: required, invalid state and its message. */
@@ -209,28 +287,28 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
 
     const whatsapp = normalizePhone(values.phone);
     const experienceLabel = EXPERIENCE_OPTIONS.find((o) => o.value === values.programmingExperience)?.label ?? '';
-    const programLabel = findCategory(values.programCategory)?.label ?? '';
-    const branchLabel = BRANCH_OPTIONS.find((o) => o.value === values.branch)?.label ?? '';
+    const programLabel = values.programCategory;
+    const branchLabel = branches.find((branch) => branch.endpoint === values.branch)?.name ?? '';
 
     let ok = false;
     try {
-      const res = await submitToDigitalSystem({
+      await submitStudentApplicant({
         first_name: values.studentName.trim(),
         custom_guardian_full_name: values.parentName.trim(),
         student_mobile_number: whatsapp,
+        student_email_id: null,
         custom_school: values.school.trim(),
         date_of_birth: values.birthDate,
-        custom_coding_status: experienceLabel,
-        program: programLabel,
-        branch: branchLabel,
+        custom_coding_status: values.programmingExperience !== 'never',
+        program: values.programCategory,
+        branch: values.branch,
       });
-      ok = res.success;
+      ok = true;
     } catch {
       ok = false;
     }
 
-    // The DS API does not accept requests from this website yet (no CORS), so the same details go to the
-    // Google Sheet as a backup. Nothing the family entered is lost when the first request fails.
+    // Keep the existing sheet fallback so a temporary API outage does not lose the family's details.
     if (!ok) {
       ok = await submitToGoogleSheets({
         parentName: values.parentName.trim(),
@@ -265,8 +343,8 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
       .replace('{student}', values.studentName || '-')
       .replace('{school}', values.school || '-')
       .replace('{type}', t(isRegistration ? 'reg.badge_register' : 'reg.badge_trial'))
-      .replace('{program}', findCategory(values.programCategory)?.label || '-')
-      .replace('{branch}', BRANCH_OPTIONS.find((b) => b.value === values.branch)?.label || '-');
+      .replace('{program}', values.programCategory || '-')
+      .replace('{branch}', branches.find((branch) => branch.endpoint === values.branch)?.name || '-');
     window.open(`https://wa.me/${SPI_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -466,26 +544,6 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                         ))}
                       </select>
                     </Field>
-                    <Field
-                      label={t('reg.f.program')}
-                      htmlFor="program_category"
-                      error={errors.programCategory && t(errors.programCategory)}
-                      helper={t('reg.h.program')}
-                    >
-                      <select
-                        id="program_category"
-                        name="program_category"
-                        value={values.programCategory}
-                        onChange={(e) => setField('programCategory', e.target.value)}
-                        {...a11y('programCategory', true)}
-                        className={inputClass(!!errors.programCategory)}
-                      >
-                        <option value="">{t('reg.p.program')}</option>
-                        {PROGRAM_OPTIONS.map((o) => (
-                          <option key={o.value} value={o.value}>{o.label}</option>
-                        ))}
-                      </select>
-                    </Field>
                     <Field label={t('reg.f.school')} htmlFor="school" error={errors.school && t(errors.school)}>
                       <input
                         id="school"
@@ -500,19 +558,87 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                       />
                     </Field>
                     <Field label={t('reg.f.branch')} htmlFor="branch" error={errors.branch && t(errors.branch)}>
-                      <select
-                        id="branch"
-                        name="branch"
-                        value={values.branch}
-                        onChange={(e) => setField('branch', e.target.value)}
-                        {...a11y('branch')}
-                        className={inputClass(!!errors.branch)}
-                      >
-                        <option value="">{t('reg.p.branch')}</option>
-                        {BRANCH_OPTIONS.map((o) => (
-                          <option key={o.value} value={o.value}>{o.label}</option>
-                        ))}
-                      </select>
+                      <>
+                        <select
+                          id="branch"
+                          name="branch"
+                          value={values.branch}
+                          onChange={(e) => setBranch(e.target.value)}
+                          disabled={isLoadingBranches || branchLoadError || branches.length === 0}
+                          aria-busy={isLoadingBranches}
+                          {...a11y('branch')}
+                          className={inputClass(!!errors.branch)}
+                        >
+                          <option value="">
+                            {isLoadingBranches ? t('reg.branch_loading') : t('reg.p.branch')}
+                          </option>
+                          {branches.map((branch) => (
+                            <option key={branch.endpoint} value={branch.endpoint}>{branch.name}</option>
+                          ))}
+                        </select>
+                        {branchLoadError && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2" role="alert">
+                            <p className="text-xs font-medium text-red-600">{t('reg.branch_error')}</p>
+                            <button
+                              type="button"
+                              onClick={() => setBranchReloadKey((key) => key + 1)}
+                              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#1870FF] px-3 text-xs font-bold text-[#1870FF] hover:bg-blue-50"
+                            >
+                              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                              {t('reg.branch_retry')}
+                            </button>
+                          </div>
+                        )}
+                        {!isLoadingBranches && !branchLoadError && branches.length === 0 && (
+                          <p role="status" className="mt-1.5 text-xs text-slate-500">{t('reg.branch_empty')}</p>
+                        )}
+                      </>
+                    </Field>
+                    <Field
+                      label={t('reg.f.program')}
+                      htmlFor="program_category"
+                      error={errors.programCategory && t(errors.programCategory)}
+                      helper={!programLoadError ? t('reg.h.program') : undefined}
+                    >
+                      <>
+                        <select
+                          id="program_category"
+                          name="program_category"
+                          value={values.programCategory}
+                          onChange={(e) => setField('programCategory', e.target.value)}
+                          disabled={!values.branch || isLoadingPrograms || programLoadError || programs.length === 0}
+                          aria-busy={isLoadingPrograms}
+                          {...a11y('programCategory', !programLoadError)}
+                          className={inputClass(!!errors.programCategory)}
+                        >
+                          <option value="">
+                            {!values.branch
+                              ? t('reg.program_choose_branch')
+                              : isLoadingPrograms
+                                ? t('reg.program_loading')
+                                : t('reg.p.program')}
+                          </option>
+                          {programs.map((program) => (
+                            <option key={program} value={program}>{program}</option>
+                          ))}
+                        </select>
+                        {programLoadError && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2" role="alert">
+                            <p className="text-xs font-medium text-red-600">{t('reg.program_error')}</p>
+                            <button
+                              type="button"
+                              onClick={() => setProgramReloadKey((key) => key + 1)}
+                              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#1870FF] px-3 text-xs font-bold text-[#1870FF] hover:bg-blue-50"
+                            >
+                              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                              {t('reg.branch_retry')}
+                            </button>
+                          </div>
+                        )}
+                        {!isLoadingPrograms && !programLoadError && values.branch && programs.length === 0 && (
+                          <p role="status" className="mt-1.5 text-xs text-slate-500">{t('reg.program_empty')}</p>
+                        )}
+                      </>
                     </Field>
                   </div>
 
@@ -563,6 +689,15 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                   <button
                     type="submit"
                     aria-busy={isSubmitting}
+                    disabled={
+                      isSubmitting
+                      || isLoadingBranches
+                      || branchLoadError
+                      || branches.length === 0
+                      || isLoadingPrograms
+                      || programLoadError
+                      || programs.length === 0
+                    }
                     className="w-full h-[52px] px-4 bg-[#1870FF] hover:bg-[#1059D4] text-white font-bold text-[15px] rounded-xl shadow-[0_12px_24px_-12px_rgba(24,112,255,0.8)] transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}

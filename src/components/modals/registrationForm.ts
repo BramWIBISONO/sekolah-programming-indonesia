@@ -1,5 +1,3 @@
-import { SPI_LOCATIONS } from '../../data/locations';
-
 export interface FormValues {
   parentName: string;
   studentName: string;
@@ -49,17 +47,6 @@ export const EXPERIENCE_OPTIONS = [
   { label: 'Pernah Belajar', value: 'previously_learned' },
   { label: 'Sedang Belajar', value: 'currently_learning' },
 ];
-
-export const PROGRAM_OPTIONS = [
-  { label: 'Focus', value: 'focus' },
-  { label: 'Partner', value: 'partner' },
-  { label: 'School', value: 'school' },
-];
-
-export const findCategory = (value: string) => PROGRAM_OPTIONS.find((o) => o.value === value);
-
-// Active SPI branches (same list as src/components/common/IndonesiaMap.tsx activeLocations)
-export const BRANCH_OPTIONS = SPI_LOCATIONS.map((loc) => ({ label: loc.branchLabel, value: loc.branchValue }));
 
 /** Returns the number in 62xxxxxxxxxx form, or '' when it is not a valid Indonesian mobile number. */
 export const normalizePhone = (raw: string): string => {

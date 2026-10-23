@@ -1,14 +1,19 @@
 # Kontrak API Class Registration → SPI_API
 
-`ClassRegistrationSection.tsx` mengirim data melalui `src/utils/studentApplicantApi.ts`.
+`ClassRegistrationSection.tsx` dan `FreeTrialModal.tsx` mengirim data melalui
+`src/utils/studentApplicantApi.ts`.
 
-- **Base URL:** env `VITE_SPI_API_BASE_URL`, contoh lokal `http://localhost:8000/api/v1`. Nilai ini wajib diatur saat build production.
+- **Base URL:** env `VITE_SPI_API_BASE_URL`, contoh lokal `http://localhost:8000/api/v1`. Fallback production adalah `https://api.spidigitalsystem.com/api/v1`.
 - **Daftar cabang:** `GET {baseUrl}/guest/branches?paginate=false`
 - **Pilihan cabang:** `GET {baseUrl}/guest/student-applicant-options?branch={endpoint}` untuk mengambil nama dokumen `Program` dan `Academic Year` aktif dari Frappe.
 - **Pendaftaran:** `POST {baseUrl}/student-applicant`
 - **Headers:** `Content-Type: application/json` dan `Accept: application/json`
 - **Sukses:** hanya HTTP 2xx yang menampilkan status berhasil.
 - **Validasi gagal:** HTTP 422 dipetakan kembali ke field form.
+
+Endpoint lama `https://spidigitalsystem.com/api/register` tidak digunakan. Host
+tersebut melayani frontend Digital System dan menolak request `OPTIONS`/`POST`
+dengan status 405; API Laravel berada di subdomain `api.spidigitalsystem.com`.
 
 ## Body
 
