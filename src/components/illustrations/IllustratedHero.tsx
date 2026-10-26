@@ -79,6 +79,10 @@ interface IllustratedHeroProps {
   bottomFill?: string;
   /** Custom artwork (e.g. a photo collage) shown on the tilting card instead of `art`. */
   artSlot?: React.ReactNode;
+  /** Draws artSlot without the white card, so 3D art blends into the scene. */
+  bareArt?: boolean;
+  /** Hides the floating decorations and mascot, for artwork that already carries its own graphics. */
+  quiet?: boolean;
   /** Extra content under the highlights (e.g. a contact note). */
   footnote?: React.ReactNode;
 }
@@ -91,7 +95,7 @@ interface IllustratedHeroProps {
  */
 export const IllustratedHero: React.FC<IllustratedHeroProps> = ({
   variant, eyebrow, title, lead, description, art, artAlt, primary, secondary, onBack, backLabel,
-  badges = [], highlights = [], bottomFill = '#FFFFFF', artSlot, footnote, artAspect = '4 / 3',
+  badges = [], highlights = [], bottomFill = '#FFFFFF', artSlot, bareArt = false, quiet = false, footnote, artAspect = '4 / 3',
 }) => {
   const reduce = !!useReducedMotion();
   const sceneRef = useRef<HTMLElement>(null);
@@ -251,9 +255,9 @@ export const IllustratedHero: React.FC<IllustratedHeroProps> = ({
               ))}
             </svg>
 
-            <Layer className="-left-5 -top-10 w-24 sm:-left-12 sm:-top-14 sm:w-36 z-20" depth={18} i={2} reduce={reduce}><TopLeft className="w-full" /></Layer>
-            <Layer className="-right-3 -top-12 w-14 sm:-right-8 sm:-top-16 sm:w-24 z-20" depth={28} i={3} reduce={reduce}><TopRight className="w-full rotate-[18deg]" /></Layer>
-            <Layer className="-left-6 -bottom-8 w-24 sm:-left-14 sm:-bottom-10 sm:w-36 z-20" depth={12} i={4} reduce={reduce}><BottomLeft className="w-full" /></Layer>
+            {!quiet && <Layer className="-left-5 -top-10 w-24 sm:-left-12 sm:-top-14 sm:w-36 z-20" depth={18} i={2} reduce={reduce}><TopLeft className="w-full" /></Layer>}
+            {!quiet && <Layer className="-right-3 -top-12 w-14 sm:-right-8 sm:-top-16 sm:w-24 z-20" depth={28} i={3} reduce={reduce}><TopRight className="w-full rotate-[18deg]" /></Layer>}
+            {!quiet && <Layer className="-left-6 -bottom-8 w-24 sm:-left-14 sm:-bottom-10 sm:w-36 z-20" depth={12} i={4} reduce={reduce}><BottomLeft className="w-full" /></Layer>}
 
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -263,17 +267,17 @@ export const IllustratedHero: React.FC<IllustratedHeroProps> = ({
             >
               {/* tilts toward the pointer on desktop (uses the same --px/--py as the parallax) */}
               <div
-                className="relative rounded-[28px] p-1.5 sm:p-2 bg-white shadow-[0_40px_80px_-40px_rgba(4,26,90,0.7)]"
+                className={`relative rounded-[28px] ${bareArt ? '' : 'p-1.5 sm:p-2 bg-white shadow-[0_40px_80px_-40px_rgba(4,26,90,0.7)]'}`}
                 style={{
                   transform: 'rotateY(calc(var(--px, 0) * 6deg)) rotateX(calc(var(--py, 0) * -5deg))',
                   transition: 'transform 0.3s ease-out',
                   transformStyle: 'preserve-3d',
                 }}
               >
-                <div className="relative overflow-hidden rounded-[22px]">
+                <div className={bareArt ? 'relative' : 'relative overflow-hidden rounded-[22px]'}>
                   {artSlot ?? (art ? <img src={art} alt={artAlt ?? ''} className="w-full object-cover" style={{ aspectRatio: artAspect }} decoding="async" /> : null)}
                   {/* glossy sheen that slides with the pointer */}
-                  <span
+                  {!bareArt && <span
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background: 'linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.28) 48%, transparent 62%)',
@@ -281,7 +285,7 @@ export const IllustratedHero: React.FC<IllustratedHeroProps> = ({
                       transition: 'transform 0.3s ease-out',
                     }}
                     aria-hidden="true"
-                  />
+                  />}
                 </div>
                 {badges.map((b, i) => (
                   <span
@@ -300,9 +304,11 @@ export const IllustratedHero: React.FC<IllustratedHeroProps> = ({
               </div>
             </motion.div>
 
-            <Layer className="-right-4 -bottom-10 w-20 sm:-right-10 sm:-bottom-12 sm:w-32 z-20" depth={8} i={5} reduce={reduce}>
-              <img src={ASSETS.brand.pandaMascot} alt="" className="w-full drop-shadow-[0_18px_24px_rgba(4,26,90,0.35)]" />
-            </Layer>
+            {!quiet && (
+              <Layer className="-right-4 -bottom-10 w-20 sm:-right-10 sm:-bottom-12 sm:w-32 z-20" depth={8} i={5} reduce={reduce}>
+                <img src={ASSETS.brand.pandaMascot} alt="" className="w-full drop-shadow-[0_18px_24px_rgba(4,26,90,0.35)]" />
+              </Layer>
+            )}
           </div>
         </div>
       </div>

@@ -80,6 +80,8 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
                   className={`h-full w-full rounded-xl shadow-[0_20px_40px_-20px_rgba(4,26,90,0.7)] ${
                     current.fit === 'cover' ? 'object-cover' : 'object-contain'
                   }`}
+                  // Cropped photos are anchored to the top, so people's heads stay in the frame
+                  style={current.fit === 'cover' ? { objectPosition: '50% 0%' } : undefined}
                   loading="lazy"
                   decoding="async"
                 />
@@ -154,10 +156,11 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
                 src={item.image}
                 alt=""
                 className={`w-full h-full ${item.fit === 'cover' ? 'object-cover' : 'object-contain p-1.5'}`}
+                style={item.fit === 'cover' ? { objectPosition: '50% 0%' } : undefined}
                 loading="lazy"
                 decoding="async"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041A5A]/85 to-transparent p-2.5 pt-6 text-left">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1870FF]/85 to-transparent p-2.5 pt-6 text-left">
                 <span className="block text-[11px] font-black text-white leading-tight line-clamp-2">{item.badge ?? item.title}</span>
               </span>
             </button>

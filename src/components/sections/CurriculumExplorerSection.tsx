@@ -2,8 +2,21 @@ import React, { useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
-import { SpiIcon } from '../illustrations/SpiIcon';
+import { SpotlightLayer, spotlightMove } from '../common/Spotlight';
 import { CURRICULUM, type CurriculumProduct } from '../../data/curriculum';
+import {
+  BuildAIScene,
+  BuildBrainScene,
+  BuildWebScene,
+  ConnectBodyScene,
+  ConnectSystemsScene,
+  CreateExperienceScene,
+  ExploreScene,
+  PathwayFrame,
+  PRESCHOOL_SKILLS,
+  ResearchScene,
+  ThinkPythonScene,
+} from '../program/CorePathwayScenes';
 
 interface CurriculumExplorerSectionProps {
   onNavigate: (path: string) => void;
@@ -11,14 +24,21 @@ interface CurriculumExplorerSectionProps {
 
 const PRODUCTS: CurriculumProduct[] = ['core', 'lab', 'engineering', 'inschool'];
 
-/** Each stage gets its own colour, so the levels read as a progression. Unlisted stages keep the brand blue. */
-const STAGE_ACCENT: Record<string, { text: string; chip: string; border: string }> = {
-  'Early Discovery': { text: 'text-[#D97706]', chip: 'bg-[#FFF4D6] text-[#D97706]', border: 'hover:border-[#D97706]/50' },
-  Foundation: { text: 'text-[#1870FF]', chip: 'bg-[#EAF2FF] text-[#1870FF]', border: 'hover:border-[#1870FF]/50' },
-  Development: { text: 'text-[#059669]', chip: 'bg-[#E3F9EF] text-[#059669]', border: 'hover:border-[#059669]/50' },
-  AI: { text: 'text-[#7C3AED]', chip: 'bg-[#F0E9FF] text-[#7C3AED]', border: 'hover:border-[#7C3AED]/50' },
+/**
+ * Each core item shows its own animated scene, the same scenes as the Foundation and Development pages.
+ * Items without a scene of their own use the generic branching scene.
+ */
+const SCENE_BY_KEY: Record<string, React.FC> = {
+  Preschool: PRESCHOOL_SKILLS[0].Tile,
+  '1.0': BuildBrainScene,
+  '1.1': ConnectBodyScene,
+  '1.2': CreateExperienceScene,
+  '2.0': BuildAIScene,
+  '2.1': ThinkPythonScene,
+  '2.2': BuildWebScene,
+  '2.3': ConnectSystemsScene,
+  '2.4': ResearchScene,
 };
-const DEFAULT_ACCENT = { text: 'text-[#1870FF]', chip: 'bg-[#F1F6FF] text-[#1870FF]', border: 'hover:border-[#1870FF]/40' };
 
 /** "Kurikulum SPI": a tabbed overview of what each product covers, linking to its page. */
 export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps> = ({ onNavigate }) => {
@@ -63,7 +83,7 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
                   onClick={() => setActive(p)}
                   onKeyDown={(e) => onTabKey(e, i)}
                   className={`h-10 px-4 sm:px-5 rounded-xl text-sm font-bold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
-                    selected ? 'bg-[#041A5A] text-white' : 'text-slate-600 hover:text-[#1870FF] hover:bg-[#F4F8FF]'
+                    selected ? 'bg-[#1870FF] text-white' : 'text-slate-600 hover:text-[#1870FF] hover:bg-[#F4F8FF]'
                   }`}
                 >
                   {t(`prog.${p}.short`)}
@@ -85,7 +105,8 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
             >
               {current.items.map((item, i) => {
                 const desc = item.desc?.[lang];
-                const accent = (item.stage && STAGE_ACCENT[item.stage]) || DEFAULT_ACCENT;
+                const Scene = SCENE_BY_KEY[item.code ?? item.name] ?? ExploreScene;
+                const eyebrow = [item.stage, item.code].filter(Boolean).join(' ');
                 return (
                   <motion.li
                     key={item.name}
@@ -96,25 +117,22 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
                     <button
                       type="button"
                       onClick={() => onNavigate(current.link)}
-                      className="group flex h-full w-full min-h-[120px] flex-col rounded-2xl border border-[#E4ECF8] bg-white p-5 sm:p-6 text-left transition-[border-color,transform] duration-300 hover:-translate-y-0.5 ${accent.border} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                      onPointerMove={spotlightMove}
+                      className="group relative flex h-full w-full min-h-[120px] flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-50 p-4 sm:p-5 text-left shadow-[0_18px_36px_-30px_rgba(4,26,90,0.35)] transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#1870FF]/30 hover:shadow-[0_26px_50px_-30px_rgba(24,112,255,0.45)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
                     >
-                      <span className="flex items-start justify-between gap-3">
-                        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accent.chip}`}>
-                          <SpiIcon name={item.icon} size={22} animate="hover" />
-                        </span>
-                        {item.stage && (
-                          <span className={`pt-1 text-[11px] font-bold uppercase tracking-wider ${accent.text}`}>{item.stage}</span>
-                        )}
-                      </span>
+                      <SpotlightLayer />
+                      <PathwayFrame>
+                        <Scene />
+                      </PathwayFrame>
 
-                      <span className="mt-5 block text-base sm:text-lg font-black leading-snug text-[#041A5A]">
-                        {item.code && <span className={`mr-1.5 ${accent.text}`}>{item.code}</span>}
-                        {item.name}
-                      </span>
+                      {eyebrow && (
+                        <span className="mt-4 block px-1 text-[11px] font-bold uppercase tracking-wider text-[#1870FF]">{eyebrow}</span>
+                      )}
+                      <span className="mt-1 block px-1 text-base sm:text-lg font-black leading-snug text-[#041A5A]">{item.name}</span>
 
-                      {desc && <span className="mt-2 block text-sm leading-relaxed text-slate-600">{desc}</span>}
+                      {desc && <span className="mt-1.5 block px-1 text-sm leading-relaxed text-slate-600">{desc}</span>}
 
-                      <span className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-bold text-slate-500 transition-colors group-hover:text-[#1870FF]">
+                      <span className="mt-auto inline-flex items-center gap-1 px-1 pt-4 text-xs font-bold text-slate-500 transition-colors group-hover:text-[#1870FF]">
                         {item.soon ? t('cur.soon') : t('cur.detail')}
                         {!item.soon && <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
                       </span>
