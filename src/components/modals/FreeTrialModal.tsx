@@ -3,7 +3,7 @@ import { X, CheckCircle2, ArrowRight, Send, Loader2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { submitToDigitalSystem } from '../../utils/dsApi';
 import { submitToGoogleSheets } from '../../utils/googleSheets';
-import { saveReferralRegistration } from '../../utils/referralRegistration';
+import { saveReferralEntry } from '../../utils/referralEntry';
 import { findReferral } from '../../data/referralCodes';
 import { SPI_CONFIG } from '../../constants/config';
 import { ASSETS } from '../../constants/assets';
@@ -118,6 +118,10 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  // Optional referral code on the confirmation screen. It never blocks the registration.
+  const [referralInput, setReferralInput] = useState('');
+  const [referralState, setReferralState] = useState<'idle' | 'saving' | 'saved' | 'unlisted' | 'unavailable'>('idle');
+  const [referralName, setReferralName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   // Honeypot: a hidden field that people never fill in. Bots that fill every input reveal themselves through it.
@@ -188,6 +192,31 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
     return { 'aria-required': true, 'aria-invalid': !!errors[key], 'aria-describedby': describedBy };
   };
 
+  const handleSaveReferral = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const typed = referralInput.replace(/\s+/g, '').toUpperCase();
+    if (!typed || referralState === 'saving') return;
+    const match = findReferral(typed);
+    setReferralState('saving');
+    const result = await saveReferralEntry({
+      referralCode: typed,
+      referralName: match?.name ?? '',
+      status: match ? 'terdaftar' : 'tidak terdaftar',
+      parentName: values.parentName.trim(),
+      studentName: values.studentName.trim(),
+      phone: normalizePhone(values.phone),
+      school: values.school.trim(),
+      branch: BRANCH_OPTIONS.find((o) => o.value === values.branch)?.label ?? '',
+      program: findCategory(values.programCategory)?.label ?? '',
+    });
+    if (result === 'unavailable') {
+      setReferralState('unavailable');
+      return;
+    }
+    setReferralName(match?.name ?? '');
+    setReferralState(match ? 'saved' : 'unlisted');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submittingRef.current) return;
@@ -197,7 +226,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
       return;
     }
 
-    const nextErrors = validateForm(values, { referral: isRegistration });
+    const nextErrors = validateForm(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       const first = FIELD_ORDER.find((k) => nextErrors[k]);
@@ -213,32 +242,6 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
     const experienceLabel = EXPERIENCE_OPTIONS.find((o) => o.value === values.programmingExperience)?.label ?? '';
     const programLabel = findCategory(values.programCategory)?.label ?? '';
     const branchLabel = BRANCH_OPTIONS.find((o) => o.value === values.branch)?.label ?? '';
-    const referral = isRegistration ? findReferral(values.referralCode) : undefined;
-
-    if (isRegistration) {
-      // Written first, so a registration is kept on this machine even when the two services below fail.
-      const saved = await saveReferralRegistration({
-        referralCode: referral?.code ?? '',
-        referralName: referral?.name ?? '',
-        parentName: values.parentName.trim(),
-        studentName: values.studentName.trim(),
-        phone: whatsapp,
-        birthDate: values.birthDate,
-        experience: experienceLabel,
-        program: programLabel,
-        school: values.school.trim(),
-        branch: branchLabel,
-      });
-      if (saved === 'invalid') {
-        submittingRef.current = false;
-        setIsSubmitting(false);
-        setSubmitError('reg.submit_error');
-        return;
-      }
-      if (saved === 'unavailable' && import.meta.env.DEV) {
-        console.warn('Referral CSV not written: start the dev server with npm run dev, then submit again.');
-      }
-    }
 
     let ok = false;
     try {
@@ -274,8 +277,6 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
         school: values.school.trim(),
         branch: values.branch,
         branchValue: branchLabel,
-        referralCode: referral?.code,
-        referralName: referral?.name,
         termsAccepted: values.termsAccepted,
       });
     }
@@ -544,21 +545,6 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                         ))}
                       </select>
                     </Field>
-                    {isRegistration && (
-                      <Field label={t('reg.f.referral')} htmlFor="referral_code" error={errors.referralCode && t(errors.referralCode)} helper={t('reg.h.referral')}>
-                        <input
-                          id="referral_code"
-                          name="referral_code"
-                          type="text"
-                          autoComplete="off"
-                          value={values.referralCode}
-                          onChange={(e) => setField('referralCode', e.target.value)}
-                          placeholder={t('reg.p.referral')}
-                          {...a11y('referralCode', true)}
-                          className={inputClass(!!errors.referralCode)}
-                        />
-                      </Field>
-                    )}
                   </div>
 
                   {/* Terms: the whole row is the target, so it is easy to tap on mobile */}
@@ -636,6 +622,46 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                     {t('reg.success_desc').replace('{parent}', values.parentName).replace('{student}', values.studentName)}
                   </p>
                 </div>
+                {isRegistration && (
+                  <form onSubmit={handleSaveReferral} className="max-w-md space-y-3 rounded-2xl border border-[#DCE7FB] bg-[#F7FAFF] p-4">
+                    <div className="space-y-1">
+                      <p className="text-sm font-black text-[#041A5A]">{t('reg.referral.title')}</p>
+                      <p className="text-xs text-slate-500 leading-relaxed">{t('reg.referral.help')}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        id="referral_code_entry"
+                        name="referral_code_entry"
+                        type="text"
+                        autoComplete="off"
+                        value={referralInput}
+                        onChange={(e) => {
+                          setReferralInput(e.target.value);
+                          if (referralState !== 'saving') setReferralState('idle');
+                        }}
+                        placeholder={t('reg.p.referral')}
+                        aria-label={t('reg.referral.title')}
+                        className={`${inputClass(false)} min-w-0 flex-1`}
+                      />
+                      <button
+                        type="submit"
+                        disabled={!referralInput.trim() || referralState === 'saving'}
+                        className="h-12 px-4 shrink-0 bg-[#1870FF] hover:bg-[#1059D4] disabled:opacity-50 text-white font-bold text-sm rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+                      >
+                        {t('reg.referral.save')}
+                      </button>
+                    </div>
+                    {referralState === 'saved' && (
+                      <p role="status" className="text-sm font-bold text-[#1870FF]">{t('reg.referral.saved').replace('{name}', referralName)}</p>
+                    )}
+                    {referralState === 'unlisted' && (
+                      <p role="status" className="text-sm text-slate-600">{t('reg.referral.unlisted')}</p>
+                    )}
+                    {referralState === 'unavailable' && (
+                      <p role="alert" className="text-sm text-red-600">{t('reg.referral.unavailable')}</p>
+                    )}
+                  </form>
+                )}
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     type="button"

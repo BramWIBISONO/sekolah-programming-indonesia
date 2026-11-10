@@ -301,13 +301,25 @@ export const pageTranslations: Record<string, TriText> = {
   'reg.f.program': { id: 'Minat Kategori Program', en: 'Program Category of Interest', zh: '感兴趣的课程类别' },
   'reg.f.school': { id: 'Sekolah', en: 'School', zh: '学校' },
   'reg.f.branch': { id: 'Cabang', en: 'SPI Location', zh: 'SPI 学习地点' },
-  'reg.f.referral': { id: 'Kode referral', en: 'Referral code', zh: '推荐码' },
-  'reg.h.referral': {
-    id: 'Masukkan kode referral dari konsultan SPI. Pendaftaran hanya diterima dengan kode yang terdaftar.',
-    en: 'Enter the referral code from your SPI consultant. Only registered codes are accepted.',
-    zh: '请填写 SPI 顾问提供的推荐码，仅接受已登记的推荐码。',
-  },
   'reg.p.referral': { id: 'Contoh: SPBRA02', en: 'e.g. SPBRA02', zh: '例如：SPBRA02' },
+  'reg.referral.title': { id: 'Punya kode referral dari konsultan SPI?', en: 'Have a referral code from an SPI consultant?', zh: '有 SPI 顾问提供的推荐码吗？' },
+  'reg.referral.help': {
+    id: 'Opsional. Pendaftaran Anda sudah tercatat. Kode ini hanya untuk mencatat siapa yang mengajak.',
+    en: 'Optional. Your registration is already recorded. This only notes who referred you.',
+    zh: '可选。您的报名已记录，此处仅用于记录是谁推荐的。',
+  },
+  'reg.referral.save': { id: 'Simpan kode', en: 'Save code', zh: '保存推荐码' },
+  'reg.referral.saved': { id: 'Kode {name} tercatat. Terima kasih.', en: 'Code for {name} recorded. Thank you.', zh: '已记录 {name} 的推荐码，谢谢。' },
+  'reg.referral.unlisted': {
+    id: 'Kode ini tidak ada di daftar, tetapi tetap kami catat untuk dicek.',
+    en: 'This code is not on our list, but we have recorded it for checking.',
+    zh: '该推荐码不在名单中，但我们已记录以便核对。',
+  },
+  'reg.referral.unavailable': {
+    id: 'Kode belum bisa tersimpan sekarang. Coba lagi nanti atau hubungi tim SPI.',
+    en: 'The code could not be saved right now. Please try again later or contact the SPI team.',
+    zh: '推荐码暂时无法保存，请稍后再试或联系 SPI 团队。',
+  },
   'reg.p.parent': { id: 'Masukkan nama lengkap orang tua', en: "Enter the parent's full name", zh: '请输入家长姓名' },
   'reg.p.student': { id: 'Masukkan nama lengkap siswa', en: "Enter the student's full name", zh: '请输入学生姓名' },
   'reg.p.email': { id: 'nama@contoh.com', en: 'name@example.com', zh: 'name@example.com' },
@@ -385,12 +397,6 @@ export const pageTranslations: Record<string, TriText> = {
   'reg.err.program': { id: 'Pilih salah satu minat kategori', en: 'Please select a category', zh: '请选择一个类别' },
   'reg.err.school': { id: 'Nama sekolah wajib diisi', en: 'Please enter the school name', zh: '请填写学校名称' },
   'reg.err.branch': { id: 'Pilih salah satu cabang SPI', en: 'Please select an SPI location', zh: '请选择一个 SPI 学习地点' },
-  'reg.err.referral_required': { id: 'Kode referral wajib diisi', en: 'Please enter a referral code', zh: '请填写推荐码' },
-  'reg.err.referral_invalid': {
-    id: 'Kode referral tidak terdaftar, pendaftaran tidak bisa diproses',
-    en: 'This referral code is not registered, so the registration cannot be accepted',
-    zh: '该推荐码未登记，无法提交报名',
-  },
   'reg.err.terms': { id: 'Anda harus menyetujui Syarat dan Ketentuan', en: 'Please accept the Terms and Conditions', zh: '请同意条款与条件' },
 
   /* ---------- Learning pathway: From Curiosity to Creation ---------- */

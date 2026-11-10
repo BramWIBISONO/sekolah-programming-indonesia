@@ -334,14 +334,14 @@ generateCrudRoutes('journal_publications', 'journal');
 generateCrudRoutes('monthly_programs', 'programs');
 generateCrudRoutes('achievements', 'achievements');
 
-// ─── CLASS REGISTRATION WITH REFERRAL (local only) ───────────
-// Each registration from the "SPI Class Registration" form is appended to data/referral-registrations.csv,
-// with the date, day and time in Jakarta time, stamped here. The file holds children's personal data, so it is
-// gitignored and stays on this machine. The live site has no such server, and the form keeps working there.
-const REFERRAL_CSV = path.join(__dirname, '..', 'data', 'referral-registrations.csv');
+// ─── REFERRAL ENTRIES (local only) ───────────────────────────
+// After a class registration, the family may enter a referral code on the confirmation screen. Each entry is
+// appended to data/referral-entries.csv with the date, day and time it was entered, in Jakarta time. The
+// registration itself is not touched. The file holds personal data, so it is gitignored and stays on this machine.
+const REFERRAL_CSV = path.join(__dirname, '..', 'data', 'referral-entries.csv');
 const REFERRAL_HEADER = [
-  'tanggal', 'hari', 'jam', 'kode_referral', 'nama_referral', 'nama_orang_tua', 'nama_siswa',
-  'nomor_hp', 'tanggal_lahir', 'pernah_belajar', 'minat_program', 'sekolah', 'cabang',
+  'tanggal', 'hari', 'jam', 'kode_referral', 'nama_referral', 'status', 'nama_orang_tua', 'nama_siswa',
+  'nomor_hp', 'sekolah', 'cabang', 'minat_program',
 ];
 
 const csvCell = (value) => {
@@ -360,18 +360,18 @@ const jakartaStamp = (date) => {
   return { tanggal: `${parts.year}-${parts.month}-${parts.day}`, hari, jam: `${parts.hour}:${parts.minute}:${parts.second}` };
 };
 
-const REQUIRED_REFERRAL_FIELDS = ['referralCode', 'parentName', 'studentName', 'phone', 'birthDate', 'school', 'branch'];
+const REQUIRED_REFERRAL_ENTRY_FIELDS = ['referralCode', 'status', 'parentName', 'studentName', 'phone'];
 
-app.post('/api/registrations/referral', (req, res) => {
+app.post('/api/referral-entries', (req, res) => {
   const body = req.body ?? {};
-  const missing = REQUIRED_REFERRAL_FIELDS.filter((key) => !String(body[key] ?? '').trim());
+  const missing = REQUIRED_REFERRAL_ENTRY_FIELDS.filter((key) => !String(body[key] ?? '').trim());
   if (missing.length > 0) return res.status(400).json({ saved: false, missing });
 
   const stamp = jakartaStamp(new Date());
   const row = [
     stamp.tanggal, stamp.hari, stamp.jam,
-    body.referralCode, body.referralName, body.parentName, body.studentName,
-    body.phone, body.birthDate, body.experience, body.program, body.school, body.branch,
+    body.referralCode, body.referralName, body.status, body.parentName, body.studentName,
+    body.phone, body.school, body.branch, body.program,
   ].map(csvCell).join(',');
 
   fs.mkdirSync(path.dirname(REFERRAL_CSV), { recursive: true });

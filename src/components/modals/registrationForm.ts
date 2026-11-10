@@ -1,5 +1,4 @@
 import { SPI_LOCATIONS } from '../../data/locations';
-import { findReferral } from '../../data/referralCodes';
 
 export interface FormValues {
   parentName: string;
@@ -10,7 +9,6 @@ export interface FormValues {
   programCategory: string;
   school: string;
   branch: string;
-  referralCode: string;
   termsAccepted: boolean;
 }
 
@@ -26,13 +24,12 @@ export const EMPTY_VALUES: FormValues = {
   programCategory: '',
   school: '',
   branch: '',
-  referralCode: '',
   termsAccepted: false,
 };
 
 export const FIELD_ORDER: (keyof FormValues)[] = [
   'parentName', 'studentName', 'phone', 'birthDate',
-  'programmingExperience', 'programCategory', 'school', 'branch', 'referralCode', 'termsAccepted',
+  'programmingExperience', 'programCategory', 'school', 'branch', 'termsAccepted',
 ];
 
 export const FIELD_NAMES: Record<keyof FormValues, string> = {
@@ -44,7 +41,6 @@ export const FIELD_NAMES: Record<keyof FormValues, string> = {
   programCategory: 'program_category',
   school: 'school',
   branch: 'branch',
-  referralCode: 'referral_code',
   termsAccepted: 'terms_accepted',
 };
 
@@ -88,8 +84,7 @@ export const calcAge = (iso: string): string => {
   return `${age} tahun`;
 };
 
-/** `referral` is on for the class registration form only; the free trial form has no referral code. */
-export const validateForm = (v: FormValues, options: { referral?: boolean } = {}): FormErrors => {
+export const validateForm = (v: FormValues): FormErrors => {
   const e: FormErrors = {};
   if (!v.parentName.trim()) e.parentName = 'reg.err.parent';
   if (!v.studentName.trim()) e.studentName = 'reg.err.student';
@@ -102,10 +97,6 @@ export const validateForm = (v: FormValues, options: { referral?: boolean } = {}
   if (!v.programCategory) e.programCategory = 'reg.err.program';
   if (!v.school.trim()) e.school = 'reg.err.school';
   if (!v.branch) e.branch = 'reg.err.branch';
-  if (options.referral) {
-    if (!v.referralCode.trim()) e.referralCode = 'reg.err.referral_required';
-    else if (!findReferral(v.referralCode)) e.referralCode = 'reg.err.referral_invalid';
-  }
   if (!v.termsAccepted) e.termsAccepted = 'reg.err.terms';
   return e;
 };
