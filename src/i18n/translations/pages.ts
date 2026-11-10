@@ -309,7 +309,22 @@ export const pageTranslations: Record<string, TriText> = {
     zh: '可选。您的报名已记录，此处仅用于记录是谁推荐的。',
   },
   'reg.referral.save': { id: 'Simpan kode', en: 'Save code', zh: '保存推荐码' },
-  'reg.referral.saved': { id: 'Kode {name} tercatat. Terima kasih.', en: 'Code for {name} recorded. Thank you.', zh: '已记录 {name} 的推荐码，谢谢。' },
+  'reg.referral.pitch': {
+    id: 'Punya kode referral? Masukkan sekarang dan dapatkan potongan harga untuk kelas pertama anak Anda.',
+    en: "Have a referral code? Enter it now and get a discount on your child's first class.",
+    zh: '有推荐码？现在输入，即可为孩子的第一节课获得折扣。',
+  },
+  'reg.referral.saved': {
+    id: 'Kode {name} tercatat. Anda berhak mendapat potongan harga, dan tim SPI akan mengonfirmasinya saat menghubungi Anda.',
+    en: 'Code for {name} recorded. You qualify for a discount, and the SPI team will confirm it when they contact you.',
+    zh: '已记录 {name} 的推荐码。您符合折扣条件，SPI 团队联系您时会确认。',
+  },
+  'reg.referral.cta': { id: 'Kirim kode ke tim SPI di WhatsApp', en: 'Send the code to the SPI team on WhatsApp', zh: '通过 WhatsApp 把推荐码发给 SPI 团队' },
+  'reg.referral.wa_message': {
+    id: 'Halo SPI, saya sudah mendaftar kelas. Kode referral saya {code}. Mohon info potongan harganya ya.',
+    en: 'Hello SPI, I have registered for a class. My referral code is {code}. Please let me know the discount.',
+    zh: '您好 SPI，我已报名课程。我的推荐码是 {code}，请告诉我折扣的详情，谢谢。',
+  },
   'reg.referral.unlisted': {
     id: 'Kode ini tidak ada di daftar, tetapi tetap kami catat untuk dicek.',
     en: 'This code is not on our list, but we have recorded it for checking.',

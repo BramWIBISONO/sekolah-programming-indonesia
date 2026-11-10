@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { submitToDigitalSystem } from '../../utils/dsApi';
 import { submitToGoogleSheets } from '../../utils/googleSheets';
 import { saveReferralEntry } from '../../utils/referralEntry';
+import { openSpiWhatsApp } from '../../utils/whatsapp';
 import { findReferral } from '../../data/referralCodes';
 import { SPI_CONFIG } from '../../constants/config';
 import { ASSETS } from '../../constants/assets';
@@ -215,6 +216,11 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
     }
     setReferralName(match?.name ?? '');
     setReferralState(match ? 'saved' : 'unlisted');
+  };
+
+  const handleSendReferralWhatsApp = () => {
+    const code = referralInput.replace(/\s+/g, '').toUpperCase();
+    openSpiWhatsApp(t('reg.referral.wa_message').replace('{code}', code));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -626,6 +632,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                   <form onSubmit={handleSaveReferral} className="max-w-md space-y-3 rounded-2xl border border-[#DCE7FB] bg-[#F7FAFF] p-4">
                     <div className="space-y-1">
                       <p className="text-sm font-black text-[#041A5A]">{t('reg.referral.title')}</p>
+                      <p className="text-sm text-slate-700 leading-relaxed">{t('reg.referral.pitch')}</p>
                       <p className="text-xs text-slate-500 leading-relaxed">{t('reg.referral.help')}</p>
                     </div>
                     <div className="flex gap-2">
@@ -656,6 +663,16 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                     )}
                     {referralState === 'unlisted' && (
                       <p role="status" className="text-sm text-slate-600">{t('reg.referral.unlisted')}</p>
+                    )}
+                    {(referralState === 'saved' || referralState === 'unlisted') && (
+                      <button
+                        type="button"
+                        onClick={handleSendReferralWhatsApp}
+                        className="h-11 w-full rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+                      >
+                        <Send className="w-4 h-4" aria-hidden="true" />
+                        <span>{t('reg.referral.cta')}</span>
+                      </button>
                     )}
                     {referralState === 'unavailable' && (
                       <p role="alert" className="text-sm text-red-600">{t('reg.referral.unavailable')}</p>
