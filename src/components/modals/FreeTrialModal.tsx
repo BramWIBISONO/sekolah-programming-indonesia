@@ -3,6 +3,8 @@ import { X, CheckCircle2, ArrowRight, Send, Loader2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { submitToDigitalSystem } from '../../utils/dsApi';
 import { submitToGoogleSheets } from '../../utils/googleSheets';
+import { saveReferralRegistration } from '../../utils/referralRegistration';
+import { findReferral } from '../../data/referralCodes';
 import { SPI_CONFIG } from '../../constants/config';
 import { ASSETS } from '../../constants/assets';
 import { useLanguage } from '../../i18n';
@@ -195,7 +197,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
       return;
     }
 
-    const nextErrors = validateForm(values);
+    const nextErrors = validateForm(values, { referral: isRegistration });
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       const first = FIELD_ORDER.find((k) => nextErrors[k]);
@@ -211,6 +213,32 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
     const experienceLabel = EXPERIENCE_OPTIONS.find((o) => o.value === values.programmingExperience)?.label ?? '';
     const programLabel = findCategory(values.programCategory)?.label ?? '';
     const branchLabel = BRANCH_OPTIONS.find((o) => o.value === values.branch)?.label ?? '';
+    const referral = isRegistration ? findReferral(values.referralCode) : undefined;
+
+    if (isRegistration) {
+      // Written first, so a registration is kept on this machine even when the two services below fail.
+      const saved = await saveReferralRegistration({
+        referralCode: referral?.code ?? '',
+        referralName: referral?.name ?? '',
+        parentName: values.parentName.trim(),
+        studentName: values.studentName.trim(),
+        phone: whatsapp,
+        birthDate: values.birthDate,
+        experience: experienceLabel,
+        program: programLabel,
+        school: values.school.trim(),
+        branch: branchLabel,
+      });
+      if (saved === 'invalid') {
+        submittingRef.current = false;
+        setIsSubmitting(false);
+        setSubmitError('reg.submit_error');
+        return;
+      }
+      if (saved === 'unavailable' && import.meta.env.DEV) {
+        console.warn('Referral CSV not written: start the dev server with npm run dev, then submit again.');
+      }
+    }
 
     let ok = false;
     try {
@@ -246,6 +274,8 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
         school: values.school.trim(),
         branch: values.branch,
         branchValue: branchLabel,
+        referralCode: referral?.code,
+        referralName: referral?.name,
         termsAccepted: values.termsAccepted,
       });
     }
@@ -514,6 +544,21 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                         ))}
                       </select>
                     </Field>
+                    {isRegistration && (
+                      <Field label={t('reg.f.referral')} htmlFor="referral_code" error={errors.referralCode && t(errors.referralCode)} helper={t('reg.h.referral')}>
+                        <input
+                          id="referral_code"
+                          name="referral_code"
+                          type="text"
+                          autoComplete="off"
+                          value={values.referralCode}
+                          onChange={(e) => setField('referralCode', e.target.value)}
+                          placeholder={t('reg.p.referral')}
+                          {...a11y('referralCode', true)}
+                          className={inputClass(!!errors.referralCode)}
+                        />
+                      </Field>
+                    )}
                   </div>
 
                   {/* Terms: the whole row is the target, so it is easy to tap on mobile */}

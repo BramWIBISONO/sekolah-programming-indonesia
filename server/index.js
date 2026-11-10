@@ -334,6 +334,53 @@ generateCrudRoutes('journal_publications', 'journal');
 generateCrudRoutes('monthly_programs', 'programs');
 generateCrudRoutes('achievements', 'achievements');
 
+// ─── CLASS REGISTRATION WITH REFERRAL (local only) ───────────
+// Each registration from the "SPI Class Registration" form is appended to data/referral-registrations.csv,
+// with the date, day and time in Jakarta time, stamped here. The file holds children's personal data, so it is
+// gitignored and stays on this machine. The live site has no such server, and the form keeps working there.
+const REFERRAL_CSV = path.join(__dirname, '..', 'data', 'referral-registrations.csv');
+const REFERRAL_HEADER = [
+  'tanggal', 'hari', 'jam', 'kode_referral', 'nama_referral', 'nama_orang_tua', 'nama_siswa',
+  'nomor_hp', 'tanggal_lahir', 'pernah_belajar', 'minat_program', 'sekolah', 'cabang',
+];
+
+const csvCell = (value) => {
+  const text = value === undefined || value === null ? '' : String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+const jakartaStamp = (date) => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date).map((p) => [p.type, p.value])
+  );
+  const hari = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long' }).format(date);
+  return { tanggal: `${parts.year}-${parts.month}-${parts.day}`, hari, jam: `${parts.hour}:${parts.minute}:${parts.second}` };
+};
+
+const REQUIRED_REFERRAL_FIELDS = ['referralCode', 'parentName', 'studentName', 'phone', 'birthDate', 'school', 'branch'];
+
+app.post('/api/registrations/referral', (req, res) => {
+  const body = req.body ?? {};
+  const missing = REQUIRED_REFERRAL_FIELDS.filter((key) => !String(body[key] ?? '').trim());
+  if (missing.length > 0) return res.status(400).json({ saved: false, missing });
+
+  const stamp = jakartaStamp(new Date());
+  const row = [
+    stamp.tanggal, stamp.hari, stamp.jam,
+    body.referralCode, body.referralName, body.parentName, body.studentName,
+    body.phone, body.birthDate, body.experience, body.program, body.school, body.branch,
+  ].map(csvCell).join(',');
+
+  fs.mkdirSync(path.dirname(REFERRAL_CSV), { recursive: true });
+  // A byte-order mark first, so Excel reads the Indonesian names correctly.
+  if (!fs.existsSync(REFERRAL_CSV)) fs.writeFileSync(REFERRAL_CSV, `﻿${REFERRAL_HEADER.join(',')}\n`, 'utf8');
+  fs.appendFileSync(REFERRAL_CSV, `${row}\n`, 'utf8');
+  res.status(201).json({ saved: true, ...stamp });
+});
+
 // Malformed JSON and similar request errors: short message, no stack trace.
 app.use((err, req, res, next) => {
   if (err && err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON' });

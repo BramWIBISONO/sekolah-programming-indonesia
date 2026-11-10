@@ -19,6 +19,8 @@ export interface FormSubmissionData {
   school?: string;
   branch?: string;
   branchValue?: string;
+  referralCode?: string;
+  referralName?: string;
   termsAccepted?: boolean;
 }
 

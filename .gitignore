@@ -16,3 +16,6 @@ dokumentasi/
 
 # Gambar asli (PNG/JPG/SVG) sebelum diubah ke WebP: tidak dipakai situs, tidak ikut ke GitHub
 asset-originals/
+
+# Data pendaftar kelas (nama anak, nomor HP, tanggal lahir): hanya di komputer ini, tidak ikut ke GitHub
+data/referral-registrations.csv
