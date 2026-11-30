@@ -19,3 +19,13 @@ asset-originals/
 
 # Kode referral yang dimasukkan keluarga setelah daftar (nama orang tua, nama anak, nomor HP): hanya di komputer ini, tidak ikut ke GitHub
 data/referral-entries.csv
+
+# Free Resources leads dan Freelance Marketing Partner (nama, WhatsApp, email, tanggal lahir): hanya di komputer ini, tidak ikut ke GitHub
+data/leads.json
+data/leads.csv
+data/partner_applications.json
+data/partner_applications.csv
+data/hour_of_code_2026.json
+data/hour_of_code_2026.csv
+data/backups/
+data/*.tmp

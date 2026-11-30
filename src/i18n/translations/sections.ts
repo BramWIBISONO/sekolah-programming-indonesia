@@ -534,6 +534,8 @@ export const sectionTranslations: Record<string, TriText> = {
   'ail.register.cta': { id: 'Join Gerakan AI Literacy', en: 'Join the AI Literacy Movement', zh: '加入 AI 素养运动' },
   'acara.register': { id: 'Daftar AI Literacy', en: 'Register for AI Literacy', zh: '报名 AI 素养活动' },
   'popup.count': { id: '{n} dari {total} info penting', en: '{n} of {total} important updates', zh: '第 {n} 条，共 {total} 条重要信息' },
+  'popup.trial.label': { id: 'Kelas percobaan gratis', en: 'Free trial class', zh: '免费试听课' },
+  'popup.resources.label': { id: 'Panduan belajar gratis', en: 'Free learning guides', zh: '免费学习指南' },
   'popup.swipe': { id: 'Geser atau tekan panah untuk melihat info lainnya', en: 'Swipe or tap the arrows to see more', zh: '滑动或点击箭头查看更多' },
   'promo.eyebrow': { id: 'Promo pendaftaran', en: 'Registration promo', zh: '报名优惠' },
   'promo.title': { id: 'Promo spesial dari SPI, khusus untukmu!', en: 'A special offer from SPI, just for you!', zh: 'SPI 专属优惠，只为你准备！' },

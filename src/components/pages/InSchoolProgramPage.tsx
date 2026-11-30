@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
+import { SpiVideoPlayer } from '../common/SpiVideoPlayer';
 import { GALLERY_PHOTOS } from '../../data/gallery';
 
 /** Gallery photos are backgrounds here too, so they cannot be dragged or saved from the right-click menu. */
@@ -321,6 +322,28 @@ export const InSchoolProgramPage: React.FC<InSchoolProgramPageProps> = ({ onBack
 
       {/* Dipercaya oleh sekolah & organisasi: sama dengan carousel di beranda */}
       <HomepagePartnerLogosSection />
+
+      {/* Computational Thinking Video Section (PROGRAM-01) */}
+      <section className="py-12 bg-white border-b border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1870FF] bg-[#1870FF]/10 px-3 py-1 rounded-full">
+              Pendekatan Pembelajaran InSchool
+            </span>
+            <h3 className="mt-2 text-2xl sm:text-3xl font-black text-[#041A5A]">
+              Mengintegrasikan Computational Thinking di Sekolah
+            </h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Saksikan pengenalan konsep cara berpikir komputasional yang mudah diadopsi oleh kurikulum sekolah maupun kegiatan ekstrakurikuler.
+            </p>
+          </div>
+          <SpiVideoPlayer
+            src="assets/videos/programs/computational-thinking-spi-core.mp4"
+            title="Computational Thinking - SPI InSchool"
+            subtitle="Membangun ekosistem belajar teknologi terarah di sekolah"
+          />
+        </div>
+      </section>
 
       {/* Program SPI InSchool - 5 Bentuk Kerja Sama dengan Gambar (Image 2) */}
       <section id="program-inschool-section" className="py-16 sm:py-20 bg-slate-50/70">

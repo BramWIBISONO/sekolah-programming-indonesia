@@ -10,6 +10,7 @@ import { openSpiWhatsApp } from '../../utils/whatsapp';
 import { LAB_CATEGORIES, setPendingLabArea, type LabCategoryKey } from '../../data/labCategories';
 import { CategoryVisual } from '../lab/CategoryVisual';
 import { HomepagePartnerLogosSection } from '../sections/HomepagePartnerLogosSection';
+import { SpiVideoPlayer } from '../common/SpiVideoPlayer';
 
 interface LabProgramPageProps {
   onBack: () => void;
@@ -76,6 +77,27 @@ export const LabProgramPage: React.FC<LabProgramPageProps> = ({ onBack, onOpenTr
       {/* 2. Partners: same carousel as the homepage */}
       <HomepagePartnerLogosSection />
 
+      {/* Computational Thinking Video Section (PROGRAM-01) */}
+      <section className="py-12 bg-white dark:bg-[#070D18] border-b border-slate-100 dark:border-slate-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1870FF] bg-[#1870FF]/10 px-3 py-1 rounded-full">
+              Fondasi Belajar SPI Lab
+            </span>
+            <h3 className="mt-2 text-2xl sm:text-3xl font-black text-[#041A5A] dark:text-white">
+              Computational Thinking untuk Praktik Nyata
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Menghubungkan cara berpikir komputasional dengan keterampilan digital aplikatif: automasi AI, desain, dan produktivitas kerja.
+            </p>
+          </div>
+          <SpiVideoPlayer
+            src="assets/videos/programs/computational-thinking-spi-core.mp4"
+            title="Computational Thinking - SPI Lab"
+            subtitle="Menumbuhkan kemampuan analitis dalam berbagai domain terapan"
+          />
+        </div>
+      </section>
 
       {/* 3. Why SPI Lab: from digital consumer to digital creator */}
       <section className="py-20 sm:py-24">

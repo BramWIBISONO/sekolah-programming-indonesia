@@ -458,7 +458,7 @@ export const pageTranslations: Record<string, TriText> = {
   },
   'path.outcome': { id: 'Create: menggunakan kemampuan teknologi untuk membangun solusi yang bermakna.', en: 'Create: use technology skills to build meaningful solutions.', zh: '创造：运用科技能力，打造有意义的解决方案。' },
   'path.closing': {
-    id: 'Tidak harus langsung tahu ingin menjadi apa. Yang penting adalah memiliki kesempatan untuk terus belajar, mencoba, membangun, dan menemukan potensinya.',
+    id: 'Bukan tentang menjadi apa hari ini, tetapi tentang apa yang bisa mereka ciptakan di masa depan.',
     en: "You don't need to know what you want to be right away. What matters is having the chance to keep learning, trying, building, and discovering your potential.",
     zh: '不必一开始就知道未来想成为什么。重要的是有机会持续学习、尝试、创造，并发现自己的潜力。',
   },
@@ -822,6 +822,8 @@ export const pageTranslations: Record<string, TriText> = {
   // Navigation: Tentang dropdown
   'nav.about_spi': { id: 'Tentang SPI', en: 'About SPI', zh: '关于 SPI' },
   'nav.career': { id: 'Karier', en: 'Careers', zh: '加入我们' },
+  'nav.free_resources': { id: 'Free Resources', en: 'Free Resources', zh: '免费资源' },
+  'nav.partner_program': { id: 'Freelance Marketing Partner', en: 'Freelance Marketing Partner', zh: '自由营销合作伙伴' },
 
   // Career page (open application; positions, benefits and schedules are not listed until confirmed)
   'career.eyebrow': { id: 'Karier', en: 'Careers', zh: '加入我们' },
@@ -1373,7 +1375,7 @@ export const pageTranslations: Record<string, TriText> = {
   'ail.kickoff.date': { id: '28 Oktober', en: '28 October', zh: '10 月 28 日' },
   'ail.hero.title_a': { id: 'Maksimalkan AI.', en: 'Maximize AI.', zh: '让 AI 发挥最大价值。' },
   'ail.hero.title_b': { id: 'Majukan bangsa, komunitas, dan kota.', en: 'Move the nation, communities and cities forward.', zh: '推动国家、社区与城市前进。' },
-  'ail.hero.lead': { id: 'Gerakan AI Literacy dibuka 28 Oktober, bertepatan dengan Hari Sumpah Pemuda. Sekolah dan komunitas bisa menghubungi SPI mulai sekarang.', en: 'The AI Literacy movement opens on 28 October, on Indonesian Youth Pledge Day. Schools and communities can contact SPI from now on.', zh: '人工智能素养运动将于 10 月 28 日启动，恰逢印尼青年誓言日。学校与社区现在即可联系 SPI。' },
+  'ail.hero.lead': { id: 'Sekolah dan komunitas dapat menghubungi SPI untuk mengikuti Gerakan AI Literacy.', en: 'Schools and communities can contact SPI to join the AI Literacy Movement.', zh: '学校和社区可联系 SPI 参与人工智能素养运动。' },
   'ail.hero.desc': {
     id: 'Jika kamu dan bangsa ini bisa memaksimalkan AI, apa pun yang kita kerjakan jadi lebih efektif dan efisien. Peluang ekonomi dan penghasilan juga bisa ikut terbuka.',
     en: 'When you and the nation can make the most of AI, whatever we do becomes more effective and efficient. Economic opportunities and income can open up as well.',
@@ -1385,7 +1387,7 @@ export const pageTranslations: Record<string, TriText> = {
   'ail.hl.evaluate': { id: 'Menilai', en: 'Evaluate', zh: '评估' },
   'ail.hl.create': { id: 'Menciptakan', en: 'Create', zh: '创造' },
   'ail.wa_message': {
-    id: 'Halo SPI, saya ingin bergabung dengan Gerakan AI Literacy Indonesia (pembukaan 28 Oktober). Mohon info langkah selanjutnya untuk sekolah atau komunitas kami.',
+    id: 'Halo SPI, saya ingin bergabung dengan Gerakan AI Literacy Indonesia. Mohon info langkah selanjutnya untuk sekolah atau komunitas kami.',
     en: 'Hello SPI, I would like to join the AI Literacy Movement Indonesia (kick-off 28 October). Please tell me the next steps for our school or community.',
     zh: '您好 SPI，我想加入 AI 素养运动（10 月 28 日启动）。请告知我们学校或社区的下一步流程。',
   },
@@ -1394,9 +1396,9 @@ export const pageTranslations: Record<string, TriText> = {
   'ail.join.eyebrow': { id: 'Ayo bergabung', en: 'Join us', zh: '一起加入' },
   'ail.join.title': { id: 'Ayo join gerakan ini.', en: 'Let’s join this movement.', zh: '一起加入这项运动。' },
   'ail.join.desc': {
-    id: 'Kalau kita bisa memaksimalkan AI, pekerjaan jadi lebih efektif dan efisien, dan peluang ekonomi bisa terbuka. Kami mengajak sekolah, komunitas, guru, dan orang tua untuk ikut sejak awal.',
-    en: 'When we make the most of AI, our work becomes more effective and efficient, and economic opportunities can open up. We invite schools, communities, teachers and parents to join from the start.',
-    zh: '当我们充分发挥 AI 的价值，工作会更高效，经济机会也可能随之打开。我们邀请学校、社区、教师和家长从一开始就加入。',
+    id: 'Kalau kita bisa memaksimalkan AI, pekerjaan jadi lebih efektif dan efisien, dan peluang ekonomi bisa terbuka. Kami mengajak sekolah, komunitas, guru, dan orang tua untuk ikut Gerakan AI Literacy.',
+    en: 'When we make the most of AI, our work becomes more effective and efficient, and economic opportunities can open up. We invite schools, communities, teachers and parents to join the AI Literacy Movement.',
+    zh: '当我们充分发挥 AI 的价值，工作会更高效，经济机会也可能随之打开。我们邀请学校、社区、教师和家长参与人工智能素养运动。',
   },
   'ail.join.p1.title': { id: 'Memahami', en: 'Understand', zh: '理解' },
   'ail.join.p1.desc': { id: 'Mengetahui apa yang bisa dan tidak bisa dilakukan AI.', en: 'Know what AI can and cannot do.', zh: '了解 AI 能做什么、不能做什么。' },
@@ -1717,9 +1719,9 @@ export const pageTranslations: Record<string, TriText> = {
   'ail.join.role.school': { id: 'Gabung sebagai sekolah', en: 'Join as a school', zh: '以学校身份加入' },
   'ail.join.role.community': { id: 'Gabung sebagai komunitas', en: 'Join as a community', zh: '以社区身份加入' },
   'ail.join.role.parent': { id: 'Tanya sebagai guru atau orang tua', en: 'Ask as a teacher or parent', zh: '以教师或家长身份咨询' },
-  'ail.wa.school': { id: 'Halo SPI, saya dari sekolah yang ingin bergabung dengan Gerakan AI Literacy Indonesia (pembukaan 28 Oktober). Mohon info langkah selanjutnya.', en: 'Hello SPI, our school would like to join the AI Literacy Movement Indonesia (kick-off 28 October). Please tell us the next steps.', zh: '您好 SPI，我们学校希望加入 AI 素养运动（10 月 28 日启动）。请告知下一步流程。' },
-  'ail.wa.community': { id: 'Halo SPI, kami dari komunitas yang ingin bergabung dengan Gerakan AI Literacy Indonesia (pembukaan 28 Oktober). Mohon info langkah selanjutnya.', en: 'Hello SPI, our community would like to join the AI Literacy Movement Indonesia (kick-off 28 October). Please tell us the next steps.', zh: '您好 SPI，我们社区希望加入 AI 素养运动（10 月 28 日启动）。请告知下一步流程。' },
-  'ail.wa.parent': { id: 'Halo SPI, saya guru atau orang tua. Saya ingin tahu cara ikut Gerakan AI Literacy Indonesia (pembukaan 28 Oktober).', en: 'Hello SPI, I am a teacher or parent. I would like to know how to take part in the AI Literacy Movement Indonesia (kick-off 28 October).', zh: '您好 SPI，我是教师或家长，想了解如何参与 AI 素养运动（10 月 28 日启动）。' },
+  'ail.wa.school': { id: 'Halo SPI, saya dari sekolah yang ingin bergabung dengan Gerakan AI Literacy Indonesia. Mohon info langkah selanjutnya.', en: 'Hello SPI, our school would like to join the AI Literacy Movement Indonesia (kick-off 28 October). Please tell us the next steps.', zh: '您好 SPI，我们学校希望加入 AI 素养运动（10 月 28 日启动）。请告知下一步流程。' },
+  'ail.wa.community': { id: 'Halo SPI, kami dari komunitas yang ingin bergabung dengan Gerakan AI Literacy Indonesia. Mohon info langkah selanjutnya.', en: 'Hello SPI, our community would like to join the AI Literacy Movement Indonesia (kick-off 28 October). Please tell us the next steps.', zh: '您好 SPI，我们社区希望加入 AI 素养运动（10 月 28 日启动）。请告知下一步流程。' },
+  'ail.wa.parent': { id: 'Halo SPI, saya guru atau orang tua. Saya ingin tahu cara ikut Gerakan AI Literacy Indonesia.', en: 'Hello SPI, I am a teacher or parent. I would like to know how to take part in the AI Literacy Movement Indonesia (kick-off 28 October).', zh: '您好 SPI，我是教师或家长，想了解如何参与 AI 素养运动（10 月 28 日启动）。' },
 
   // Checklist before the opening: small steps that make joining easy to start
   'ail.check.eyebrow': { id: 'Sebelum 28 Oktober', en: 'Before 28 October', zh: '10 月 28 日之前' },
@@ -1832,3 +1834,5 @@ export const pageTranslations: Record<string, TriText> = {
   'ail.popup.later': { id: 'Nanti saja', en: 'Maybe later', zh: '稍后再说' },
   'ail.popup.close': { id: 'Tutup', en: 'Close', zh: '关闭' },
 };
+
+

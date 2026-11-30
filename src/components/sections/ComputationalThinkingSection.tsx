@@ -3,7 +3,15 @@ import { ASSETS } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { YouTubeEmbed } from '../common/YouTubeEmbed';
 import { useLanguage } from '../../i18n';
-import { ListTree, LayoutGrid, EyeOff, Waypoints } from 'lucide-react';
+import { ListTree, LayoutGrid, EyeOff, Waypoints, Search, Brain, Hammer, Lightbulb, Trophy } from 'lucide-react';
+
+const FLOW_STEPS = [
+  { icon: Search, title: 'Rasa Ingin Tahu', desc: 'Menstimulasi pertanyaan mendasar anak terhadap dunia di sekitarnya.' },
+  { icon: Brain, title: 'Think', desc: 'Menguraikan masalah (decomposition) dan merancang pola logika pemecahan.' },
+  { icon: Hammer, title: 'Build', desc: 'Merakit logika ke dalam kode atau sirkuit robotika secara bertahap.' },
+  { icon: Lightbulb, title: 'Innovate', desc: 'Menguji, mencari kesalahan (debugging), dan menyempurnakan fitur.' },
+  { icon: Trophy, title: 'Karya Nyata', desc: 'Mempublikasikan proyek yang bermanfaat dan dapat dicoba langsung oleh keluarga.' },
+];
 
 export const ComputationalThinkingSection: React.FC = () => {
   const { t } = useLanguage();
@@ -20,6 +28,45 @@ export const ComputationalThinkingSection: React.FC = () => {
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-blue-50 to-transparent rounded-full blur-[120px] opacity-70 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Filosofi Belajar Visual Flow: Rasa ingin tahu → Think → Build → Innovate → Karya nyata */}
+        <div className="relative mb-16 overflow-hidden rounded-[28px] border border-[#DCE7FB] bg-gradient-to-b from-[#F4F8FF] to-white p-6 shadow-[0_30px_60px_-44px_rgba(4,26,90,0.5)] sm:p-10">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-[#FFC928] px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-[#041A5A]">
+              Alur Filosofi Belajar SPI
+            </span>
+            <h3 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#041A5A] text-balance sm:text-4xl">
+              Dari Rasa Ingin Tahu Menjadi Karya Nyata
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Setiap anak dibimbing melalui lima tahap yang terstruktur.
+            </p>
+          </div>
+
+          <ol className="relative grid gap-5 lg:grid-cols-5 lg:gap-4">
+            {/* line that links the stages on desktop */}
+            <span aria-hidden="true" className="absolute left-[10%] right-[10%] top-7 hidden h-0 border-t-2 border-dashed border-[#9DBEF7] lg:block" />
+            {FLOW_STEPS.map((step, i) => {
+              const Icon = step.icon;
+              const last = i === FLOW_STEPS.length - 1;
+              return (
+                <li key={step.title} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
+                  {/* vertical line on phones */}
+                  {!last && <span aria-hidden="true" className="absolute bottom-[-1.25rem] left-7 top-14 w-0 border-l-2 border-dashed border-[#9DBEF7] lg:hidden" />}
+                  <span className={`relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl shadow-[0_14px_24px_-12px_rgba(24,112,255,0.7)] ring-4 ring-[#F4F8FF] ${last ? 'bg-[#FFC928] text-[#041A5A]' : 'bg-[#1870FF] text-white'}`}>
+                    <Icon className="size-7" aria-hidden="true" />
+                    <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-[#041A5A] text-xs font-black text-white ring-2 ring-white">{i + 1}</span>
+                  </span>
+                  <div className={`min-w-0 flex-1 rounded-2xl border bg-white p-4 shadow-[0_1px_2px_rgba(4,26,90,0.04)] lg:mt-5 lg:w-full lg:p-5 ${last ? 'border-[#FFC928]' : 'border-[#E3EAF8]'}`}>
+                    <h4 className="text-lg font-black text-[#041A5A]">{step.title}</h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.desc}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
         {/* Phones: heading → video → concepts. Desktop: heading + concepts left, media right. */}
         <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-20 gap-y-8 lg:gap-y-10">
 

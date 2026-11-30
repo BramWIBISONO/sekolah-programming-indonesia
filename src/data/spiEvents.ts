@@ -33,6 +33,26 @@ export interface SpiEvent {
 
 export const SPI_EVENTS: SpiEvent[] = [
   {
+    id: 'hour-of-code-2026',
+    date: '2026-12-01',
+    endDate: '2026-12-15',
+    featured: true,
+    location: 'Online · Codementum',
+    poster: 'assets/events/hour-of-code-2026.webp',
+    registerPath: '/acara/hour-of-code-2026/daftar',
+    registerLabel: { id: 'Daftar lomba', en: 'Register for the competition', zh: '报名比赛' },
+    title: {
+      id: '6th International Coding Competition: Hour of Code 2026',
+      en: '6th International Coding Competition: Hour of Code 2026',
+      zh: '第六届国际编程比赛：Hour of Code 2026',
+    },
+    description: {
+      id: 'Lomba coding internasional gratis dari Codementum untuk pelajar SD, SMP, dan SMA. Selesaikan 20 tantangan dengan Block, Python, atau JavaScript dan menangkan hadiahnya.',
+      en: 'A free international coding competition from Codementum for primary, middle and high school students. Complete 20 challenges in Block, Python or JavaScript and win a prize.',
+      zh: '由 Codementum 举办的免费国际编程比赛，面向小学、初中和高中学生。用 Block、Python 或 JavaScript 完成 20 个挑战并赢取奖品。',
+    },
+  },
+  {
     id: 'ai-literacy-kickoff-2026',
     date: '2026-10-28',
     featured: true,

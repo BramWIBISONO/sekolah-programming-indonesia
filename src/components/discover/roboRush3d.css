@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../../../spi_codeverse_3d_roborush_the_robot_adventure.html";
+
+@theme {
+  --color-spi-blue: #176df8;
+  --color-spi-accent: #1683ff;
+  --color-spi-light: #89beff;
+  --color-spi-navy: #041a5a;
+  --color-spi-yellow: #ffc928;
+  --color-spi-surface: #f7f8fc;
+  --font-heading: Poppins, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

@@ -15,7 +15,11 @@
     "lint": "tsc --noEmit",
     "check:i18n": "node scripts/check-i18n.mjs",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "admin:create": "node server/create-admin.js",
+    "backup:data": "node server/backup-data.js",
+    "resources:generate": "node scripts/generate-resources.mjs",
+    "test:growth": "node scripts/test-growth.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -43,6 +47,7 @@
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "gh-pages": "^6.3.0",
+    "pdfkit": "^0.20.2",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",

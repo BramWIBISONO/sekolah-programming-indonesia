@@ -7,17 +7,20 @@ import { faqTranslations } from './translations/faq';
 import { pageTranslations } from './translations/pages';
 import { seoTranslations } from './translations/seo';
 import { msTranslations } from './translations/ms';
+import { jaTranslations } from './translations/ja';
+import { neTranslations } from './translations/ne';
+import { hiTranslations } from './translations/hi';
 
 /** Trilingual sources (id/en/zh side by side), merged over the per-language dictionaries. */
 const TRI_SOURCES: Record<string, TriText>[] = [sectionTranslations, faqTranslations, pageTranslations, seoTranslations];
 
-export type Language = 'id' | 'en' | 'zh' | 'ms';
+export type Language = 'id' | 'en' | 'zh' | 'ms' | 'ja' | 'ne' | 'hi';
 
 type TranslationDict = Record<string, string>;
 
 const buildDict = (base: TranslationDict, lang: Language): TranslationDict => {
-  // Malay has no entries in the trilingual sources yet, so it takes the Indonesian text for them.
-  const source: 'id' | 'en' | 'zh' = lang === 'ms' ? 'id' : lang;
+  // Other locales fallback to English for section translations if not yet fully localized
+  const source: 'id' | 'en' | 'zh' = lang === 'zh' ? 'zh' : lang === 'id' || lang === 'ms' ? 'id' : 'en';
   const merged: TranslationDict = { ...base };
   for (const tri of TRI_SOURCES) {
     for (const [key, entry] of Object.entries(tri)) {
@@ -31,12 +34,22 @@ const TRANSLATIONS: Record<Language, TranslationDict> = {
   id: buildDict(idTranslations, 'id'),
   en: buildDict(enTranslations, 'en'),
   zh: buildDict(zhTranslations, 'zh'),
-  // Malay overrides go last so they win over the Indonesian text
   ms: { ...buildDict(idTranslations, 'ms'), ...msTranslations },
+  ja: { ...buildDict(enTranslations, 'ja'), ...jaTranslations },
+  ne: { ...buildDict(enTranslations, 'ne'), ...neTranslations },
+  hi: { ...buildDict(enTranslations, 'hi'), ...hiTranslations },
 };
 
-/** Value for <html lang>, which needs the full locale for Simplified Chinese. */
-const HTML_LANG: Record<Language, string> = { id: 'id', en: 'en', zh: 'zh-CN', ms: 'ms' };
+/** Value for <html lang> */
+const HTML_LANG: Record<Language, string> = {
+  id: 'id',
+  en: 'en',
+  zh: 'zh-CN',
+  ms: 'ms',
+  ja: 'ja',
+  ne: 'ne',
+  hi: 'hi'
+};
 
 const warnedKeys = new Set<string>();
 const warnMissing = (lang: Language, key: string) => {
@@ -65,7 +78,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [lang, setLangState] = useState<Language>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === 'id' || stored === 'en' || stored === 'zh' || stored === 'ms') return stored;
+      if (['id', 'en', 'zh', 'ms', 'ja', 'ne', 'hi'].includes(stored as string)) return stored as Language;
     } catch {}
     return 'id';
   });

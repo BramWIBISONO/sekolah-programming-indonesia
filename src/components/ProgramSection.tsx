@@ -100,6 +100,8 @@ export const ProgramSection: React.FC<ProgramSectionProps> = ({ onSelectProgram 
             </motion.article>
           ))}
         </div>
+
+
       </div>
     </section>
   );

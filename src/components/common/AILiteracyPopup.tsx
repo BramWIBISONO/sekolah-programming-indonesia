@@ -85,9 +85,6 @@ export const AILiteracySlide: React.FC<AILiteracySlideProps> = ({ onClose, onNav
           {t('ail.eyebrow')}
         </p>
         <div className="space-y-3">
-          <span className="inline-flex items-center rounded-full bg-[#FFC928] px-4 py-1.5 text-xs font-black text-[#041A5A] sm:text-sm">
-            {t('ail.kickoff.label')} · {t('ail.kickoff.date')}
-          </span>
           <h2 id="ail-popup-title" className="text-3xl font-black leading-[1.08] tracking-tight text-[#041A5A] sm:text-4xl">
             {t('ail.join.title')}
           </h2>
@@ -116,3 +113,4 @@ export const AILiteracySlide: React.FC<AILiteracySlideProps> = ({ onClose, onNav
     </>
   );
 };
+

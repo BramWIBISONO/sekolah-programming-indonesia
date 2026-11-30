@@ -338,6 +338,146 @@ export const SPI_ARTICLES: SpiArticle[] = [
       },
     ],
   },
+  {
+    slug: 'mengapa-computational-thinking-penting-sebelum-coding',
+    category: 'Computational Thinking',
+    icon: 'think',
+    title: 'Mengapa Computational Thinking Penting Bahkan Sebelum Anak Belajar Coding?',
+    excerpt: 'Coding adalah bahasa penyampaian, namun computational thinking adalah fondasi cara bernalar. Memahami logika pemecahan masalah membuat anak siap menghadapi berbagai tantangan digital.',
+    sections: [
+      {
+        heading: 'Fondasi Sebelum Menulis Sintaks',
+        paragraphs: [
+          'Banyak yang mengira belajar teknologi harus langsung dimulai dari mengetik baris kode yang rumit. Faktanya, tanpa kemampuan berpikir komputasional, anak sering kali hanya menyalin kode tanpa memahami logika di baliknya.',
+          'Computational Thinking melatih empat pilar esensial: Decomposition (memecah masalah), Pattern Recognition (mengenali pola berulang), Abstraction (fokus pada esensi), dan Algorithm Design (merancang langkah sistematis).'
+        ]
+      },
+      {
+        heading: 'Relevansi dalam Kehidupan Sehari-hari',
+        paragraphs: [
+          'Cara berpikir ini tidak hanya berguna di depan komputer. Saat merencanakan jadwal belajar, menyelesaikan teka-teki logika, hingga mengorganisasi barang di rumah, anak yang terlatih secara komputasional akan terbiasa menyusun strategi secara tenang dan terstruktur.'
+        ]
+      },
+      {
+        heading: 'Langkah Lanjutan',
+        paragraphs: [
+          'Ingin anak belajar lebih jauh melalui praktik dan project nyata? Kenali program SPI dan coba kelasnya.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'ai-literacy-untuk-anak-bukan-sekadar-bisa-menggunakan-ai',
+    category: 'Artificial Intelligence',
+    icon: 'ai',
+    title: 'AI Literacy untuk Anak: Bukan Sekadar Bisa Menggunakan AI',
+    excerpt: 'Di era AI generatif, tantangannya bukan lagi siapa yang bisa bertanya pada bot, melainkan siapa yang memiliki nalar kritis untuk memverifikasi dan mengarahkan hasilnya.',
+    sections: [
+      {
+        heading: 'Konsumen Pasif vs Pencipta Aktif',
+        paragraphs: [
+          'Anak-anak saat ini tumbuh sebagai generasi AI-native. Mereka dengan cepat dapat menggunakan ChatGPT, generator gambar, atau filter cerdas. Namun, apakah mereka memahami bagaimana sistem tersebut bekerja?',
+          'AI Literacy mengajarkan etika, keterbatasan data, bias algoritma, serta bagaimana menyusun prompt yang tepat agar AI menjadi asisten produktivitas, bukan pengganti kemampuan berpikir mandiri.'
+        ]
+      },
+      {
+        heading: 'Membangun Kebiasaan Kritis Sejak Dini',
+        paragraphs: [
+          'Anak perlu dibiasakan untuk selalu memverifikasi fakta dan tidak menelan mentah-mentah jawaban yang diberikan oleh mesin. Pertanyaan seperti "Dari mana sumber informasi ini?" dan "Apakah logika jawaban ini masuk akal?" harus menjadi kebiasaan berpikir.'
+        ]
+      },
+      {
+        heading: 'Langkah Lanjutan',
+        paragraphs: [
+          'Ingin anak belajar lebih jauh melalui praktik dan project nyata? Kenali program SPI dan coba kelasnya.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'bagaimana-project-based-learning-membantu-anak-belajar-dari-kesalahan',
+    category: 'Metode Pembelajaran',
+    icon: 'innovate',
+    title: 'Bagaimana Project-Based Learning Membantu Anak Belajar dari Kesalahan?',
+    excerpt: 'Melalui pembuatan proyek nyata, kesalahan bukan lagi momok yang menakutkan, melainkan teka-teki logika yang seru untuk dipecahkan.',
+    sections: [
+      {
+        heading: 'Teori Bertemu Praktik Nyata',
+        paragraphs: [
+          'Membaca buku panduan saja jarang menimbulkan antusiasme belajar yang bertahan lama. Dalam Project-Based Learning (PBL), anak memiliki tujuan konkret: membuat game mereka sendiri, merancang simulator alarm, atau membangun website portofolio.',
+          'Ketika proyek tidak berjalan sesuai harapan, anak secara alami belajar proses debugging: menelusuri bug baris demi baris, menguji hipotesis, dan merasakan kepuasan luar biasa saat proyeknya akhirnya berhasil berfungsi.'
+        ]
+      },
+      {
+        heading: 'Menumbuhkan Growth Mindset',
+        paragraphs: [
+          'PBL membentuk ketahanan mental (grit). Anak memahami bahwa trial and error adalah bagian lumrah dari inovasi teknologi. Rasa percaya diri mereka tumbuh karena karya tersebut lahir dari dedikasi dan pemecahan masalah mereka sendiri.'
+        ]
+      },
+      {
+        heading: 'Langkah Lanjutan',
+        paragraphs: [
+          'Ingin anak belajar lebih jauh melalui praktik dan project nyata? Kenali program SPI dan coba kelasnya.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'belajar-robotics-menghubungkan-ide-logika-dan-dunia-nyata',
+    category: 'Robotics & Engineering',
+    icon: 'engineering',
+    title: 'Belajar Robotics: Menghubungkan Ide, Logika, dan Dunia Nyata',
+    excerpt: 'Robotika membawa baris kode di layar komputer menjadi aksi fisik yang nyata: roda berputar, lampu menyala, dan sensor merespons lingkungan.',
+    sections: [
+      {
+        heading: 'Menjembatani Software dan Hardware',
+        paragraphs: [
+          'Bagi banyak anak, pemrograman terasa lebih hidup ketika mereka dapat melihat langsung pengaruh kode terhadap objek fisik di dunia nyata.',
+          'Saat merakit robot sederhana dengan sensor ultrasonik dan motor servo, anak belajar konsep fisika, mekanika, elektronika dasar, dan algoritma kendali dalam satu kesatuan proyek terpadu.'
+        ]
+      },
+      {
+        heading: 'Melatih Ketelitian dan Koordinasi',
+        paragraphs: [
+          'Merakit kabel, memastikan polaritas baterai tepat, dan mengkalibrasi pembacaan sensor melatih kesabaran serta ketelitian visual-motorik yang sangat berharga bagi perkembangan anak.'
+        ]
+      },
+      {
+        heading: 'Langkah Lanjutan',
+        paragraphs: [
+          'Ingin anak belajar lebih jauh melalui praktik dan project nyata? Kenali program SPI dan coba kelasnya.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'peran-orang-tua-dalam-menumbuhkan-kreativitas-digital-anak',
+    category: 'Peran Orang Tua',
+    icon: 'ecosystem',
+    title: 'Peran Orang Tua dalam Menumbuhkan Kreativitas Digital Anak',
+    excerpt: 'Mendampingi anak di era layar gadget bukan berarti harus menjadi ahli coding, melainkan menjadi fasilitator rasa ingin tahu dan diskusi sehat.',
+    sections: [
+      {
+        heading: 'Mengubah Screen Time Menjadi Creative Time',
+        paragraphs: [
+          'Gawai sering kali dianggap sebagai pemicu ketergantungan pasif. Namun dengan bimbingan yang tepat, screen time dapat ditransformasikan menjadi wadah berkreasi: menggambar ilustrasi digital, menyusun alur cerita game, atau merancang animasi edukatif.',
+          'Orang tua tidak perlu merasa minder jika tidak memiliki latar belakang IT. Cukup luangkan waktu untuk bertanya: "Bisa ceritakan bagaimana aturan main game buatanmu ini?" atau "Bagaimana cara kerja animasi ini?".'
+        ]
+      },
+      {
+        heading: 'Dukungan Moral dan Apresiasi Proses',
+        paragraphs: [
+          'Apresiasi terhadap usaha anak saat memecahkan masalah jauh lebih berdampak daripada sekadar memuji hasil akhir. Dukungan emosional yang hangat membangun ketertarikan anak untuk terus bereksplorasi secara positif di dunia digital.'
+        ]
+      },
+      {
+        heading: 'Langkah Lanjutan',
+        paragraphs: [
+          'Ingin anak belajar lebih jauh melalui praktik dan project nyata? Kenali program SPI dan coba kelasnya.'
+        ]
+      }
+    ]
+  },
 ];
 
 export const getArticle = (slug: string): SpiArticle | undefined => SPI_ARTICLES.find((a) => a.slug === slug);

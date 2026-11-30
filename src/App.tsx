@@ -3,6 +3,9 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { LazyMount } from './components/common/LazyMount';
 
+const SpiDigitalSystemSection = lazy(() => import('./components/sections/SpiDigitalSystemSection').then(({ SpiDigitalSystemSection }) => ({ default: SpiDigitalSystemSection })));
+import { AlumniUniversitySection } from './components/sections/AlumniUniversitySection';
+
 import { labCategoryByPath } from './data/labCategories';
 import { CORPORATE_OVERVIEW_PATH, corporateTrackByPath, isCorporatePath } from './data/corporateTraining';
 import { WhatsAppButton } from './components/common/WhatsAppButton';
@@ -10,6 +13,7 @@ import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
 import { SEO_PAGES, NOINDEX_PREFIXES } from './constants/seo';
 import { applyPageSeo } from './utils/seo';
+import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
 
 // Below-the-fold homepage sections, footer and chatbot load after the hero, so the first screen is not held back.
 const ExperienceSection = lazy(() => import('./components/ExperienceSection').then(({ ExperienceSection }) => ({ default: ExperienceSection })));
@@ -32,6 +36,8 @@ const ClassroomExperienceSection = lazy(() => import('./components/sections/Clas
 const StudentAchievementSection = lazy(() => import('./components/sections/StudentAchievementSection').then(({ StudentAchievementSection }) => ({ default: StudentAchievementSection })));
 const HomepagePartnerLogosSection = lazy(() => import('./components/sections/HomepagePartnerLogosSection').then(({ HomepagePartnerLogosSection }) => ({ default: HomepagePartnerLogosSection })));
 const FindSPINearYouSection = lazy(() => import('./components/sections/FindSPINearYouSection').then(({ FindSPINearYouSection }) => ({ default: FindSPINearYouSection })));
+const CodeversePage = lazy(() => import('./components/discover/CodeversePage').then(({ CodeversePage }) => ({ default: CodeversePage })));
+const CodeverseTeaser = lazy(() => import('./components/discover/CodeversePage').then(({ CodeverseTeaser }) => ({ default: CodeverseTeaser })));
 const ProgramSelectorSection = lazy(() => import('./components/sections/ProgramSelectorSection').then(({ ProgramSelectorSection }) => ({ default: ProgramSelectorSection })));
 const WhySPIVideoSection = lazy(() => import('./components/sections/WhySPIVideoSection').then(({ WhySPIVideoSection }) => ({ default: WhySPIVideoSection })));
 const ClassSelectionSection = lazy(() => import('./components/sections/ClassSelectionSection').then(({ ClassSelectionSection }) => ({ default: ClassSelectionSection })));
@@ -50,7 +56,6 @@ const InSchoolProgramPage = lazy(() => import('./components/pages/InSchoolProgra
 const AboutPage = lazy(() => import('./components/pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
 const CareerPage = lazy(() => import('./components/pages/CareerPage').then(({ CareerPage }) => ({ default: CareerPage })));
 const AILiteracyPage = lazy(() => import('./components/pages/AILiteracyPage').then(({ AILiteracyPage }) => ({ default: AILiteracyPage })));
-const AILiteracyJoinSection = lazy(() => import('./components/sections/AILiteracyJoinSection').then(({ AILiteracyJoinSection }) => ({ default: AILiteracyJoinSection })));
 const OpeningPopup = lazy(() => import('./components/common/OpeningPopup').then(({ OpeningPopup }) => ({ default: OpeningPopup })));
 const ProjectsPage = lazy(() => import('./components/pages/ProjectsPage').then(({ ProjectsPage }) => ({ default: ProjectsPage })));
 const LearningJourneyPage = lazy(() => import('./components/pages/LearningJourneyPage').then(({ LearningJourneyPage }) => ({ default: LearningJourneyPage })));
@@ -62,9 +67,13 @@ const AchievementPage = lazy(() => import('./components/pages/AchievementPage').
 const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
 const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
 const WorkshopRegisterPage = lazy(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
+const HourOfCodeRegisterPage = lazy(() => import('./components/pages/HourOfCodeRegisterPage').then(({ HourOfCodeRegisterPage }) => ({ default: HourOfCodeRegisterPage })));
 const AILiteracyRegisterPage = lazy(() => import('./components/pages/AILiteracyRegisterPage').then(({ AILiteracyRegisterPage }) => ({ default: AILiteracyRegisterPage })));
 const CsrPage = lazy(() => import('./components/pages/CsrPage').then(({ CsrPage }) => ({ default: CsrPage })));
 const AdminPage = lazy(() => import('./components/pages/AdminPage').then(({ AdminPage }) => ({ default: AdminPage })));
+const ResourcesCtaBand = lazy(() => import('./features/resources/ResourcesCtaBand').then(({ ResourcesCtaBand }) => ({ default: ResourcesCtaBand })));
+const FreeResourcesPage = lazy(() => import('./features/resources/FreeResourcesPage').then(({ FreeResourcesPage }) => ({ default: FreeResourcesPage })));
+const PartnerPage = lazy(() => import('./features/partner/PartnerPage').then(({ PartnerPage }) => ({ default: PartnerPage })));
 const DiscoveryReportPage = lazy(() => import('./components/pages/DiscoveryReportPage').then(({ DiscoveryReportPage }) => ({ default: DiscoveryReportPage })));
 
 // Modals are requested only after a visitor opens one.
@@ -84,6 +93,9 @@ const pathFromUrl = () => {
   return rel === '' ? '/' : rel;
 };
 
+/** Pages where the opening pop-up stays away: registration forms, the free guides, the games and the admin area. */
+const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar'];
+
 function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(pathFromUrl);
   useEffect(() => {
@@ -92,6 +104,16 @@ function AppContent() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  const [showIntro, setShowIntro] = useState(() => {
+    if (pathFromUrl() !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try { return !sessionStorage.getItem('spi-intro'); } catch { return true; }
+  });
+  useEffect(() => {
+    if (!showIntro) return;
+    try { sessionStorage.setItem('spi-intro', '1'); } catch { /* Storage is optional. */ }
+    const timer = window.setTimeout(() => setShowIntro(false), 1400);
+    return () => window.clearTimeout(timer);
+  }, [showIntro]);
   const [isTrialModalOpen, setIsTrialModalOpen] = useState<boolean>(false);
   const [isRegistrationMode, setIsRegistrationMode] = useState<boolean>(false);
   const { t } = useLanguage();
@@ -158,6 +180,7 @@ function AppContent() {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-[#070D18] text-[#0B1220] dark:text-[#F8FAFC] selection:bg-[#1870FF] selection:text-white font-sans antialiased transition-colors">
       
+      {showIntro && currentPath === '/' && <div aria-hidden="true" className="spi-entry-mark">SPI <span>Think → Build → Innovate</span></div>}
       {/* Global Navigation Bar */}
       <Navbar
         currentPath={currentPath}
@@ -176,7 +199,7 @@ function AppContent() {
               const el = document.getElementById('programs-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }} />
-            
+
             <Suspense fallback={null}>
             {/* 02. Mengapa coding & AI penting sekarang, lalu Mengapa SPI Berbeda */}
             <LazyMount>
@@ -202,7 +225,7 @@ function AppContent() {
                 <CurriculumExplorerSection onNavigate={handleNavigate} />
             </LazyMount>
             <LazyMount>
-                <ProgramSelectorSection onNavigate={handleNavigate} />
+                <CodeverseTeaser onNavigate={handleNavigate} />
             </LazyMount>
 
             {/* 05. Learning Journey: From Curiosity to Creation Roadmap */}
@@ -223,6 +246,9 @@ function AppContent() {
                 <MentorSection />
             </LazyMount>
             <LazyMount>
+                <ResourcesCtaBand onNavigate={handleNavigate} />
+            </LazyMount>
+            <LazyMount>
                 <StudentAchievementSection onNavigate={handleNavigate} />
             </LazyMount>
             <LazyMount>
@@ -235,10 +261,14 @@ function AppContent() {
                 <HomepagePartnerLogosSection onNavigate={handleNavigate} />
             </LazyMount>
 
-            {/* Gerakan AI Literacy: ajakan bergabung, setelah mitra dan sebelum lokasi */}
-            <LazyMount anchorId="ai-literacy-section">
-                <AILiteracyJoinSection onNavigate={handleNavigate} />
+            <AlumniUniversitySection />
+
+            {/* SPI Digital System (LMS) Section (HOME-03) */}
+            <LazyMount>
+                <SpiDigitalSystemSection onNavigate={handleNavigate} />
             </LazyMount>
+
+
 
             {/* 08. Lokasi & FAQ: Format Belajar Fleksibel, Peta Lokasi Resmi, Kemitraan & FAQ */}
             <LazyMount>
@@ -270,7 +300,7 @@ function AppContent() {
         )}
 
         {currentPath === '/discover' && (
-          <ProgramSelectorSection onNavigate={handleNavigate} />
+          <><ProgramSelectorSection onNavigate={handleNavigate} /><CodeversePage onOpenTrial={() => handleOpenTrial('SPI Core')} /></>
         )}
 
         {currentPath === '/discover/report' && (
@@ -315,6 +345,12 @@ function AppContent() {
           <CareerPage onBack={() => handleNavigate('/')} />
         )}
 
+        {GROWTH_ENABLED && currentPath === RESOURCES_PATH && (
+          <FreeResourcesPage onNavigate={handleNavigate} />
+        )}
+
+        {GROWTH_ENABLED && currentPath === PARTNER_PATH && <PartnerPage />}
+
         {currentPath === '/projects' && (
           <ProjectsPage onBack={() => handleNavigate('/')} onPlayVideo={handleOpenVideo} onOpenTrial={() => handleOpenTrial('SPI Core')} />
         )}
@@ -354,6 +390,10 @@ function AppContent() {
 
         {currentPath === '/ai-literacy/daftar' && (
           <AILiteracyRegisterPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPath === '/acara/hour-of-code-2026/daftar' && (
+          <HourOfCodeRegisterPage onNavigate={handleNavigate} />
         )}
 
         {currentPath === '/acara/workshop-series-2026/daftar' && (
@@ -407,8 +447,12 @@ function AppContent() {
       )}
 
       <Suspense fallback={null}>
-        {currentPath !== '/ai-literacy/daftar' && currentPath !== '/acara/workshop-series-2026/daftar' && (
-          <OpeningPopup onNavigate={handleNavigate} onRegister={() => handleOpenRegistration('SPI Core')} />
+        {!POPUP_QUIET_PREFIXES.some((p) => currentPath.startsWith(p)) && (
+          <OpeningPopup
+            onNavigate={handleNavigate}
+            onRegister={() => handleOpenRegistration('SPI Core')}
+            onOpenTrial={() => handleOpenTrial('SPI Core')}
+          />
         )}
       </Suspense>
       <WhatsAppButton />
@@ -454,3 +498,7 @@ export default function App() {
     </ThemeProvider>
   );
 }
+
+
+
+

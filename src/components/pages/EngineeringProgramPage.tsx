@@ -6,6 +6,7 @@ import { SpiIcon, type SpiIconName } from '../illustrations/SpiIcon';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
 import { useLanguage } from '../../i18n';
 import { SpotlightLayer, useSpotlight } from '../common/Spotlight';
+import { SpiVideoPlayer } from '../common/SpiVideoPlayer';
 
 /** Who SPI Engineering is for (titles and descriptions live in eng.who.*). */
 const ENG_AUDIENCES: { key: string; icon: SpiIconName }[] = [
@@ -157,6 +158,28 @@ export const EngineeringProgramPage: React.FC<EngineeringProgramPageProps> = ({ 
         ]}
         bottomFill="#F8FAFC"
       />
+
+      {/* Computational Thinking Video Section (PROGRAM-01) */}
+      <section className="py-12 bg-white border-b border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1870FF] bg-[#1870FF]/10 px-3 py-1 rounded-full">
+              Fondasi Berpikir Komputasional
+            </span>
+            <h3 className="mt-2 text-2xl sm:text-3xl font-black text-[#041A5A]">
+              Logika Kuat untuk Penerapan Engineering
+            </h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Pelajari bagaimana logika computational thinking menjadi landasan penting dalam memecahkan masalah arsitektur software dan IoT modern.
+            </p>
+          </div>
+          <SpiVideoPlayer
+            src="assets/videos/programs/computational-thinking-spi-core.mp4"
+            title="Computational Thinking - SPI Engineering"
+            subtitle="Fondasi logika analisis dan arsitektur teknologi"
+          />
+        </div>
+      </section>
 
       {/* 2. Overview & Philosophy (Mengapa Hadir) */}
       <section className="py-24 bg-slate-50 border-b border-slate-100">

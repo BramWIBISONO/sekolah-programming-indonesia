@@ -5,12 +5,14 @@ import { useLanguage } from '../../i18n';
 import { promoDaysLeft } from '../../utils/promo';
 import { PromoSlide } from './PromoPopup';
 import { AILiteracySlide } from './AILiteracyPopup';
+import { ResourcesSlide, TrialPosterSlide } from './InfoSlides';
+import { GROWTH_ENABLED } from '../../features/growth/api';
 
 /** Remembers that the visitor closed the pop-up in this tab, so it does not return on every page. */
 const STORAGE_KEY = 'spi-opening-popup-dismissed';
 
 interface Slide {
-  key: 'promo' | 'ai';
+  key: 'promo' | 'trial' | 'ai' | 'resources';
   /** Short name shown when the visitor moves to this slide. */
   label: string;
   /** Id of the slide heading, used as the dialog name. */
@@ -21,6 +23,7 @@ interface Slide {
 interface OpeningPopupProps {
   onNavigate: (path: string) => void;
   onRegister: () => void;
+  onOpenTrial: () => void;
 }
 
 /**
@@ -28,7 +31,7 @@ interface OpeningPopupProps {
  * a teaser for the next slide, swipe on touch screens, and the arrow keys. It appears a moment after the first
  * page of a tab, and closes with the X, Escape, a click outside, or "Nanti saja".
  */
-export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegister }) => {
+export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegister, onOpenTrial }) => {
   const { t } = useLanguage();
   const reduce = !!useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -76,11 +79,27 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
         ]
       : []),
     {
+      key: 'trial' as const,
+      label: t('popup.trial.label'),
+      titleId: 'trial-popup-title',
+      render: (done: () => void) => <TrialPosterSlide onClose={done} onOpenTrial={onOpenTrial} />,
+    },
+    {
       key: 'ai' as const,
       label: t('ail.nav'),
       titleId: 'ail-popup-title',
       render: (done: () => void) => <AILiteracySlide onClose={done} onNavigate={onNavigate} />,
     },
+    ...(GROWTH_ENABLED
+      ? [
+          {
+            key: 'resources' as const,
+            label: t('popup.resources.label'),
+            titleId: 'resources-popup-title',
+            render: (done: () => void) => <ResourcesSlide onClose={done} onNavigate={onNavigate} />,
+          },
+        ]
+      : []),
   ];
   countRef.current = slides.length;
   const current = Math.min(index, slides.length - 1);

@@ -7,6 +7,8 @@ import { ArrowRight, Trophy, Medal, Star, ChevronRight, Award } from 'lucide-rea
 import { ASSETS } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { useLanguage } from '../../i18n';
+import { AchievementVisualDocumentation } from '../achievement/AchievementVisualDocumentation';
+import { AchievementVideoSection } from '../achievement/AchievementVideoSection';
 
 interface AchievementPageProps {
   onBack: () => void;
@@ -307,6 +309,9 @@ export const AchievementPage: React.FC<AchievementPageProps> = ({ onBack, onOpen
         </div>
       </section>
 
+      {/* Video: celebration of the STEAM Competition 2025 winners */}
+      <AchievementVideoSection />
+
       {/* 3. Achievement Timeline Section (2025 -> 2026) */}
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -569,6 +574,9 @@ export const AchievementPage: React.FC<AchievementPageProps> = ({ onBack, onOpen
           </p>
         </div>
       </section>
+
+      {/* Visual Documentation of Student Journey (ACHIEVEMENT-01) */}
+      <AchievementVisualDocumentation />
 
       {/* 8. CTA Section */}
       <section className="py-24 relative overflow-hidden bg-white">

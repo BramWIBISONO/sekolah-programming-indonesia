@@ -238,3 +238,22 @@ button:not(:disabled):not([aria-disabled='true']):active {
   .spi-card:hover { transform: none; }
   button:not(:disabled):active { scale: 1; }
 }
+.spi-entry-mark {
+  pointer-events: none;
+  position: fixed;
+  z-index: 85;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background: #041a5a;
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  animation: spi-entry 1.4s both;
+}
+.spi-entry-mark span { display: block; font-size: .85rem; white-space: nowrap; color: #ffc928; }
+@keyframes spi-entry { 0%,100% { opacity: 0; } 20%,65% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .spi-entry-mark { display: none; } }

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
@@ -8,6 +9,7 @@ import fs from 'fs';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { query, get, run } from './db.js';
+import { registerGrowthRoutes } from './growth/routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -380,6 +382,10 @@ app.post('/api/referral-entries', (req, res) => {
   fs.appendFileSync(REFERRAL_CSV, `${row}\n`, 'utf8');
   res.status(201).json({ saved: true, ...stamp });
 });
+
+// ─── GROWTH: free resource leads, freelance marketing partners, and their admin views ─────────
+// Stored in data/*.json and data/*.csv (see server/growth/store.js). Local only; gitignored.
+registerGrowthRoutes(app, { authenticateToken, requireAdmin, handleError });
 
 // Malformed JSON and similar request errors: short message, no stack trace.
 app.use((err, req, res, next) => {

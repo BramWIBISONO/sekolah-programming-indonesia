@@ -16,6 +16,38 @@ export const seoTranslations: Record<string, TriText> = {
     zh: 'Sekolah Programming Indonesia 通过编程与 AI 技术，帮助孩子培养逻辑思维、解决问题的能力，并完成真实项目。可免费试听。',
   },
 
+  'seo.free_resources.title': {
+    id: 'Panduan Belajar Gratis: Coding, Robotik & AI untuk Anak | SPI',
+    en: 'Free Learning Guides: Coding, Robotics & AI for Kids | SPI',
+    zh: '免费学习指南：儿童编程、机器人与 AI | SPI',
+  },
+  'seo.free_resources.desc': {
+    id: 'Unduh panduan PDF gratis dari SPI untuk mengenalkan anak pada Scratch, robotika, kecerdasan buatan, Python, dan pembuatan website.',
+    en: 'Download free PDF guides from SPI that introduce children to Scratch, robotics, artificial intelligence, Python and web development.',
+    zh: '免费下载 SPI 的 PDF 指南，带孩子认识 Scratch、机器人、人工智能、Python 与网页开发。',
+  },
+  'seo.partner.title': {
+    id: 'SPI Freelance Marketing Partner: Bergabung & Dapatkan Komisi | SPI',
+    en: 'SPI Freelance Marketing Partner: Join and Earn Commissions | SPI',
+    zh: 'SPI 自由营销合作伙伴：加入并赚取佣金 | SPI',
+  },
+  'seo.partner.desc': {
+    id: 'Bergabung sebagai mitra marketing independen SPI, perkenalkan program edukasi teknologi ke jaringan Anda, dan dapatkan komisi dari pendaftaran siswa.',
+    en: 'Join SPI as an independent marketing partner, introduce technology education programs to your network and earn commissions from student enrollments.',
+    zh: '成为 SPI 独立营销合作伙伴，向您的人脉介绍科技教育课程，并从学员报名中获得佣金。',
+  },
+
+  'seo.hoc.title': {
+    id: 'Daftar Lomba Hour of Code 2026 | Sekolah Programming Indonesia',
+    en: 'Register for Hour of Code 2026 | Sekolah Programming Indonesia',
+    zh: '报名 Hour of Code 2026 | Sekolah Programming Indonesia',
+  },
+  'seo.hoc.desc': {
+    id: 'Daftar 6th International Coding Competition: Hour of Code 2026, 1 sampai 15 Desember 2026. Gratis untuk pelajar SD, SMP, dan SMA.',
+    en: 'Register for the 6th International Coding Competition: Hour of Code 2026, 1 to 15 December 2026. Free for primary, middle and high school students.',
+    zh: '报名第六届国际编程比赛 Hour of Code 2026，2026 年 12 月 1 日至 15 日，面向中小学生免费。',
+  },
+
   'seo.core.title': {
     id: 'SPI Core: Kelas Coding & Programming untuk Anak | SPI',
     en: 'SPI Core: Coding & Programming Classes for Kids | SPI',

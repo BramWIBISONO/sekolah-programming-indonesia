@@ -9,6 +9,12 @@ import { LAB_CATEGORIES, setPendingLabArea, type LabCategoryKey } from '../data/
 import { CORPORATE_OVERVIEW_PATH, CORPORATE_TRACKS, isCorporatePath } from '../data/corporateTraining';
 import { CURRICULUM, type CurriculumProduct } from '../data/curriculum';
 import { ProgramBanner } from './lab/ProgramBanner';
+import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from '../features/growth/api';
+
+// The extra Free Resources item needs a little more room, so the full menu starts at a wider screen when it is shown.
+// (Full class names, so Tailwind can see them.)
+const SHOW_DESKTOP_FLEX = GROWTH_ENABLED ? 'hidden min-[1360px]:flex' : 'hidden min-[1240px]:flex';
+const HIDE_DESKTOP = GROWTH_ENABLED ? 'min-[1360px]:hidden' : 'min-[1240px]:hidden';
 
 interface NavbarProps {
   currentPath: string;
@@ -124,13 +130,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       },
     },
     { key: 'projects', label: t('nav.projects'), path: '/projects', match: (p) => p === '/projects' },
+    ...(GROWTH_ENABLED ? [{ key: 'resources', label: t('nav.free_resources'), path: RESOURCES_PATH, match: (p: string) => p === RESOURCES_PATH }] : []),
     {
       key: 'about',
       label: t('nav.about'),
-      match: (p) => p === '/about' || p === '/career',
+      match: (p) => p === '/about' || p === '/career' || p === PARTNER_PATH,
       children: [
         { label: t('nav.about_spi'), path: '/about' },
         { label: t('nav.career'), path: '/career' },
+        ...(GROWTH_ENABLED ? [{ label: t('nav.partner_program'), path: PARTNER_PATH }] : []),
       ],
     },
     {
@@ -182,6 +190,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { code: 'en', displayCode: 'EN', flag: asset('assets/ui/flags/united-kingdom.webp'), label: 'English' },
     { code: 'zh', displayCode: 'CN', flag: asset('assets/ui/flags/china.webp'), label: '简体中文' },
     { code: 'ms', displayCode: 'MS', flag: asset('assets/ui/flags/malaysia.webp'), label: 'Bahasa Melayu' },
+    { code: 'ja', displayCode: 'JA', flag: asset('assets/ui/flags/japan.webp'), label: '日本語' },
+    { code: 'ne', displayCode: 'NE', flag: asset('assets/ui/flags/nepal.webp'), label: 'नेपाली' },
+    { code: 'hi', displayCode: 'HI', flag: asset('assets/ui/flags/india.webp'), label: 'हिन्दी' },
   ];
   const activeLanguage = languages.find((l) => l.code === lang) ?? languages[0];
 
@@ -294,7 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Center Navigation Links (Desktop) */}
-          <nav className="hidden min-[1240px]:flex items-center justify-center gap-3 2xl:gap-5 flex-1 min-w-0 px-2" aria-label={t('nav.main')}>
+          <nav className={`${SHOW_DESKTOP_FLEX} items-center justify-center gap-3 2xl:gap-5 flex-1 min-w-0 px-2`} aria-label={t('nav.main')}>
             {navItems.map((item) => {
               const active = item.match ? item.match(currentPath) : false;
 
@@ -471,7 +482,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action: Language + Theme Toggle + Login + primary CTA (Desktop) */}
-          <div className="hidden min-[1240px]:flex items-center gap-2.5 shrink-0">
+          <div className={`${SHOW_DESKTOP_FLEX} items-center gap-2.5 shrink-0`}>
 
             {/* Language selector: 🇮🇩 ID / 🇬🇧 EN / 🇨🇳 CN */}
             <div className="relative">
@@ -486,7 +497,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setOpenMenu(openMenu === 'lang' ? null : 'lang')}
                 className="h-9 px-2.5 rounded-full inline-flex items-center gap-1.5 border border-[#DCE7F5] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#041A5A] dark:text-slate-100 hover:border-[#1870FF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
               >
-                <img src={activeLanguage.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px]" />
+                <img src={activeLanguage.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px] ring-1 ring-black/10" />
                 <span className="text-[12px] font-bold tracking-wide">{activeLanguage.displayCode}</span>
                 <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${openMenu === 'lang' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
@@ -503,7 +514,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         aria-current={lang === l.code ? 'true' : undefined}
                         className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-slate-50 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] cursor-pointer"
                       >
-                        <img src={l.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px]" />
+                        <img src={l.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px] ring-1 ring-black/10" />
                         <span className="text-[13px] font-bold text-[#041A5A] dark:text-slate-100 w-6">{l.displayCode}</span>
                         <span className="text-[12px] text-slate-500 dark:text-slate-400 flex-1">{l.label}</span>
                         {lang === l.code && <Check className="w-4 h-4 text-[#1870FF]" aria-hidden="true" />}
@@ -527,7 +538,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Login */}
             <a
-              href="https://spidigitalsystem.com"
+              href="http://203.83.43.95:8085/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[14px] font-semibold text-[#1870FF] hover:text-[#1059D4] transition-colors py-1.5 px-2 rounded whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
@@ -545,7 +556,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile controls */}
-          <div className="flex min-[1240px]:hidden items-center gap-2">
+          <div className={`flex ${HIDE_DESKTOP} items-center gap-2`}>
             <button
               type="button"
               onClick={() => {
@@ -572,7 +583,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div id="mobile-nav-drawer" className="min-[1240px]:hidden py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100vh-4.5rem)] bg-white dark:bg-[#070D18]">
+          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100vh-4.5rem)] bg-white dark:bg-[#070D18]`}>
             {/* Language + theme first, so they are easy to find */}
             <div className="pb-3 mb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 px-3">
               <div className="flex items-center gap-2 min-w-0">
@@ -591,7 +602,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                       }`}
                     >
-                      <img src={l.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px]" />
+                      <img src={l.flag} alt="" className="w-[18px] h-[14px] object-contain rounded-[3px] ring-1 ring-black/10" />
                       {l.displayCode}
                     </button>
                   ))}
@@ -663,7 +674,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Login Link */}
             <div className="pt-3 px-3">
               <a
-                href="https://spidigitalsystem.com"
+                href="http://203.83.43.95:8085/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-center py-3 px-4 rounded-xl text-sm font-bold bg-[#1870FF]/10 dark:bg-[#1870FF]/20 text-[#1870FF] hover:bg-[#1870FF] hover:text-white transition-all cursor-pointer"

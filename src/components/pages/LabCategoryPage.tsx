@@ -8,6 +8,7 @@ import { IllustratedHero } from '../illustrations/IllustratedHero';
 import type { SpiIconName } from '../illustrations/SpiIcon';
 import { CategoryVisual } from '../lab/CategoryVisual';
 import { LAB_CATEGORIES, clearPendingLabArea, peekPendingLabArea, setPendingLabArea, type LabCategoryKey } from '../../data/labCategories';
+import { SpiVideoPlayer } from '../common/SpiVideoPlayer';
 
 interface LabCategoryPageProps {
   categoryKey: LabCategoryKey;
@@ -122,6 +123,104 @@ export const LabCategoryPage: React.FC<LabCategoryPageProps> = ({ categoryKey, o
           </p>
         }
       />
+
+      {/* AI for Work Rich Video Editorial Section (PROGRAM-02) */}
+      {categoryKey === 'ai' && (
+        <section className="py-14 sm:py-20 bg-gradient-to-b from-[#F0F6FF] to-white dark:from-[#0B1528] dark:to-[#070D18] border-b border-slate-200/80 dark:border-slate-800">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            {/* Main Primary Headline Video */}
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FFC928] text-[#041A5A] mb-3">
+                Urgensi Pembelajaran AI Generatif
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#041A5A] dark:text-white leading-tight">
+                Jangan Sampai Terlambat Menyadari: Kemampuan Menggunakan AI Saja Tidak Cukup
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                Di dunia kerja masa depan, yang dicari bukan sekadar orang yang bisa mengetik prompt acak, melainkan mereka yang mampu berpikir kritis, mengidentifikasi akar masalah, serta memvalidasi dan mengarahkan output AI secara produktif.
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto shadow-2xl rounded-3xl overflow-hidden">
+              <SpiVideoPlayer
+                src="assets/videos/programs/ai-for-work-main.mp4"
+                title="Mengapa AI Saja Tidak Cukup?"
+                subtitle="Pentingnya cara berpikir kritis dan terarah di era generative AI"
+              />
+            </div>
+
+            {/* Demonstrations & Tech Hacks Grid */}
+            <div className="pt-8">
+              <div className="text-center max-w-2xl mx-auto mb-8">
+                <h3 className="text-xl sm:text-2xl font-black text-[#041A5A] dark:text-white">
+                  Contoh Nyata AI Workflow & Automasi Cerdas
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  Dari penyusunan structured JSON prompt, pembuatan agen mandiri, hingga efisiensi kerja harian.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                  <SpiVideoPlayer
+                    src="assets/videos/programs/ai-agent-tech-hacks.mp4"
+                    title="AI Agent & Prompt Hacks"
+                    subtitle="Structured JSON prompt & automated workflow"
+                    className="mb-3"
+                  />
+                  <h4 className="text-sm font-bold text-[#041A5A] dark:text-white mt-1">Prompt Engineering & Structured JSON</h4>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Bagaimana menginstruksikan model AI untuk menghasilkan output terstruktur yang siap diintegrasikan ke sistem kerja.
+                  </p>
+                </div>
+
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                  <SpiVideoPlayer
+                    src="assets/videos/programs/ai-for-work-demo-1.mp4"
+                    title="Implementasi AI Produktif 1"
+                    subtitle="Penerapan AI untuk otomasi tugas nyata"
+                    className="mb-3"
+                  />
+                  <h4 className="text-sm font-bold text-[#041A5A] dark:text-white mt-1">Otomasi Tugas Kerja Harian</h4>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Teknik percepatan analisis data, penyusunan laporan cepat, dan riset informasi bisnis menggunakan asisten cerdas.
+                  </p>
+                </div>
+
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+                  <SpiVideoPlayer
+                    src="assets/videos/programs/ai-for-work-demo-2.mp4"
+                    title="Implementasi AI Produktif 2"
+                    subtitle="Eksplorasi pembuatan solusi digital adaptif"
+                    className="mb-3"
+                  />
+                  <h4 className="text-sm font-bold text-[#041A5A] dark:text-white mt-1">Eksplorasi Solusi Adaptif</h4>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Kombinasi AI dengan logika komputasional untuk menciptakan alur kerja cerdas yang disesuaikan dengan kebutuhan organisasi.
+                  </p>
+                </div>
+              </div>
+
+              {/* Editorial CTA */}
+              <div className="mt-10 p-6 rounded-2xl bg-[#1870FF]/10 dark:bg-[#1870FF]/20 border border-[#1870FF]/30 text-center max-w-2xl mx-auto">
+                <p className="text-sm font-bold text-[#041A5A] dark:text-white">
+                  Ingin membekali diri atau tim dengan kemampuan AI yang praktis dan terarah?
+                </p>
+                <button
+                  type="button"
+                  onClick={() => ask('Konsultasi Program AI for Work')}
+                  className="mt-4 h-11 px-6 rounded-xl bg-[#1870FF] hover:bg-[#1059D4] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Konsultasikan Kebutuhan Anda dengan SPI
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      )}
 
       {/* Areas inside this category */}
       <section className="py-14 sm:py-20">

@@ -22,6 +22,7 @@ import {
 } from '../program/CorePathwayScenes';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
 import { SpotlightLayer, spotlightMove } from '../common/Spotlight';
+import { SpiVideoPlayer } from '../common/SpiVideoPlayer';
 
 interface CoreProgramPageProps {
   onBack: () => void;
@@ -58,6 +59,28 @@ export const CoreProgramPage: React.FC<CoreProgramPageProps> = ({ onBack, onOpen
         ]}
         bottomFill="#FFFFFF"
       />
+
+      {/* Computational Thinking Video Section (PROGRAM-01) */}
+      <section className="py-12 bg-white border-b border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1870FF] bg-[#1870FF]/10 px-3 py-1 rounded-full">
+              Fondasi Belajar SPI Core
+            </span>
+            <h3 className="mt-2 text-2xl sm:text-3xl font-black text-[#041A5A]">
+              Memahami Computational Thinking
+            </h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Saksikan bagaimana konsep berpikir komputasional diajarkan secara menyenangkan dan aplikatif untuk masa depan anak.
+            </p>
+          </div>
+          <SpiVideoPlayer
+            src="assets/videos/programs/computational-thinking-spi-core.mp4"
+            title="Computational Thinking - SPI Core"
+            subtitle="Fondasi logika dan cara berpikir generasi AI-native"
+          />
+        </div>
+      </section>
 
       {/* 2. WHY SPI CORE (The Problem & Solution) */}
       <section className="py-16 sm:py-24 md:py-32 bg-white relative overflow-hidden">

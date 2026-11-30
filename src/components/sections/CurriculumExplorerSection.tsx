@@ -66,8 +66,8 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
         </div>
 
         {/* Product tabs */}
-        <div className="rounded-2xl border border-[#DCE7FB] bg-white p-1.5 sm:p-2 mb-6 overflow-x-auto hide-scrollbar">
-          <div role="tablist" aria-label={t('cur.title')} className="flex sm:justify-center gap-1 min-w-max sm:min-w-0">
+        <div className="rounded-2xl border border-[#DCE7FB] bg-white p-1.5 sm:p-2 mb-6">
+          <div role="tablist" aria-label={t('cur.title')} className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-1">
             {PRODUCTS.map((p, i) => {
               const selected = p === active;
               return (
@@ -82,7 +82,7 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(p)}
                   onKeyDown={(e) => onTabKey(e, i)}
-                  className={`h-10 px-4 sm:px-5 rounded-xl text-sm font-bold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
+                  className={`min-h-11 px-2 py-2 sm:px-5 rounded-xl text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
                     selected ? 'bg-[#1870FF] text-white' : 'text-slate-600 hover:text-[#1870FF] hover:bg-[#F4F8FF]'
                   }`}
                 >
@@ -147,3 +147,4 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
     </section>
   );
 };
+

@@ -22,10 +22,13 @@ export const SEO_PAGES: Record<string, { title: string; desc: string }> = {
   '/journal': { title: 'seo.journal.title', desc: 'seo.journal.desc' },
   '/achievement': { title: 'seo.achievement.title', desc: 'seo.achievement.desc' },
   '/acara': { title: 'seo.events.title', desc: 'seo.events.desc' },
+  '/acara/hour-of-code-2026/daftar': { title: 'seo.hoc.title', desc: 'seo.hoc.desc' },
   '/acara/workshop-series-2026/daftar': { title: 'seo.acara_daftar.title', desc: 'seo.acara_daftar.desc' },
   '/ai-literacy/daftar': { title: 'seo.ai_literacy_daftar.title', desc: 'seo.ai_literacy_daftar.desc' },
   '/galeri': { title: 'seo.gallery.title', desc: 'seo.gallery.desc' },
+  '/free-resources': { title: 'seo.free_resources.title', desc: 'seo.free_resources.desc' },
+  '/careers/freelance-marketing-partner': { title: 'seo.partner.title', desc: 'seo.partner.desc' },
 };
 
 /** Pages kept out of search results: registration forms, a visitor's personal report and the admin area. */
-export const NOINDEX_PREFIXES = ['/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/discover/report', '/admin'];
+export const NOINDEX_PREFIXES = ['/ai-literacy/daftar', '/acara/hour-of-code-2026/daftar', '/acara/workshop-series-2026/daftar', '/discover/report', '/admin'];

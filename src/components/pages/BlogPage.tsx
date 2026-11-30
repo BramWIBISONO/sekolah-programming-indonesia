@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { ASSETS } from '../../constants/assets';
 import { SPI_ARTICLES } from '../../data/spiArticles';
+import { InstagramReelsMediaLibrary } from '../blog/InstagramReelsMediaLibrary';
 import { AILiteracyArt } from '../illustrations/AILiteracyArt';
 import { AnimatedGridPattern } from '../illustrations/AnimatedGridPattern';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
@@ -389,6 +390,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onNavigate }) => {
           </div>
         </div>
       </section>
+
+      {/* Instagram Reels Media Library (BLOG-02) */}
+      <InstagramReelsMediaLibrary />
 
       {/* Press article modal */}
       <AnimatePresence>

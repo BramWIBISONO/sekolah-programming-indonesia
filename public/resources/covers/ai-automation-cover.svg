@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="AI Automation cover">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4DFF"/><stop offset="1" stop-color="#041A5A"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#g)"/>
+<circle cx="560" cy="60" r="150" fill="#fff" fill-opacity=".07"/>
+<text x="60" y="84" font-family="Poppins, Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#FFC928">SPI FREE GUIDE</text>
+<text x="60" y="160" font-family="Poppins, Inter, Arial, sans-serif" font-size="46" font-weight="700" fill="#fff"><tspan x="60" dy="0">AI Automation</tspan></text>
+<text x="60" y="214" font-family="Poppins, Inter, Arial, sans-serif" font-size="24" fill="#fff" fill-opacity=".9">Work Smarter with AI</text>
+<g transform="translate(120 300)" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M60 40 L240 120 M60 40 L90 230 M240 120 L90 230 M240 120 L330 230 M90 230 L330 230" fill="none" stroke-opacity=".7"/><circle cx="60" cy="40" r="26" fill="#fff" stroke="none"/><circle cx="240" cy="120" r="34" fill="#FFC928" stroke="none"/><circle cx="90" cy="230" r="28" fill="#fff" stroke="none"/><circle cx="330" cy="230" r="22" fill="#fff" stroke="none"/></g>
+<rect x="60" y="700" width="480" height="2" fill="#fff" fill-opacity=".35"/>
+<text x="60" y="742" font-family="Poppins, Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#fff">Sekolah Programming Indonesia</text>
+<text x="60" y="770" font-family="Poppins, Inter, Arial, sans-serif" font-size="16" fill="#fff" fill-opacity=".8">Beginner · Middle School to Adults</text>
+</svg>

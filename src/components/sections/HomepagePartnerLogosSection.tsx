@@ -24,7 +24,7 @@ const TRUSTED_SCHOOLS = [
   { name: 'Sekolah Nusantara Baru, Surakarta', asset: asset('assets/partners/schools/sekolah-nusantara-baru-surakarta.webp') },
   { name: 'OASE Learning Center', asset: asset('assets/partners/schools/oase-learning-center.webp') },
   { name: 'Imadeo Learning Center', asset: asset('assets/partners/schools/imadeo-learning-center.webp') },
-  { name: 'Sekolah Musik Taman Surya', asset: asset('assets/partners/schools/sekolah-musik-taman-surya.webp') },
+  { name: 'Sekolah Musik Taman Surya', asset: asset('assets/partners/schools/sekolah-musik-taman-surya.png') },
   { name: 'Sekolah Musik Surabaya by Imadeo Learning Center, Surabaya', asset: asset('assets/partners/schools/sekolah-musik-surabaya-imadeo.webp') },
   { name: 'ICREA (Imadeo Creative)', asset: asset('assets/partners/schools/icrea-imadeo-creative.webp') },
   { name: 'Rumah Belajar Pancasila', asset: asset('assets/partners/schools/rumah-belajar-pancasila.webp') },

@@ -2,9 +2,11 @@
  * SPI Application Configuration
  * Central place for configurable values. Fill placeholders when real data is available.
  */
+const OFFICIAL_WHATSAPP = '6281246906335';
+
 export const SPI_CONFIG = {
   /** Verified SPI WhatsApp contact. */
-  WHATSAPP_NUMBER: '6281246906335',
+  WHATSAPP_NUMBER: OFFICIAL_WHATSAPP,
   WHATSAPP_PREFILLED_MESSAGE: 'Halo SPI, saya ingin mengetahui lebih lanjut tentang program dan Trial Gratis SPI.',
 
   /** External links and APIs. */
@@ -15,8 +17,8 @@ export const SPI_CONFIG = {
 
   /** Contact — verified SPI public email */
   EMAIL: 'informasi@sekolahprogrammingindonesia.com',
-  /** Inbox for job applications and partnership enquiries (as requested by SPI). */
-  INFO_EMAIL: 'info@sekolahprogrammingindonesia.com',
+  /** Inbox for job applications and partnership enquiries (temporary application email CAREER-01). */
+  INFO_EMAIL: 'spijakarta.official@gmail.com',
   PHONE: '',
 
   /**
@@ -26,6 +28,19 @@ export const SPI_CONFIG = {
   AI_LITERACY_API_URL: import.meta.env.VITE_AI_LITERACY_API_URL || '',
   /** WhatsApp group for Gerakan AI Literacy, shown after registration. */
   AI_LITERACY_WA_GROUP_URL: import.meta.env.VITE_AI_LITERACY_WA_GROUP_URL || 'https://chat.whatsapp.com/IVpKIzKRqrqLcrKRzd0KT7?s=cl&p=a&mlu=4&ilr=4&iam=0',
+
+  /**
+   * Official SPI WhatsApp number that receives Freelance Marketing Partner confirmations (digits only, country code first).
+   * Defaults to the verified SPI number above. Set VITE_PARTNER_WHATSAPP_NUMBER to use a different one.
+   * If it is empty or invalid the page shows an explanation instead of a broken link.
+   */
+  PARTNER_WHATSAPP_NUMBER: import.meta.env.VITE_PARTNER_WHATSAPP_NUMBER || OFFICIAL_WHATSAPP,
+
+  /**
+   * Google Apps Script Web App that stores Hour of Code 2026 registrations in the management spreadsheet
+   * (see apps-script/hour-of-code-registration.gs and apps-script/README.md). Set VITE_HOC_API_URL at build time.
+   */
+  HOC_API_URL: import.meta.env.VITE_HOC_API_URL || '',
 
   /** Google Sheets Web App URL for registration form submissions */
   GOOGLE_SHEETS_SCRIPT_URL: import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://script.google.com/macros/s/AKfycbyfDSJhH_8VSA6txBcLdvm5LayzGxckaKwM-01fLpFpukbEcOYpQY3afB0gm7OMKhQ/exec',

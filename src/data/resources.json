@@ -1,0 +1,84 @@
+{
+  "_note": "Single source for the Free Resources catalog. Read by the website (src) and by the server (lead validation, admin Resources tab). To replace a PDF, overwrite the file in public/resources/pdfs/ with the same filename; no code change is needed.",
+  "categories": ["Programming", "Robotics", "Artificial Intelligence", "Digital Skills"],
+  "resources": [
+    {
+      "id": "scratch",
+      "title": "Scratch Programming",
+      "subtitle": "Your First Coding Adventure",
+      "description": "Explore computational thinking through visual programming and interactive projects.",
+      "category": "Programming",
+      "level": "Beginner",
+      "audience": "Elementary School",
+      "cover": "resources/covers/scratch-cover.svg",
+      "pdf": "resources/pdfs/scratch-guide.pdf",
+      "filename": "scratch-guide.pdf",
+      "accent": "#FF8A1F"
+    },
+    {
+      "id": "robotics",
+      "title": "Robotics & Engineering",
+      "subtitle": "Build Your First Robot",
+      "description": "Discover robotics, engineering, sensors, and creative problem-solving.",
+      "category": "Robotics",
+      "level": "Beginner",
+      "audience": "Elementary to Middle School",
+      "cover": "resources/covers/robotics-cover.svg",
+      "pdf": "resources/pdfs/robotics-guide.pdf",
+      "filename": "robotics-guide.pdf",
+      "accent": "#16A394"
+    },
+    {
+      "id": "ai-automation",
+      "title": "AI Automation",
+      "subtitle": "Work Smarter with AI",
+      "description": "Understand how artificial intelligence can simplify tasks and automate everyday workflows.",
+      "category": "Artificial Intelligence",
+      "level": "Beginner",
+      "audience": "Middle School to Adults",
+      "cover": "resources/covers/ai-automation-cover.svg",
+      "pdf": "resources/pdfs/ai-automation-guide.pdf",
+      "filename": "ai-automation-guide.pdf",
+      "accent": "#7A4DFF"
+    },
+    {
+      "id": "ai-learning",
+      "title": "AI for Learning",
+      "subtitle": "Learn Smarter with AI",
+      "description": "Explore how artificial intelligence supports learning, creativity, and independent thinking.",
+      "category": "Artificial Intelligence",
+      "level": "Beginner",
+      "audience": "Elementary to High School",
+      "cover": "resources/covers/ai-learning-cover.svg",
+      "pdf": "resources/pdfs/ai-learning-guide.pdf",
+      "filename": "ai-learning-guide.pdf",
+      "accent": "#E0457B"
+    },
+    {
+      "id": "python",
+      "title": "Python Programming",
+      "subtitle": "Build Your First Program",
+      "description": "Discover programming logic, Python syntax, and practical coding projects.",
+      "category": "Programming",
+      "level": "Beginner",
+      "audience": "Middle School to High School",
+      "cover": "resources/covers/python-cover.svg",
+      "pdf": "resources/pdfs/python-guide.pdf",
+      "filename": "python-guide.pdf",
+      "accent": "#2F7FD8"
+    },
+    {
+      "id": "web-development",
+      "title": "Web Development",
+      "subtitle": "Build Your First Website",
+      "description": "Learn HTML, CSS, and JavaScript through website creation.",
+      "category": "Digital Skills",
+      "level": "Beginner",
+      "audience": "Middle School to High School",
+      "cover": "resources/covers/web-development-cover.svg",
+      "pdf": "resources/pdfs/web-development-guide.pdf",
+      "filename": "web-development-guide.pdf",
+      "accent": "#0F9D58"
+    }
+  ]
+}

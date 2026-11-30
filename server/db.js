@@ -12,7 +12,8 @@ if (!fs.existsSync(__dirname)) {
 }
 
 // Connect to SQLite database
-const dbPath = path.resolve(__dirname, 'database.sqlite');
+// SPI_DB_PATH lets tests use a throwaway database instead of the real one.
+const dbPath = process.env.SPI_DB_PATH ? path.resolve(process.env.SPI_DB_PATH) : path.resolve(__dirname, 'database.sqlite');
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
     console.error('Error opening database', err.message);

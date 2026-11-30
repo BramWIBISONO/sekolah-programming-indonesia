@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, Calendar, FileText, BookOpen, Star, Trophy, LogOut } from 'lucide-react';
+import { LayoutDashboard, Calendar, FileText, BookOpen, Star, Trophy, LogOut, BarChart3, Users, Handshake, Library } from 'lucide-react';
 import { ASSETS } from '../../constants/assets';
 import { AdminAuth } from '../admin/AdminAuth';
 
@@ -10,6 +10,11 @@ import { BlogManager } from '../admin/BlogManager';
 import { JournalManager } from '../admin/JournalManager';
 import { ProgramsManager } from '../admin/ProgramsManager';
 import { AchievementsManager } from '../admin/AchievementsManager';
+import { GrowthOverview } from '../admin/growth/GrowthOverview';
+import { LeadsManager } from '../admin/growth/LeadsManager';
+import { PartnersManager } from '../admin/growth/PartnersManager';
+import { ResourcesManager } from '../admin/growth/ResourcesManager';
+import { HourOfCodeManager } from '../admin/growth/HourOfCodeManager';
 
 interface AdminPageProps {
   currentPath: string;
@@ -83,6 +88,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ currentPath, onNavigate, o
     { name: 'Journal', path: '/admin/journal', icon: BookOpen },
     { name: 'Monthly Programs', path: '/admin/programs', icon: Star },
     { name: 'Achievements', path: '/admin/achievements', icon: Trophy },
+    { name: 'Growth Overview', path: '/admin/growth', icon: BarChart3 },
+    { name: 'Customer Leads', path: '/admin/leads', icon: Users },
+    { name: 'Partner Applications', path: '/admin/partners', icon: Handshake },
+    { name: 'Free Resources', path: '/admin/resources', icon: Library },
+    { name: 'Hour of Code 2026', path: '/admin/hour-of-code', icon: Trophy },
   ];
 
   return (
@@ -150,6 +160,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ currentPath, onNavigate, o
           {currentPath === '/admin/journal' && <JournalManager token={token} />}
           {currentPath === '/admin/programs' && <ProgramsManager token={token} />}
           {currentPath === '/admin/achievements' && <AchievementsManager token={token} />}
+          {currentPath === '/admin/growth' && <GrowthOverview token={token} />}
+          {currentPath === '/admin/leads' && <LeadsManager token={token} />}
+          {currentPath === '/admin/partners' && <PartnersManager token={token} />}
+          {currentPath === '/admin/resources' && <ResourcesManager token={token} />}
+          {currentPath === '/admin/hour-of-code' && <HourOfCodeManager token={token} />}
         </main>
       </div>
     </div>

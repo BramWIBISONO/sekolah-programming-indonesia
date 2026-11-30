@@ -72,3 +72,29 @@ Jangan uji dengan data pendaftar sungguhan di spreadsheet utama.
 - **Respons dari Web App harus bisa dibaca browser.** Website membaca JSON dari Apps Script dengan `fetch`. Perilaku CORS Apps Script perlu diuji langsung dari website yang sudah di-deploy. Jika respons tidak bisa dibaca, website menampilkan pesan gagal. Pendaftaran bisa saja tersimpan, jadi periksa worksheet sebelum menyebarkan link.
 - **Dashboard admin di website belum dibuat.** Admin mengelola lewat Script properties dan fungsi di editor. Dashboard dengan login terpisah adalah pekerjaan berikutnya.
 - **Spreadsheet asli belum dibaca oleh saya.** Script mencocokkan kolom berdasarkan nama header. Jika header di worksheet berbeda, kolom baru ditambahkan di kanan dan data lama tetap ada.
+
+---
+
+# Pendaftaran Hour of Code 2026: panduan deploy
+
+Pendaftaran lomba di `/acara/hour-of-code-2026/daftar` disimpan ke **Google Sheet manajemen** (`Management_SPI Jakarta 2026`, ID `1pyBPRTmw4immfzyOyHCdEYcOE4OPmP9LiOGKmHsefac`) lewat Apps Script Web App.
+
+File: `apps-script/hour-of-code-registration.gs`
+
+## Kolom yang ditulis
+
+Worksheet baru bernama **Hour of Code 2026** (dibuat otomatis): Timestamp, Registration ID, Nama Lengkap, Email Anak, Kelas, Kategori Lomba, Email Orang Tua, No HP Orang Tua, Status Follow Up, Submission ID.
+
+Script hanya menambah baris di worksheet itu. Worksheet lain (termasuk `DB Murid JKT`) tidak disentuh, dan data tidak bisa dibaca lewat URL web app.
+
+## Langkah
+
+1. Buka spreadsheet manajemen dengan akun SPI yang berhak mengedit, lalu **Extensions > Apps Script**.
+2. Buat file baru, tempel isi `hour-of-code-registration.gs`, simpan.
+3. Pilih fungsi `setupSheet`, klik **Run**, dan berikan izin.
+4. **Deploy > New deployment > Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. Salin URL berakhiran `/exec`.
+5. Di Vercel, tambahkan environment variable `VITE_HOC_API_URL` dengan URL itu, lalu deploy ulang (variabel dibaca saat build).
+6. Uji: buka URL `/exec` di browser. Jawaban `{"ok":true,...}` berarti terpasang.
+
+Jika script diubah, buat versi deployment baru. Selama `VITE_HOC_API_URL` belum diisi, halaman hanya menawarkan pendaftaran lewat WhatsApp (di live), atau menyimpan ke `data/hour_of_code_2026.csv` (saat `npm run dev`).
+
