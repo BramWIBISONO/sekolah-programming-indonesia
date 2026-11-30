@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPI Codeverse 3D — RoboRush: The Robot Adventure | Play. Think. Code. Create.</title>
+
+  <!-- Google Fonts: Poppins (Headings), Inter (Body), JetBrains Mono (Live Python Panel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/components/discover/roboRush3d.css" />
+
+  <style>
+    :root {
+      --spi-blue: #176DF8;
+      --spi-accent: #1683FF;
+      --spi-light: #89BEFF;
+      --spi-navy: #041A5A;
+      --spi-yellow: #FFC928;
+      --spi-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F7F8FC;
+      color: #041A5A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Custom Scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .thin-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-track {
+      background: rgba(4, 26, 90, 0.06);
+      border-radius: 999px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(23, 109, 248, 0.32);
+      border-radius: 999px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(23, 109, 248, 0.55);
+    }
+
+    /* Tactile Game Button Transitions */
+    .btn-game {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-game:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Highlighted Block During Execution */
+    .block-executing {
+      outline: 3px solid #FFC928 !important;
+      box-shadow: 0 0 0 4px rgba(255, 201, 40, 0.35), 0 10px 24px -4px rgba(4, 26, 90, 0.25) !important;
+      transform: scale(1.015);
+    }
+
+    /* 3D WebGL Canvas Container */
+    #three-stage {
+      touch-action: none;
+      cursor: grab;
+    }
+    #three-stage:active {
+      cursor: grabbing;
+    }
+    #three-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-spi-surface text-spi-navy selection:bg-spi-yellow selection:text-spi-navy">
+
+  <!-- ======================================================================= -->
+  <!-- TOP ECOSYSTEM HEADER & LEVEL SELECTOR BAR                               -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-spi-navy text-white border-b border-white/10 shadow-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-spi-blue to-spi-accent flex items-center justify-center shadow-inner border border-white/25 shrink-0" aria-hidden="true">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="9" width="20" height="15" rx="4" fill="#FFFFFF"/>
+            <rect x="9" y="13" width="14" height="6" rx="2" fill="#041A5A"/>
+            <circle cx="13" cy="16" r="1.6" fill="#38BDF8"/>
+            <circle cx="19" cy="16" r="1.6" fill="#38BDF8"/>
+            <path d="M16 4V9" stroke="#FFC928" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="4" r="2.5" fill="#FFC928"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-bold text-sm sm:text-lg tracking-tight leading-none">
+              SPI Codeverse 3D
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-spi-blue/45 text-spi-light border border-spi-light/30">
+              RoboRush WebGL
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-spi-light mt-0.5 font-medium">
+            Play. Think. Code. Create. <span class="hidden md:inline text-white/60">• Sekolah Programming Indonesia</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Telemetry Pills (XP vs Concept Mastery) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-xl px-2.5 sm:px-3 py-1.5 min-h-[40px]" title="Experience Points dari penyelesaian misi coding">
+          <svg class="w-4 h-4 text-spi-yellow shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+          </svg>
+          <span class="text-xs sm:text-sm font-bold tabular-nums" id="header-xp">0 XP</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-2.5 sm:px-3 py-1.5 min-h-[40px]" title="Concept Mastery dibuka lewat refleksi pemahaman pasca-level">
+          <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span class="text-xs sm:text-sm font-bold text-emerald-200 tabular-nums" id="header-mastery">0/10 Mastery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10-LEVEL SELECTOR STRIP -->
+    <div class="bg-[#062270] border-t border-white/10">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex items-center gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-spi-light shrink-0 hidden md:inline">
+          Misi 3D:
+        </span>
+        <div
+          id="level-selector-bar"
+          role="tablist"
+          aria-label="Pilih Level RoboRush 3D"
+          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full"
+        >
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MOBILE VIEW SWITCHER TABS (< 1024px)                                    -->
+  <!-- ======================================================================= -->
+  <nav aria-label="Tampilan Workspace Mobile" class="lg:hidden bg-white border-b border-slate-200 px-3 py-2 sticky top-[102px] z-30 shadow-xs">
+    <div role="tablist" class="grid grid-cols-3 gap-1.5 bg-spi-surface p-1 rounded-xl border border-slate-200/80">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-mobile-view="world"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-bold bg-spi-blue text-white shadow-xs transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🌐</span> <span>3D World</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-mobile-view="blocks"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-semibold text-spi-navy/75 hover:text-spi-navy transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🧩</span> <span>Blocks</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-mobile-view="python"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-semibold text-spi-navy/75 hover:text-spi-navy transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🐍</span> <span>Python</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE SPLIT LAYOUT                                             -->
+  <!-- ======================================================================= -->
+  <p id="webgl-unavailable" hidden role="alert" class="mx-auto w-full max-w-[1440px] bg-amber-100 px-4 py-3 text-amber-950">
+    Game 3D memerlukan WebGL 2. Coba aktifkan akselerasi grafis atau mainkan RoboRush 2D di <a class="font-bold underline" href="./discover" target="_top">Discover</a>.
+  </p>
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+      <!-- LEFT COLUMN (7 Cols): 3D WEBGL VIEWPORT & EXECUTION CONTROLS -->
+      <section id="panel-world" aria-label="Dunia 3D RoboRush" class="lg:col-span-7 flex flex-col gap-3.5">
+
+        <!-- Mission Brief Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="mission-stage-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-spi-blue">
+                  Sequence
+                </span>
+                <span id="mission-optimal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                  Target Optimal: 4 Blok
+                </span>
+              </div>
+              <h1 id="mission-title" class="font-heading font-bold text-lg sm:text-xl text-spi-navy">
+                Level 1: First Steps
+              </h1>
+            </div>
+
+            <!-- Crystal Counter HUD -->
+            <div class="flex items-center gap-2 bg-spi-surface border border-slate-200 rounded-xl px-3 py-1.5">
+              <span class="text-lg leading-none" aria-hidden="true">💎</span>
+              <div class="text-xs">
+                <span class="text-slate-500 block leading-none">Kristal Energi</span>
+                <span id="hud-crystals" class="font-heading font-bold text-sm text-spi-navy">0 / 1</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="mission-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Gerakkan ROBO-SPI maju menyusuri pulau langit, ambil kristal energi, dan masuk ke portal tujuan.
+          </p>
+
+          <!-- Progressive 2-Stage Hint Box -->
+          <div id="hint-box" class="hidden mt-3 rounded-xl bg-amber-50 border border-amber-300/85 p-3 text-xs sm:text-sm text-amber-950">
+            <div class="flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5" aria-hidden="true">💡</span>
+              <div class="flex-1">
+                <p id="hint-stage-label" class="font-heading font-bold text-amber-900 text-xs uppercase tracking-wide mb-0.5">
+                  Petunjuk Tahap 1 — Strategi Konsep
+                </p>
+                <p id="hint-text" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D THREE.JS WEBGL STAGE -->
+        <div class="relative bg-spi-navy rounded-2xl overflow-hidden border-2 border-spi-navy shadow-lg aspect-[4/3] sm:aspect-[16/10] w-full">
+          <div id="three-stage" class="w-full h-full" aria-label="Kanvas 3D Interaktif RoboRush"></div>
+
+          <!-- Top-Left Camera Presets & Tile Legend -->
+          <div class="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <!-- Camera Preset Pills -->
+            <div class="flex items-center gap-1 bg-spi-navy/85 backdrop-blur-md p-1 rounded-xl border border-white/15 pointer-events-auto">
+              <button
+                type="button"
+                data-cam-preset="isometric"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-bold bg-spi-blue text-white transition-colors"
+              >
+                Isometric
+              </button>
+              <button
+                type="button"
+                data-cam-preset="follow"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-semibold text-white/80 hover:text-white transition-colors"
+              >
+                Follow Robot
+              </button>
+              <button
+                type="button"
+                data-cam-preset="top"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-semibold text-white/80 hover:text-white transition-colors"
+              >
+                Top-Down
+              </button>
+            </div>
+
+            <!-- Right Controls: 3D Drive Mode, Speed & Sound -->
+            <div class="flex items-center gap-1.5 pointer-events-auto">
+              <button
+                id="btn-drive-mode"
+                type="button"
+                aria-pressed="false"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-heading font-bold border border-white/20 backdrop-blur-md transition-colors flex items-center gap-1"
+                title="Kendalikan robot secara manual dengan keyboard (WASD / Panah / Spasi / E)"
+              >
+                <span>🕹️</span>
+                <span>3D Drive Mode</span>
+              </button>
+
+              <button
+                id="btn-speed"
+                type="button"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-heading font-bold border border-white/20 backdrop-blur-md transition-colors"
+                title="Kecepatan animasi"
+              >
+                1x
+              </button>
+
+              <button
+                id="btn-sound"
+                type="button"
+                aria-pressed="true"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-semibold border border-white/20 backdrop-blur-md transition-colors flex items-center gap-1"
+                title="Suara efek"
+              >
+                <span id="sound-icon" aria-hidden="true">🔊</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional 3D Drive Mode Touch/Keyboard HUD Overlay -->
+          <div id="drive-mode-hud" class="hidden absolute top-14 right-2.5 bg-spi-navy/90 backdrop-blur-md border border-spi-yellow/50 rounded-2xl p-2.5 text-white shadow-xl pointer-events-auto">
+            <p class="text-[10px] font-heading font-bold uppercase tracking-wider text-spi-yellow mb-1.5 text-center">
+              3D Manual Test Drive
+            </p>
+            <div class="grid grid-cols-3 gap-1 w-[132px] mx-auto">
+              <div></div>
+              <button type="button" data-drive-action="MOVE_FORWARD" class="h-9 rounded-lg bg-spi-blue hover:bg-spi-accent font-bold text-xs" title="Maju (W / ↑)">↑</button>
+              <div></div>
+              <button type="button" data-drive-action="TURN_LEFT" class="h-9 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-xs" title="Belok Kiri (A / ←)">↺</button>
+              <button type="button" data-drive-action="JUMP" class="h-9 rounded-lg bg-sky-500 hover:bg-sky-400 font-bold text-[10px]" title="Lompat (Spasi)">JUMP</button>
+              <button type="button" data-drive-action="TURN_RIGHT" class="h-9 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-xs" title="Belok Kanan (D / →)">↻</button>
+            </div>
+            <button type="button" data-drive-action="COLLECT" class="mt-1.5 w-full h-8 rounded-lg bg-spi-yellow text-spi-navy font-heading font-bold text-[11px]" title="Ambil Kristal (E)">
+              💎 Collect (E)
+            </button>
+            <p class="text-[10px] text-spi-light text-center mt-1">
+              Drag layar untuk orbit kamera
+            </p>
+          </div>
+
+          <!-- Bottom-Left Camera Orbit Hint -->
+          <div class="hidden sm:flex items-center gap-2 absolute bottom-14 left-2.5 pointer-events-none text-[11px] text-spi-light/85 bg-spi-navy/70 px-2.5 py-1 rounded-lg border border-white/10">
+            <span>🖱️ Drag: Orbit 3D</span>
+            <span>•</span>
+            <span>Scroll/Pinch: Zoom</span>
+          </div>
+
+          <!-- Bottom Diagnostic Status Banner -->
+          <div
+            id="status-banner"
+            role="status"
+            aria-live="polite"
+            class="absolute bottom-2.5 left-2.5 right-2.5 bg-spi-navy/90 backdrop-blur-md text-white border border-white/20 rounded-xl px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 shadow-md transition-all"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="status-message" class="font-medium truncate sm:whitespace-normal">
+                Susun blok kode di panel kanan, lalu tekan RUN untuk menjalankan robot 3D.
+              </span>
+            </div>
+            <span id="step-counter-badge" class="text-[11px] font-mono text-spi-light shrink-0">Siap</span>
+          </div>
+        </div>
+
+        <!-- PRIMARY EXECUTION CONTROLS BAR -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial">
+            <button
+              id="btn-run"
+              type="button"
+              class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-spi-blue hover:bg-spi-accent text-white font-heading font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl min-h-[46px] shadow-sm shadow-spi-blue/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-navy"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>RUN</span>
+            </button>
+
+            <button
+              id="btn-step"
+              type="button"
+              class="btn-game inline-flex items-center justify-center gap-1.5 bg-spi-surface hover:bg-blue-50 text-spi-navy border border-slate-300 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-blue"
+              title="Eksekusi satu langkah per klik untuk debugging visual"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+              <span>STEP</span>
+            </button>
+
+            <button
+              id="btn-reset"
+              type="button"
+              class="btn-game inline-flex items-center justify-center gap-1.5 bg-spi-surface hover:bg-slate-200/70 text-spi-navy border border-slate-300 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-blue"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>RESET</span>
+            </button>
+          </div>
+
+          <button
+            id="btn-hint"
+            type="button"
+            class="btn-game inline-flex items-center justify-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-heading font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+          >
+            <span>💡</span>
+            <span id="btn-hint-text">HINT (1/2)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (5 Cols): VISUAL BLOCK WORKSPACE & LIVE PYTHON SYNC -->
+      <aside class="lg:col-span-5 flex flex-col gap-3.5">
+
+        <!-- BLOCK CODING WORKSPACE -->
+        <div id="panel-blocks" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-heading font-bold text-base text-spi-navy flex items-center gap-2">
+              <span>🧩 Block Workspace</span>
+              <span id="block-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-spi-surface text-spi-blue border border-blue-200">
+                0 Blok
+              </span>
+            </h2>
+            <button
+              id="btn-clear-blocks"
+              type="button"
+              class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg min-h-[36px] transition-colors"
+            >
+              Hapus Semua
+            </button>
+          </div>
+
+          <!-- Active Insertion Target Bar -->
+          <div class="flex items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 text-xs">
+            <span class="text-spi-navy font-medium">
+              Target Blok: <strong id="insertion-target-label" class="text-spi-blue">Program Utama</strong>
+            </span>
+            <button
+              id="btn-reset-target"
+              type="button"
+              class="hidden text-[11px] font-bold bg-spi-blue text-white px-2.5 py-1 rounded-lg hover:bg-spi-accent"
+            >
+              Ke Program Utama
+            </button>
+          </div>
+
+          <!-- Visual Command Palette -->
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Tambahkan Perintah:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="block-palette">
+              <button
+                type="button"
+                data-add-block="MOVE_FORWARD"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-spi-blue hover:bg-spi-accent text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>⬆️</span> <span>Move Forward</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="TURN_LEFT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>↺</span> <span>Turn Left</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="TURN_RIGHT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>↻</span> <span>Turn Right</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="JUMP"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>⤴️</span> <span>Jump</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="COLLECT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>💎</span> <span>Collect</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="REPEAT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>🔁</span> <span>Repeat (N)</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="IF_BLUE"
+                class="btn-game col-span-2 sm:col-span-3 min-h-[42px] px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <span>📡</span> <span>If Sensor == Blue (Then / Else)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nested Program Tree Container -->
+          <div
+            id="program-list"
+            class="min-h-[210px] max-h-[340px] overflow-y-auto thin-scrollbar bg-spi-surface rounded-xl border border-dashed border-slate-300 p-2.5 flex flex-col gap-2"
+            aria-label="Susunan Program Robot"
+          >
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- LIVE PYTHON CODE SYNC PANEL -->
+        <div id="panel-python" class="hidden lg:flex bg-[#07153B] text-white rounded-2xl border border-spi-navy p-3.5 sm:p-4 shadow-md flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-spi-yellow"></span>
+              <h2 class="font-heading font-bold text-sm text-white">
+                🐍 Live Python Code Sync
+              </h2>
+            </div>
+            <button
+              id="btn-copy-python"
+              type="button"
+              class="text-xs font-semibold bg-white/10 hover:bg-white/20 text-spi-light px-2.5 py-1.5 rounded-lg min-h-[34px] transition-colors"
+            >
+              Salin Kode
+            </button>
+          </div>
+          <p class="text-[11px] text-spi-light/85 leading-snug">
+            Terjemahan sintaks Python real-time dengan penyorotan baris aktif saat robot berjalan.
+          </p>
+          <pre
+            id="python-code-output"
+            class="font-mono text-xs sm:text-[13px] leading-relaxed bg-[#040E29] border border-white/10 rounded-xl p-3 overflow-x-auto thin-scrollbar max-h-[220px]"
+          ><code># Susun blok untuk melihat kode Python...</code></pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- POST-LEVEL MASTERY CHECK & REFLECTION MODAL                             -->
+  <!-- ======================================================================= -->
+  <div
+    id="modal-reflection"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reflection-modal-title"
+    class="hidden fixed inset-0 z-50 bg-spi-navy/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-center justify-center"
+  >
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-spi-navy via-[#0A2E8A] to-spi-blue text-white p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-bold bg-spi-yellow text-spi-navy">
+            🎉 Misi 3D Tuntas!
+          </span>
+          <span class="text-sm font-heading font-bold text-spi-yellow">
+            +100 XP
+          </span>
+        </div>
+        <h2 id="reflection-modal-title" class="font-heading font-bold text-xl sm:text-2xl">
+          Level 1 Selesai!
+        </h2>
+        <div class="mt-2">
+          <span id="modal-efficiency-badge" class="inline-block text-xs bg-white/15 border border-white/20 px-3 py-1 rounded-lg font-medium">
+            4 Blok Digunakan (Target Optimal: 4 Blok)
+          </span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 flex flex-col gap-4">
+        <div class="bg-spi-surface border border-blue-100 rounded-2xl p-4">
+          <p class="text-xs font-heading font-bold uppercase tracking-wider text-spi-blue mb-1">
+            Konsep Computational Thinking: <span id="modal-concept-name">Sequence</span>
+          </p>
+          <p id="modal-concept-explanation" class="text-sm text-slate-700 leading-relaxed">
+            Penjelasan konsep...
+          </p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading font-bold text-sm sm:text-base text-spi-navy">
+              🧠 Mastery Check (Buka Lencana Concept Mastery)
+            </h3>
+            <span id="modal-mastery-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+              Jawab untuk Mastery
+            </span>
+          </div>
+          <p id="modal-reflection-question" class="text-sm text-slate-700 font-medium mb-3">
+            Pertanyaan refleksi...
+          </p>
+          <div id="modal-reflection-options" class="flex flex-col gap-2"></div>
+          <div id="modal-reflection-feedback" class="hidden mt-3 rounded-xl p-3 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <button
+            id="btn-replay-level"
+            type="button"
+            class="btn-game min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 text-spi-navy font-heading font-semibold text-xs sm:text-sm hover:bg-slate-50"
+          >
+            Main Ulang Level
+          </button>
+          <button
+            id="btn-next-level"
+            type="button"
+            class="btn-game flex-1 sm:flex-initial min-h-[46px] px-5 py-2.5 rounded-xl bg-spi-blue hover:bg-spi-accent text-white font-heading font-bold text-xs sm:text-sm shadow-sm"
+          >
+            Lanjut ke Level Berikutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN APPLICATION LOGIC: 3D THREE.JS ENGINE, RUNTIME & UI                -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 10 VERIFIED SOLVABLE 3D LEVELS
+      // Tile types: 'NORMAL' | 'GAP' | 'BLUE_SENSOR' | 'LASER'
+      // Directions: 0 = East (+X), 1 = South (+Z), 2 = West (-X), 3 = North (-Z)
+      // =========================================================================
+      const LEVELS = [
+        {
+          id: 1,
+          stage: 'Sequence',
+          title: 'First Steps',
+          desc: 'Susun urutan perintah dasar agar ROBO-SPI maju di atas pulau langit, mengambil kristal energi, dan masuk ke portal.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'NORMAL' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 3, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [{ x: 2, z: 0 }],
+          portal: { x: 3, z: 0 },
+          optimalBlocks: 4,
+          starterBlocks: [{ type: 'MOVE_FORWARD' }],
+          hints: [
+            'ROBO-SPI mulai di (0,0) menghadap timur. Hitung berapa langkah maju untuk berdiri tepat di atas kristal emas, lalu maju sekali lagi ke portal.',
+            'Susun urutan: Move Forward → Move Forward → Collect → Move Forward (4 blok).'
+          ],
+          conceptName: 'Sequence (Urutan Eksekusi)',
+          conceptExplanation: 'Komputer menjalankan setiap perintah secara berurutan dari atas ke bawah. Robot harus berdiri tepat di petak kristal sebelum menjalankan blok Collect.',
+          reflectionQuestion: 'Mengapa urutan blok Collect harus ditempatkan setelah dua blok Move Forward di Level 1?',
+          reflectionOptions: [
+            { text: 'Karena robot hanya bisa mengambil kristal ketika berada tepat di atas petak kristal tersebut.', correct: true },
+            { text: 'Karena blok Collect otomatis menggerakkan robot maju 2 langkah.', correct: false },
+            { text: 'Karena portal tidak akan muncul tanpa tombol Reset.', correct: false }
+          ],
+          reflectionSuccessNote: 'Tepat! Sequence memastikan setiap aksi terjadi pada posisi dan waktu yang benar.'
+        },
+        {
+          id: 2,
+          stage: 'Sequence',
+          title: 'Corner Turn',
+          desc: 'Lintasan berbelok ke kanan! Gunakan blok Turn Right untuk memutar arah robot 90 derajat menuju kristal dan portal.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'NORMAL' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 2, z: 1, type: 'NORMAL' },
+            { x: 2, z: 2, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [{ x: 2, z: 1 }],
+          portal: { x: 2, z: 2 },
+          optimalBlocks: 6,
+          starterBlocks: [],
+          hints: [
+            'Turn Right memutar arah hadap robot di tempat tanpa berpindah petak. Maju 2 kali sampai sudut pulau, baru belok kanan.',
+            'Urutan: Move Forward → Move Forward → Turn Right → Move Forward → Collect → Move Forward.'
+          ],
+          conceptName: 'Orientation & Spatial Rotation',
+          conceptExplanation: 'Dalam ruang 3D, robot memiliki posisi (x, z) sekaligus arah hadap (orientasi). Blok Turn mengubah orientasi robot relatif terhadap arah hadapnya saat ini.',
+          reflectionQuestion: 'Apa yang dilakukan oleh blok Turn Right saat dijalankan oleh ROBO-SPI?',
+          reflectionOptions: [
+            { text: 'Memutar arah hadap robot 90° ke kanan di petak yang sama tanpa berpindah posisi.', correct: true },
+            { text: 'Melompat 2 petak ke arah kanan.', correct: false },
+            { text: 'Mengambil kristal di sekitar robot.', correct: false }
+          ],
+          reflectionSuccessNote: 'Benar! Membedakan perintah rotasi (Turn) dan translasi (Move) adalah kunci navigasi 3D.'
+        },
+        {
+          id: 3,
+          stage: 'Sequence',
+          title: 'Crystal Chasm',
+          desc: 'Pulau langit terputus oleh jurang! Gunakan blok Jump untuk melompati 1 petak celah dan amankan kristalnya.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'NORMAL' },
+            { x: 2, z: 0, type: 'GAP' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 4, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [{ x: 3, z: 0 }],
+          portal: { x: 4, z: 0 },
+          optimalBlocks: 4,
+          starterBlocks: [],
+          hints: [
+            'Blok Jump melompat sejauh 2 petak ke depan (melewati 1 petak celah di depan robot). Berdiri tepat di tepi jurang sebelum melompat.',
+            'Urutan: Move Forward → Jump → Collect → Move Forward.'
+          ],
+          conceptName: 'Action Range & Obstacle Clearance',
+          conceptExplanation: 'Move Forward memindahkan robot +1 petak, sedangkan Jump meluncurkan robot +2 petak melintasi 1 petak rintangan di depannya.',
+          reflectionQuestion: 'Jika robot berdiri tepat di tepi celah selebar 1 petak, blok apa yang harus digunakan?',
+          reflectionOptions: [
+            { text: 'Jump, karena melompati 1 petak celah dan mendarat 2 petak di depan.', correct: true },
+            { text: 'Move Forward dua kali berturut-turut.', correct: false },
+            { text: 'Turn Left lalu Turn Right.', correct: false }
+          ],
+          reflectionSuccessNote: 'Hebat! Move Forward di tepi jurang akan membuat robot terjatuh, sedangkan Jump melompatinya dengan aman.'
+        },
+        {
+          id: 4,
+          stage: 'Loops',
+          title: 'Sky Bridge',
+          desc: 'Lima kristal berjajar di sepanjang jembatan langit! Gunakan blok Repeat (5x) agar kodemu ringkas dan efisien.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'NORMAL' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 4, z: 0, type: 'NORMAL' },
+            { x: 5, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 1, z: 0 },
+            { x: 2, z: 0 },
+            { x: 3, z: 0 },
+            { x: 4, z: 0 },
+            { x: 5, z: 0 }
+          ],
+          portal: { x: 5, z: 0 },
+          optimalBlocks: 3,
+          starterBlocks: [{ type: 'REPEAT', count: 5, body: [] }],
+          hints: [
+            'Amati pola yang sama berulang 5 kali: maju 1 petak, lalu ambil kristal di petak tersebut.',
+            'Masukkan blok Move Forward dan Collect ke dalam blok Repeat (5x).'
+          ],
+          conceptName: 'Loops (Perulangan for i in range)',
+          conceptExplanation: 'Loop memungkinkan satu pola instruksi dijalankan berulang kali secara otomatis, mengubah 10 blok manual menjadi hanya 3 blok yang bersih.',
+          reflectionQuestion: 'Apa keuntungan utama menggunakan blok Repeat (5x) dibandingkan menulis Move Forward & Collect 5 kali?',
+          reflectionOptions: [
+            { text: 'Kode jauh lebih ringkas, mudah dibaca, dan mudah diubah jika panjang jembatan bertambah.', correct: true },
+            { text: 'Robot hanya bisa berjalan di jembatan jika memakai blok Repeat.', correct: false },
+            { text: 'Kristal berubah warna menjadi merah.', correct: false }
+          ],
+          reflectionSuccessNote: 'Tepat sekali! Mengenali pola berulang (Pattern Recognition) adalah kekuatan utama programmer.'
+        },
+        {
+          id: 5,
+          stage: 'Loops',
+          title: 'Zig-Zag Stairs',
+          desc: 'Tangga langit berbentuk zig-zag berulang 3 kali! Temukan pola belokan kanan dan kiri di dalam Repeat (3x).',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'NORMAL' },
+            { x: 1, z: 1, type: 'NORMAL' },
+            { x: 2, z: 1, type: 'NORMAL' },
+            { x: 2, z: 2, type: 'NORMAL' },
+            { x: 3, z: 2, type: 'NORMAL' },
+            { x: 3, z: 3, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 1, z: 1 },
+            { x: 2, z: 2 },
+            { x: 3, z: 3 }
+          ],
+          portal: { x: 3, z: 3 },
+          optimalBlocks: 6,
+          starterBlocks: [{ type: 'REPEAT', count: 3, body: [] }],
+          hints: [
+            'Satu anak tangga zig-zag terdiri dari: maju ke sudut, belok kanan, maju ke kristal, ambil kristal, lalu belok kiri agar menghadap timur lagi.',
+            'Isi Repeat (3x) dengan: Move Forward → Turn Right → Move Forward → Collect → Turn Left.'
+          ],
+          conceptName: 'Loop Invariant & Orientation Reset',
+          conceptExplanation: 'Agar pola tangga zig-zag bisa diulang dengan mulus, arah hadap robot di akhir satu putaran loop harus kembali sama seperti di awal putaran (menghadap Timur).',
+          reflectionQuestion: 'Mengapa blok Turn Left diperlukan di akhir setiap putaran Repeat pada tangga zig-zag ini?',
+          reflectionOptions: [
+            { text: 'Agar arah hadap robot kembali menghadap Timur untuk memulai anak tangga berikutnya dengan pola yang sama.', correct: true },
+            { text: 'Agar robot melompat mundur ke awal jembatan.', correct: false },
+            { text: 'Karena blok Collect mewajibkan robot menghadap Utara.', correct: false }
+          ],
+          reflectionSuccessNote: 'Analisis yang tajam! Mengembalikan orientasi di akhir loop membuat pola tetap konsisten di setiap iterasi.'
+        },
+        {
+          id: 6,
+          stage: 'Loops',
+          title: 'Laser Hurdles',
+          desc: 'Dua penghalang laser berenergi tinggi menghadang jalur! Gunakan Repeat (2x) untuk melompati laser dan mengumpulkan kristal.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'LASER' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 4, z: 0, type: 'LASER' },
+            { x: 5, z: 0, type: 'NORMAL' },
+            { x: 6, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 2, z: 0 },
+            { x: 5, z: 0 }
+          ],
+          portal: { x: 6, z: 0 },
+          optimalBlocks: 4,
+          starterBlocks: [{ type: 'REPEAT', count: 2, body: [] }],
+          hints: [
+            'Robot sudah berdiri tepat di depan laser pertama! Setelah melompati laser dan mengambil kristal, maju 1 langkah agar berdiri tepat di depan laser kedua.',
+            'Isi Repeat (2x) dengan: Jump → Collect → Move Forward.'
+          ],
+          conceptName: 'Multi-Action Loop Abstraction',
+          conceptExplanation: 'Blok Jump tidak hanya melintasi celah kosong, tetapi juga melambung tinggi melewati pancaran sinar laser di petak depan robot.',
+          reflectionQuestion: 'Dalam satu putaran Repeat (2x) { Jump, Collect, Move Forward }, berapa total petak yang ditempuh robot?',
+          reflectionOptions: [
+            { text: '3 petak (2 petak dari Jump + 1 petak dari Move Forward).', correct: true },
+            { text: '1 petak saja.', correct: false },
+            { text: '5 petak sekaligus.', correct: false }
+          ],
+          reflectionSuccessNote: 'Benar! 2 + 1 = 3 petak per siklus, sehingga 2 siklus membawa robot tepat 6 petak ke portal.'
+        },
+        {
+          id: 7,
+          stage: 'Conditionals',
+          title: 'Blue Sensor Leap',
+          desc: 'Petak Sensor Biru menyala tepat sebelum celah! Gunakan logika If Sensor == Blue untuk melompat hanya saat sensor aktif.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'BLUE_SENSOR' },
+            { x: 2, z: 0, type: 'GAP' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 4, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [{ x: 3, z: 0 }],
+          portal: { x: 4, z: 0 },
+          optimalBlocks: 5,
+          starterBlocks: [],
+          hints: [
+            'Gunakan Repeat (3x) yang berisi blok If Sensor == Blue. Jika robot berdiri di atas Sensor Biru, ia harus Jump lalu Collect; jika tidak, cukup Move Forward.',
+            'Susun Repeat (3x) → If Sensor == Blue: THEN { Jump, Collect }, ELSE { Move Forward }.'
+          ],
+          conceptName: 'Conditionals (Percabangan If / Else)',
+          conceptExplanation: 'Percabangan (If / Else) memungkinkan robot mengambil keputusan sendiri berdasarkan pembacaan sensor lingkungan di bawah kakinya.',
+          reflectionQuestion: 'Kapan cabang THEN di dalam blok "If Sensor == Blue" dijalankan oleh robot?',
+          reflectionOptions: [
+            { text: 'Hanya ketika robot sedang berdiri tepat di atas petak Sensor Biru.', correct: true },
+            { text: 'Pada setiap langkah tanpa peduli warna petak.', correct: false },
+            { text: 'Hanya setelah robot memasuki portal.', correct: false }
+          ],
+          reflectionSuccessNote: 'Tepat! Sensor membaca status petak tempat robot berpijak saat kondisi If dievaluasi.'
+        },
+        {
+          id: 8,
+          stage: 'Conditionals',
+          title: 'Smart Bridge',
+          desc: 'Jembatan pintar memiliki dua celah yang ditandai Sensor Biru! Gabungkan Repeat dan If Sensor == Blue untuk melintasinya.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'BLUE_SENSOR' },
+            { x: 2, z: 0, type: 'GAP' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 4, z: 0, type: 'BLUE_SENSOR' },
+            { x: 5, z: 0, type: 'GAP' },
+            { x: 6, z: 0, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 3, z: 0 },
+            { x: 6, z: 0 }
+          ],
+          portal: { x: 6, z: 0 },
+          optimalBlocks: 5,
+          starterBlocks: [
+            {
+              type: 'REPEAT',
+              count: 4,
+              body: [{ type: 'IF_BLUE', thenBranch: [], elseBranch: [] }]
+            }
+          ],
+          hints: [
+            'Logika sensor dari Level 7 dapat menangani jembatan yang lebih panjang hanya dengan menambah jumlah perulangan menjadi 4x!',
+            'Isi THEN dengan Jump dan Collect, dan isi ELSE dengan Move Forward di dalam Repeat (4x).'
+          ],
+          conceptName: 'Sensor-Driven Loop Generalization',
+          conceptExplanation: 'Menggabungkan Loop dengan Conditional menghasilkan algoritma yang adaptif: kode yang sama otomatis menyesuaikan diri terhadap jumlah sensor biru di lintasan.',
+          reflectionQuestion: 'Mengapa algoritma Smart Bridge tetap berhasil melewati 2 celah dengan struktur blok yang sama seperti Level 7?',
+          reflectionOptions: [
+            { text: 'Karena aturan sensor berlaku umum setiap kali robot mendeteksi petak Sensor Biru selama loop berjalan.', correct: true },
+            { text: 'Karena robot melompati seluruh jembatan dalam 1 kali lompatan.', correct: false },
+            { text: 'Karena celah kedua tidak berbahaya.', correct: false }
+          ],
+          reflectionSuccessNote: 'Luar biasa! Inilah dasar robotika otonom yang merespons sensor secara real-time.'
+        },
+        {
+          id: 9,
+          stage: 'Conditionals',
+          title: 'Laser & Sensor Lab',
+          desc: 'Uji kemampuanmu di laboratorium 3D: lewati laser awal, berbelok ke selatan, dan biarkan Sensor Biru memandu lompatan berikutnya!',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'LASER' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 3, z: 1, type: 'BLUE_SENSOR' },
+            { x: 3, z: 2, type: 'GAP' },
+            { x: 3, z: 3, type: 'NORMAL' },
+            { x: 3, z: 4, type: 'BLUE_SENSOR' },
+            { x: 3, z: 5, type: 'LASER' },
+            { x: 3, z: 6, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 2, z: 0 },
+            { x: 3, z: 3 },
+            { x: 3, z: 6 }
+          ],
+          portal: { x: 3, z: 6 },
+          optimalBlocks: 9,
+          starterBlocks: [],
+          hints: [
+            'Pecah misi menjadi 2 fase: (1) Lompati laser pertama, ambil kristal, maju ke sudut (3,0) lalu Turn Right. (2) Gunakan Repeat (4x) dengan If Sensor == Blue.',
+            'Susun: Jump → Collect → Move Forward → Turn Right → Repeat (4x) { If Sensor == Blue { Jump, Collect } Else { Move Forward } }.'
+          ],
+          conceptName: 'Problem Decomposition (Fase Persiapan + Loop Utama)',
+          conceptExplanation: 'Untuk rute kompleks, programmer memecah solusi menjadi langkah inisialisasi (melewati rintangan awal & berbelok) diikuti loop berbasis sensor untuk koridor berulang.',
+          reflectionQuestion: 'Mengapa Sensor Biru efektif menandai baik celah kosong maupun penghalang laser?',
+          reflectionOptions: [
+            { text: 'Karena keduanya sama-sama membutuhkan aksi Jump dari petak tepat di depannya.', correct: true },
+            { text: 'Karena Sensor Biru mematikan semua laser di seluruh peta.', correct: false },
+            { text: 'Karena robot tidak perlu berbelok di sudut pulau.', correct: false }
+          ],
+          reflectionSuccessNote: 'Analisis yang sangat cerdas! Abstraksi sensor menyederhanakan dua jenis rintangan berbeda menjadi satu aturan logika.'
+        },
+        {
+          id: 10,
+          stage: 'Master Challenge',
+          title: 'Codeverse Citadel',
+          desc: 'Tantangan Puncak! Gabungkan Sequence, belokan 3D, Loop, dan Sensor Biru untuk menaklukkan Benteng Codeverse.',
+          tiles: [
+            { x: 0, z: 0, type: 'NORMAL' },
+            { x: 1, z: 0, type: 'GAP' },
+            { x: 2, z: 0, type: 'NORMAL' },
+            { x: 3, z: 0, type: 'NORMAL' },
+            { x: 3, z: 1, type: 'NORMAL' },
+            { x: 3, z: 2, type: 'NORMAL' },
+            { x: 4, z: 2, type: 'BLUE_SENSOR' },
+            { x: 5, z: 2, type: 'LASER' },
+            { x: 6, z: 2, type: 'NORMAL' },
+            { x: 7, z: 2, type: 'BLUE_SENSOR' },
+            { x: 8, z: 2, type: 'GAP' },
+            { x: 9, z: 2, type: 'NORMAL' }
+          ],
+          start: { x: 0, z: 0, dir: 0 },
+          crystals: [
+            { x: 2, z: 0 },
+            { x: 3, z: 1 },
+            { x: 6, z: 2 },
+            { x: 9, z: 2 }
+          ],
+          portal: { x: 9, z: 2 },
+          optimalBlocks: 13,
+          starterBlocks: [],
+          hints: [
+            'Bagian 1 membawa robot dari (0,0) melewati celah pertama, turun ke selatan mengambil kristal ke-2 di (3,1), lalu belok kiri di (3,2) menghadap koridor sensor timur.',
+            'Susun: Jump → Collect → Move → Turn Right → Move → Collect → Move → Turn Left → Repeat (4x) { If Sensor == Blue { Jump, Collect } Else { Move } }.'
+          ],
+          conceptName: 'Full Computational Thinking Mastery',
+          conceptExplanation: 'Kamu baru saja memadukan seluruh pilar pemrograman terstruktur: Sequence, Orientation, Loops, dan Conditionals dalam lingkungan 3D!',
+          reflectionQuestion: 'Apa langkah terbaik ketika menghadapi tantangan algoritma besar seperti Codeverse Citadel?',
+          reflectionOptions: [
+            { text: 'Memecah lintasan menjadi bagian-bagian kecil, mengujinya bertahap dengan STEP/RUN, dan menyederhanakan pola dengan Loop.', correct: true },
+            { text: 'Menambahkan blok secara acak tanpa memperhatikan arah hadap robot.', correct: false },
+            { text: 'Melewati kristal agar lebih cepat sampai portal.', correct: false }
+          ],
+          reflectionSuccessNote: 'Selamat! Kamu telah menyelesaikan seluruh 10 level SPI Codeverse 3D — RoboRush!'
+        }
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION STATE & PROGRESS PERSISTENCE
+      // =========================================================================
+      const STORAGE_KEY = 'spi_codeverse_3d_roborush_v1';
+      const savedProgress = {
+        completedLevels: [],
+        masteredLevels: [],
+        xp: 0
+      };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.completedLevels)) savedProgress.completedLevels = parsed.completedLevels;
+          if (Array.isArray(parsed.masteredLevels)) savedProgress.masteredLevels = parsed.masteredLevels;
+          if (typeof parsed.xp === 'number') savedProgress.xp = parsed.xp;
+        }
+      } catch (e) {
+        // Ignore restricted storage
+      }
+
+      function persistProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProgress));
+        } catch (e) {
+          // Ignore quota issues
+        }
+      }
+
+      let uidCounter = 1;
+      const nextId = () => `blk3d_${uidCounter++}`;
+
+      function cloneBlocksWithIds(blocks) {
+        return (blocks || []).map((b) => {
+          const copy = { id: nextId(), type: b.type };
+          if (b.type === 'REPEAT') {
+            copy.count = b.count || 3;
+            copy.body = cloneBlocksWithIds(b.body || []);
+          } else if (b.type === 'IF_BLUE') {
+            copy.thenBranch = cloneBlocksWithIds(b.thenBranch || []);
+            copy.elseBranch = cloneBlocksWithIds(b.elseBranch || []);
+          }
+          return copy;
+        });
+      }
+
+      const state = {
+        currentLevelIdx: 0,
+        program: [],
+        insertionTarget: { containerId: null, branch: 'main' },
+        hintStage: 0,
+        speedMultiplier: 1,
+        soundEnabled: true,
+        driveMode: false,
+        cameraPreset: 'isometric', // 'isometric' | 'follow' | 'top'
+
+        // Execution state
+        mode: 'IDLE', // 'IDLE' | 'RUNNING' | 'STEPPING' | 'SUCCESS' | 'FAILED'
+        activeBlockId: null,
+        stepsExecuted: 0,
+        stepTimer: null,
+
+        // Robot grid & smooth 3D interpolation state
+        robot: {
+          x: 0,
+          z: 0,
+          dir: 0, // 0: +X, 1: +Z, 2: -X, 3: -Z
+          visX: 0,
+          visY: 0,
+          visZ: 0,
+          visYaw: 0, // radians
+          mood: 'happy',
+          animating: false,
+          animProgress: 0,
+          animType: 'NONE', // 'MOVE' | 'JUMP' | 'TURN' | 'FALL' | 'ZAP'
+          fromX: 0,
+          fromZ: 0,
+          toX: 0,
+          toZ: 0,
+          fromYaw: 0,
+          toYaw: 0
+        },
+        collectedCrystals: new Set()
+      };
+
+      const DIR_VECTORS = [
+        { dx: 1, dz: 0, yaw: Math.PI / 2 },   // 0: East (+X)
+        { dx: 0, dz: 1, yaw: 0 },             // 1: South (+Z)
+        { dx: -1, dz: 0, yaw: -Math.PI / 2 }, // 2: West (-X)
+        { dx: 0, dz: -1, yaw: Math.PI }       // 3: North (-Z)
+      ];
+
+      function tileKey(x, z) {
+        return `${x},${z}`;
+      }
+
+      function getTileAt(lvl, x, z) {
+        return lvl.tiles.find((t) => t.x === x && t.z === z) || null;
+      }
+
+      // =========================================================================
+      // 3. WEB AUDIO API SOUND SYNTHESIZER
+      // =========================================================================
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          } else if (type === 'move') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.12);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else if (type === 'turn') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, now);
+            osc.frequency.exponentialRampToValueAtTime(440, now + 0.09);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'jump') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(280, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.24);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'collect') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.08);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(freq, now + idx * 0.09);
+              g.gain.setValueAtTime(0.12, now + idx * 0.09);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+              o.start(now + idx * 0.09);
+              o.stop(now + idx * 0.09 + 0.28);
+            });
+          } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.linearRampToValueAtTime(120, now + 0.26);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          }
+        } catch (e) {
+          // Audio blocked
+        }
+      }
+
+      // =========================================================================
+      // 4. THREE.JS 3D WEBGL SCENE, ARTICULATED ROBOT, TILES & CAMERA ORBIT
+      // =========================================================================
+      const TILE_SIZE = 2.2;
+      const stageContainer = document.getElementById('three-stage');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x041A5A);
+      scene.fog = new THREE.FogExp2(0x041A5A, 0.022);
+
+      const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 160);
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      } catch {
+        const message = document.getElementById('webgl-unavailable');
+        message.hidden = false;
+        document.querySelector('main').hidden = true;
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      stageContainer.appendChild(renderer.domElement);
+
+      // Lighting Setup
+      const hemiLight = new THREE.HemisphereLight(0x89BEFF, 0x04123D, 0.85);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xFFFFFF, 1.05);
+      dirLight.position.set(12, 22, 14);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 2;
+      dirLight.shadow.camera.far = 60;
+      const d = 16;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      // Subtle Sci-Fi Horizon Grid below the floating islands
+      const horizonGrid = new THREE.GridHelper(90, 45, 0x176DF8, 0x0B2D7A);
+      horizonGrid.position.y = -4.5;
+      horizonGrid.material.transparent = true;
+      horizonGrid.material.opacity = 0.26;
+      scene.add(horizonGrid);
+
+      // Ambient Floating Energy Particles in Sky
+      const ambientCount = 90;
+      const ambientGeo = new THREE.BufferGeometry();
+      const ambientPos = new Float32Array(ambientCount * 3);
+      for (let i = 0; i < ambientCount; i++) {
+        ambientPos[i * 3] = (Math.random() - 0.5) * 44;
+        ambientPos[i * 3 + 1] = -2 + Math.random() * 16;
+        ambientPos[i * 3 + 2] = (Math.random() - 0.5) * 44;
+      }
+      ambientGeo.setAttribute('position', new THREE.BufferAttribute(ambientPos, 3));
+      const ambientMat = new THREE.PointsMaterial({
+        color: 0x89BEFF,
+        size: 0.18,
+        transparent: true,
+        opacity: 0.7
+      });
+      const ambientPoints = new THREE.Points(ambientGeo, ambientMat);
+      scene.add(ambientPoints);
+
+      // Dynamic World Groups
+      const levelGroup = new THREE.Group();
+      scene.add(levelGroup);
+
+      const fxParticles = []; // Dynamic burst & thruster particles
+      const fxGroup = new THREE.Group();
+      scene.add(fxGroup);
+
+      let sensorMeshes = [];
+      let laserBeams = [];
+      let crystalMeshes = new Map(); // key -> { root, gem, light }
+      let portalObj = null;
+      let boardCenter = new THREE.Vector3(3, 0, 0);
+
+      // Build Articulated 3D Robot (ROBO-SPI)
+      function createArticulatedRobot() {
+        const root = new THREE.Group();
+
+        // Materials
+        const whiteMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3, metalness: 0.1 });
+        const blueMat = new THREE.MeshStandardMaterial({ color: 0x176DF8, roughness: 0.35, metalness: 0.25 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: 0x1683FF, roughness: 0.3, metalness: 0.3 });
+        const navyMat = new THREE.MeshStandardMaterial({ color: 0x041A5A, roughness: 0.2, metalness: 0.5 });
+        const yellowMat = new THREE.MeshStandardMaterial({
+          color: 0xFFC928,
+          emissive: 0xFFC928,
+          emissiveIntensity: 0.65,
+          roughness: 0.2
+        });
+        const eyeMat = new THREE.MeshStandardMaterial({
+          color: 0x38BDF8,
+          emissive: 0x38BDF8,
+          emissiveIntensity: 0.9
+        });
+
+        // Directional Ground Ring (shows front direction clearly in 3D!)
+        const ringGeo = new THREE.RingGeometry(0.56, 0.68, 24);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x89BEFF,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.55
+        });
+        const dirRing = new THREE.Mesh(ringGeo, ringMat);
+        dirRing.rotation.x = -Math.PI / 2;
+        dirRing.position.y = 0.03;
+        root.add(dirRing);
+
+        // Forward Chevron Pointer on floor ring (+Z in robot local space)
+        const chevGeo = new THREE.ConeGeometry(0.18, 0.32, 3);
+        const chevMat = new THREE.MeshBasicMaterial({ color: 0xFFC928 });
+        const chevron = new THREE.Mesh(chevGeo, chevMat);
+        chevron.rotation.x = Math.PI / 2;
+        chevron.position.set(0, 0.04, 0.78);
+        root.add(chevron);
+
+        // Articulated Legs
+        const leftLeg = new THREE.Group();
+        leftLeg.position.set(-0.22, 0.48, 0);
+        const legMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.42, 0.24), navyMat);
+        legMeshL.position.y = -0.2;
+        legMeshL.castShadow = true;
+        const footL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.34), blueMat);
+        footL.position.set(0, -0.4, 0.04);
+        leftLeg.add(legMeshL, footL);
+        root.add(leftLeg);
+
+        const rightLeg = new THREE.Group();
+        rightLeg.position.set(0.22, 0.48, 0);
+        const legMeshR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.42, 0.24), navyMat);
+        legMeshR.position.y = -0.2;
+        legMeshR.castShadow = true;
+        const footR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.34), blueMat);
+        footR.position.set(0, -0.4, 0.04);
+        rightLeg.add(legMeshR, footR);
+        root.add(rightLeg);
+
+        // Body Group (bobs smoothly)
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.86;
+        root.add(bodyGroup);
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.68, 0.56), whiteMat);
+        torso.castShadow = true;
+        torso.receiveShadow = true;
+        bodyGroup.add(torso);
+
+        // Blue Armor Trim & Chest Core
+        const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.42, 0.6), blueMat);
+        bodyGroup.add(chestPlate);
+
+        const chestCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), yellowMat);
+        chestCore.position.set(0, 0.02, 0.32);
+        bodyGroup.add(chestCore);
+
+        // Articulated Arms
+        const leftArm = new THREE.Group();
+        leftArm.position.set(-0.5, 0.18, 0);
+        const armMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.2), accentMat);
+        armMeshL.position.y = -0.2;
+        armMeshL.castShadow = true;
+        leftArm.add(armMeshL);
+        bodyGroup.add(leftArm);
+
+        const rightArm = new THREE.Group();
+        rightArm.position.set(0.5, 0.18, 0);
+        const armMeshR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.2), accentMat);
+        armMeshR.position.y = -0.2;
+        armMeshR.castShadow = true;
+        rightArm.add(armMeshR);
+        bodyGroup.add(rightArm);
+
+        // Head Group
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.68, 0);
+        bodyGroup.add(headGroup);
+
+        const headBox = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.58, 0.64), whiteMat);
+        headBox.castShadow = true;
+        headGroup.add(headBox);
+
+        // Ear Pods
+        const earL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.12, 16), blueMat);
+        earL.rotation.z = Math.PI / 2;
+        earL.position.set(-0.46, 0, 0);
+        const earR = earL.clone();
+        earR.position.set(0.46, 0, 0);
+        headGroup.add(earL, earR);
+
+        // Dark Visor Faceplate (+Z is front)
+        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.34, 0.08), navyMat);
+        visor.position.set(0, 0, 0.31);
+        headGroup.add(visor);
+
+        // Glowing Eyes
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), eyeMat);
+        eyeL.position.set(-0.16, 0.02, 0.36);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), eyeMat);
+        eyeR.position.set(0.16, 0.02, 0.36);
+        headGroup.add(eyeL, eyeR);
+
+        // Antenna + Yellow Beacon
+        const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.26, 8), accentMat);
+        antennaStem.position.set(0, 0.4, 0);
+        const antennaOrb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), yellowMat);
+        antennaOrb.position.set(0, 0.55, 0);
+        headGroup.add(antennaStem, antennaOrb);
+
+        // Thruster Glow Cone (visible during Jump)
+        const thrusterGeo = new THREE.ConeGeometry(0.28, 0.55, 12);
+        const thrusterMat = new THREE.MeshBasicMaterial({
+          color: 0xFFC928,
+          transparent: true,
+          opacity: 0.0
+        });
+        const thruster = new THREE.Mesh(thrusterGeo, thrusterMat);
+        thruster.rotation.x = Math.PI;
+        thruster.position.set(0, 0.15, 0);
+        root.add(thruster);
+
+        return {
+          root,
+          bodyGroup,
+          headGroup,
+          leftLeg,
+          rightLeg,
+          leftArm,
+          rightArm,
+          eyeL,
+          eyeR,
+          eyeMat,
+          thruster,
+          thrusterMat
+        };
+      }
+
+      const robotRig = createArticulatedRobot();
+      scene.add(robotRig.root);
+
+      // Build 3D Level World Meshes
+      function build3DLevelScene(lvl) {
+        // Clear existing meshes
+        while (levelGroup.children.length > 0) {
+          levelGroup.remove(levelGroup.children[0]);
+        }
+        sensorMeshes = [];
+        laserBeams = [];
+        crystalMeshes = new Map();
+        portalObj = null;
+
+        let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+
+        const normalTopMat = new THREE.MeshStandardMaterial({ color: 0x0B246B, roughness: 0.4, metalness: 0.45 });
+        const sensorTopMat = new THREE.MeshStandardMaterial({
+          color: 0x1683FF,
+          emissive: 0x1683FF,
+          emissiveIntensity: 0.35,
+          roughness: 0.3,
+          metalness: 0.3
+        });
+        const trimMat = new THREE.MeshStandardMaterial({
+          color: 0x176DF8,
+          emissive: 0x176DF8,
+          emissiveIntensity: 0.65
+        });
+        const islandBaseMat = new THREE.MeshStandardMaterial({ color: 0x061542, roughness: 0.7, metalness: 0.2 });
+
+        lvl.tiles.forEach((tile) => {
+          const wx = tile.x * TILE_SIZE;
+          const wz = tile.z * TILE_SIZE;
+          minX = Math.min(minX, wx);
+          maxX = Math.max(maxX, wx);
+          minZ = Math.min(minZ, wz);
+          maxZ = Math.max(maxZ, wz);
+
+          if (tile.type === 'GAP') return; // Empty void for Jump!
+
+          const tileGroup = new THREE.Group();
+          tileGroup.position.set(wx, 0, wz);
+
+          // Main top deck slab
+          const deckGeo = new THREE.BoxGeometry(TILE_SIZE * 0.92, 0.28, TILE_SIZE * 0.92);
+          const deck = new THREE.Mesh(deckGeo, tile.type === 'BLUE_SENSOR' ? sensorTopMat : normalTopMat);
+          deck.position.y = -0.14;
+          deck.receiveShadow = true;
+          tileGroup.add(deck);
+
+          // Glowing Neon Border Trim
+          const borderGeo = new THREE.BoxGeometry(TILE_SIZE * 0.96, 0.08, TILE_SIZE * 0.96);
+          const border = new THREE.Mesh(borderGeo, trimMat);
+          border.position.y = -0.06;
+          tileGroup.add(border);
+
+          // Floating Island Tapered Underside
+          const underGeo = new THREE.CylinderGeometry(TILE_SIZE * 0.56, TILE_SIZE * 0.22, 0.85, 4);
+          const under = new THREE.Mesh(underGeo, islandBaseMat);
+          under.rotation.y = Math.PI / 4;
+          under.position.y = -0.7;
+          tileGroup.add(under);
+
+          // Blue Sensor Pad Ring
+          if (tile.type === 'BLUE_SENSOR') {
+            const padGeo = new THREE.RingGeometry(0.38, 0.68, 28);
+            const padMat = new THREE.MeshBasicMaterial({
+              color: 0x89BEFF,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.85
+            });
+            const pad = new THREE.Mesh(padGeo, padMat);
+            pad.rotation.x = -Math.PI / 2;
+            pad.position.y = 0.02;
+            tileGroup.add(pad);
+            sensorMeshes.push(pad);
+          }
+
+          // Laser Barrier Hazard
+          if (tile.type === 'LASER') {
+            const postGeo = new THREE.CylinderGeometry(0.11, 0.14, 1.35, 10);
+            const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.3 });
+            const post1 = new THREE.Mesh(postGeo, postMat);
+            post1.position.set(0, 0.67, -TILE_SIZE * 0.4);
+            const post2 = post1.clone();
+            post2.position.set(0, 0.67, TILE_SIZE * 0.4);
+            tileGroup.add(post1, post2);
+
+            const beamGeo = new THREE.CylinderGeometry(0.09, 0.09, TILE_SIZE * 0.8, 12);
+            const beamMat = new THREE.MeshBasicMaterial({
+              color: 0xFF3B30,
+              transparent: true,
+              opacity: 0.9
+            });
+            const beam = new THREE.Mesh(beamGeo, beamMat);
+            beam.rotation.x = Math.PI / 2;
+            beam.position.set(0, 0.65, 0);
+            tileGroup.add(beam);
+
+            const beam2 = beam.clone();
+            beam2.position.set(0, 1.05, 0);
+            tileGroup.add(beam2);
+
+            laserBeams.push(beam, beam2);
+          }
+
+          levelGroup.add(tileGroup);
+        });
+
+        // Build Energy Crystals (Golden-Yellow #FFC928 Octahedrons)
+        lvl.crystals.forEach((c) => {
+          const cGroup = new THREE.Group();
+          cGroup.position.set(c.x * TILE_SIZE, 0.85, c.z * TILE_SIZE);
+
+          const gemGeo = new THREE.OctahedronGeometry(0.36, 0);
+          const gemMat = new THREE.MeshStandardMaterial({
+            color: 0xFFC928,
+            emissive: 0xFF9F0A,
+            emissiveIntensity: 0.55,
+            roughness: 0.15,
+            metalness: 0.3
+          });
+          const gem = new THREE.Mesh(gemGeo, gemMat);
+          gem.castShadow = true;
+          cGroup.add(gem);
+
+          const haloGeo = new THREE.RingGeometry(0.28, 0.42, 20);
+          const haloMat = new THREE.MeshBasicMaterial({
+            color: 0xFFC928,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.45
+          });
+          const halo = new THREE.Mesh(haloGeo, haloMat);
+          halo.rotation.x = -Math.PI / 2;
+          halo.position.y = -0.78;
+          cGroup.add(halo);
+
+          levelGroup.add(cGroup);
+          crystalMeshes.set(tileKey(c.x, c.z), { root: cGroup, gem });
+        });
+
+        // Build Goal Portal (Concentric Rotating Rings)
+        const pGroup = new THREE.Group();
+        pGroup.position.set(lvl.portal.x * TILE_SIZE, 0.95, lvl.portal.z * TILE_SIZE);
+
+        const outerRingGeo = new THREE.TorusGeometry(0.72, 0.08, 14, 36);
+        const outerRingMat = new THREE.MeshStandardMaterial({
+          color: 0x176DF8,
+          emissive: 0x176DF8,
+          emissiveIntensity: 0.8
+        });
+        const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+        pGroup.add(outerRing);
+
+        const innerRingGeo = new THREE.TorusGeometry(0.48, 0.06, 12, 30);
+        const innerRingMat = new THREE.MeshStandardMaterial({
+          color: 0x89BEFF,
+          emissive: 0x89BEFF,
+          emissiveIntensity: 0.85
+        });
+        const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+        pGroup.add(innerRing);
+
+        const basePadGeo = new THREE.CylinderGeometry(0.78, 0.84, 0.06, 28);
+        const basePadMat = new THREE.MeshBasicMaterial({
+          color: 0x1683FF,
+          transparent: true,
+          opacity: 0.45
+        });
+        const basePad = new THREE.Mesh(basePadGeo, basePadMat);
+        basePad.position.y = -0.92;
+        pGroup.add(basePad);
+
+        levelGroup.add(pGroup);
+        portalObj = { group: pGroup, outerRing, innerRing, outerRingMat, innerRingMat };
+
+        // Compute board center for camera framing
+        if (isFinite(minX)) {
+          boardCenter.set((minX + maxX) / 2, 0.3, (minZ + maxZ) / 2);
+        } else {
+          boardCenter.set(0, 0, 0);
+        }
+      }
+
+      // Spawn 3D Particle Burst
+      function spawn3DBurst(gx, gy, gz, hexColor, count = 18) {
+        const geo = new THREE.SphereGeometry(0.08, 6, 6);
+        for (let i = 0; i < count; i++) {
+          const mat = new THREE.MeshBasicMaterial({ color: hexColor, transparent: true, opacity: 1 });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(gx, gy, gz);
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.random() * Math.PI;
+          const speed = 1.8 + Math.random() * 2.8;
+          fxGroup.add(mesh);
+          fxParticles.push({
+            mesh,
+            vx: Math.sin(phi) * Math.cos(theta) * speed,
+            vy: Math.abs(Math.cos(phi)) * speed + 1.2,
+            vz: Math.sin(phi) * Math.sin(theta) * speed,
+            life: 1.0
+          });
+        }
+      }
+
+      // =========================================================================
+      // 5. CUSTOM MOUSE/TOUCH ORBIT & ZOOM CAMERA CONTROLLER
+      // =========================================================================
+      const camOrbit = {
+        theta: 0.65,   // azimuth angle
+        phi: 0.92,     // polar angle from top
+        radius: 13.5,
+        target: new THREE.Vector3(3, 0.3, 0),
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        pinchDist: 0
+      };
+
+      function applyCameraPreset(preset) {
+        state.cameraPreset = preset;
+        document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-cam-preset') === preset;
+          btn.className = active
+            ? 'cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-bold bg-spi-blue text-white transition-colors'
+            : 'cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-semibold text-white/80 hover:text-white transition-colors';
+        });
+
+        if (preset === 'isometric') {
+          camOrbit.theta = 0.62;
+          camOrbit.phi = 0.92;
+          camOrbit.radius = 13.5;
+        } else if (preset === 'follow') {
+          camOrbit.theta = 0.45;
+          camOrbit.phi = 1.02;
+          camOrbit.radius = 9.5;
+        } else if (preset === 'top') {
+          camOrbit.theta = 0.01;
+          camOrbit.phi = 0.22;
+          camOrbit.radius = 14.5;
+        }
+      }
+
+      stageContainer.addEventListener('mousedown', (e) => {
+        camOrbit.isDragging = true;
+        camOrbit.lastX = e.clientX;
+        camOrbit.lastY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!camOrbit.isDragging) return;
+        const dx = e.clientX - camOrbit.lastX;
+        const dy = e.clientY - camOrbit.lastY;
+        camOrbit.lastX = e.clientX;
+        camOrbit.lastY = e.clientY;
+
+        camOrbit.theta -= dx * 0.008;
+        camOrbit.phi = Math.max(0.18, Math.min(1.42, camOrbit.phi - dy * 0.008));
+      });
+
+      window.addEventListener('mouseup', () => {
+        camOrbit.isDragging = false;
+      });
+
+      stageContainer.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camOrbit.radius = Math.max(6.5, Math.min(26, camOrbit.radius + e.deltaY * 0.01));
+      }, { passive: false });
+
+      // Touch Orbit & Pinch Zoom
+      stageContainer.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          camOrbit.isDragging = true;
+          camOrbit.lastX = e.touches[0].clientX;
+          camOrbit.lastY = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          camOrbit.isDragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          camOrbit.pinchDist = Math.hypot(dx, dy);
+        }
+      }, { passive: true });
+
+      stageContainer.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && camOrbit.isDragging) {
+          const dx = e.touches[0].clientX - camOrbit.lastX;
+          const dy = e.touches[0].clientY - camOrbit.lastY;
+          camOrbit.lastX = e.touches[0].clientX;
+          camOrbit.lastY = e.touches[0].clientY;
+          camOrbit.theta -= dx * 0.009;
+          camOrbit.phi = Math.max(0.18, Math.min(1.42, camOrbit.phi - dy * 0.009));
+        } else if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          if (camOrbit.pinchDist > 0) {
+            const delta = camOrbit.pinchDist - dist;
+            camOrbit.radius = Math.max(6.5, Math.min(26, camOrbit.radius + delta * 0.03));
+          }
+          camOrbit.pinchDist = dist;
+        }
+      }, { passive: true });
+
+      stageContainer.addEventListener('touchend', () => {
+        camOrbit.isDragging = false;
+        camOrbit.pinchDist = 0;
+      });
+
+      function resizeThreeStage() {
+        const w = stageContainer.clientWidth || 640;
+        const h = stageContainer.clientHeight || 400;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      window.addEventListener('resize', resizeThreeStage);
+
+      // =========================================================================
+      // 6. AST BLOCK TREE & LIVE PYTHON TRANSLATOR
+      // =========================================================================
+      function countBlocks(list) {
+        let total = 0;
+        for (const blk of list) {
+          total += 1;
+          if (blk.type === 'REPEAT') total += countBlocks(blk.body);
+          if (blk.type === 'IF_BLUE') {
+            total += countBlocks(blk.thenBranch);
+            total += countBlocks(blk.elseBranch);
+          }
+        }
+        return total;
+      }
+
+      function findContainerById(list, id) {
+        for (const blk of list) {
+          if (blk.id === id) return blk;
+          if (blk.type === 'REPEAT') {
+            const f = findContainerById(blk.body, id);
+            if (f) return f;
+          } else if (blk.type === 'IF_BLUE') {
+            const f1 = findContainerById(blk.thenBranch, id);
+            if (f1) return f1;
+            const f2 = findContainerById(blk.elseBranch, id);
+            if (f2) return f2;
+          }
+        }
+        return null;
+      }
+
+      function addBlockToTarget(blockType) {
+        if (state.mode === 'RUNNING') return;
+        if (state.mode === 'FAILED' || state.mode === 'SUCCESS') {
+          resetSimulation(false);
+        }
+
+        const newBlock = { id: nextId(), type: blockType };
+        if (blockType === 'REPEAT') {
+          newBlock.count = 3;
+          newBlock.body = [];
+        } else if (blockType === 'IF_BLUE') {
+          newBlock.thenBranch = [];
+          newBlock.elseBranch = [];
+        }
+
+        let inserted = false;
+        if (state.insertionTarget.containerId) {
+          const container = findContainerById(state.program, state.insertionTarget.containerId);
+          if (container) {
+            if (container.type === 'REPEAT' && state.insertionTarget.branch === 'body') {
+              container.body.push(newBlock);
+              inserted = true;
+            } else if (container.type === 'IF_BLUE') {
+              if (state.insertionTarget.branch === 'then') {
+                container.thenBranch.push(newBlock);
+                inserted = true;
+              } else if (state.insertionTarget.branch === 'else') {
+                container.elseBranch.push(newBlock);
+                inserted = true;
+              }
+            }
+          }
+        }
+
+        if (!inserted) {
+          state.insertionTarget = { containerId: null, branch: 'main' };
+          state.program.push(newBlock);
+        }
+
+        if (blockType === 'REPEAT') {
+          state.insertionTarget = { containerId: newBlock.id, branch: 'body' };
+        } else if (blockType === 'IF_BLUE') {
+          state.insertionTarget = { containerId: newBlock.id, branch: 'then' };
+        }
+
+        playTone('click');
+        renderWorkspace();
+      }
+
+      function mutateBlockInList(list, blockId, action, delta = 0) {
+        const idx = list.findIndex((b) => b.id === blockId);
+        if (idx !== -1) {
+          if (action === 'DELETE') {
+            if (state.insertionTarget.containerId === blockId) {
+              state.insertionTarget = { containerId: null, branch: 'main' };
+            }
+            list.splice(idx, 1);
+          } else if (action === 'UP' && idx > 0) {
+            [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+          } else if (action === 'DOWN' && idx < list.length - 1) {
+            [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+          } else if (action === 'COUNT' && list[idx].type === 'REPEAT') {
+            list[idx].count = Math.max(2, Math.min(6, (list[idx].count || 3) + delta));
+          }
+          return true;
+        }
+        for (const blk of list) {
+          if (blk.type === 'REPEAT' && mutateBlockInList(blk.body, blockId, action, delta)) return true;
+          if (blk.type === 'IF_BLUE') {
+            if (mutateBlockInList(blk.thenBranch, blockId, action, delta)) return true;
+            if (mutateBlockInList(blk.elseBranch, blockId, action, delta)) return true;
+          }
+        }
+        return false;
+      }
+
+      function buildPythonLines(blocks) {
+        const lines = [{ text: '# ROBO-SPI 3D Control Script', blockId: null }];
+
+        function walk(list, indent) {
+          const pad = '    '.repeat(indent);
+          if (list.length === 0 && indent > 0) {
+            lines.push({ text: `${pad}pass  # tambahkan blok di sini`, blockId: null });
+            return;
+          }
+          for (const blk of list) {
+            if (blk.type === 'MOVE_FORWARD') {
+              lines.push({ text: `${pad}move_forward()`, blockId: blk.id });
+            } else if (blk.type === 'TURN_LEFT') {
+              lines.push({ text: `${pad}turn_left()`, blockId: blk.id });
+            } else if (blk.type === 'TURN_RIGHT') {
+              lines.push({ text: `${pad}turn_right()`, blockId: blk.id });
+            } else if (blk.type === 'JUMP') {
+              lines.push({ text: `${pad}jump()`, blockId: blk.id });
+            } else if (blk.type === 'COLLECT') {
+              lines.push({ text: `${pad}collect()`, blockId: blk.id });
+            } else if (blk.type === 'REPEAT') {
+              lines.push({ text: `${pad}for i in range(${blk.count}):`, blockId: blk.id });
+              walk(blk.body, indent + 1);
+            } else if (blk.type === 'IF_BLUE') {
+              lines.push({ text: `${pad}if sensor_color == "blue":`, blockId: blk.id });
+              walk(blk.thenBranch, indent + 1);
+              lines.push({ text: `${pad}else:`, blockId: blk.id });
+              walk(blk.elseBranch, indent + 1);
+            }
+          }
+        }
+
+        if (blocks.length === 0) {
+          lines.push({ text: '# Klik blok di atas untuk mulai coding!', blockId: null });
+        } else {
+          walk(blocks, 0);
+        }
+        return lines;
+      }
+
+      // =========================================================================
+      // 7. DETERMINISTIC STEP RUNTIME & DIAGNOSTIC ENGINE (ZERO EVAL)
+      // =========================================================================
+      const MAX_SAFE_STEPS = 100;
+      let runtimeGen = null;
+
+      function createRuntimeGenerator(rootBlocks) {
+        const stack = [{ list: rootBlocks, index: 0, loopRemaining: 1 }];
+        let totalYielded = 0;
+
+        return {
+          next(isStandingOnBlueSensor) {
+            while (stack.length > 0) {
+              if (totalYielded >= MAX_SAFE_STEPS) {
+                return { error: 'Batas maksimum 100 langkah tercapai. Periksa perulangan programmu.' };
+              }
+              const frame = stack[stack.length - 1];
+              if (frame.index >= frame.list.length) {
+                frame.loopRemaining -= 1;
+                if (frame.loopRemaining > 0) {
+                  frame.index = 0;
+                  continue;
+                } else {
+                  stack.pop();
+                  continue;
+                }
+              }
+
+              const blk = frame.list[frame.index];
+              frame.index += 1;
+
+              if (blk.type === 'REPEAT') {
+                const count = Math.max(1, Math.min(6, blk.count || 2));
+                if (blk.body.length > 0) {
+                  stack.push({ list: blk.body, index: 0, loopRemaining: count });
+                }
+                continue;
+              }
+
+              if (blk.type === 'IF_BLUE') {
+                const chosen = isStandingOnBlueSensor ? blk.thenBranch : blk.elseBranch;
+                if (chosen && chosen.length > 0) {
+                  stack.push({ list: chosen, index: 0, loopRemaining: 1 });
+                }
+                continue;
+              }
+
+              totalYielded += 1;
+              return { done: false, action: blk.type, blockId: blk.id };
+            }
+            return { done: true };
+          }
+        };
+      }
+
+      function setStatus(type, msg, badgeText) {
+        const banner = document.getElementById('status-banner');
+        const dot = document.getElementById('status-dot');
+        const textEl = document.getElementById('status-message');
+        const badgeEl = document.getElementById('step-counter-badge');
+
+        textEl.textContent = msg;
+        if (badgeText !== undefined) badgeEl.textContent = badgeText;
+
+        banner.classList.remove(
+          'border-rose-400', 'bg-rose-950/90',
+          'border-emerald-400', 'bg-emerald-950/90',
+          'border-white/20', 'bg-spi-navy/90'
+        );
+        dot.classList.remove('bg-emerald-400', 'bg-rose-400', 'bg-spi-yellow');
+
+        if (type === 'error') {
+          banner.classList.add('border-rose-400', 'bg-rose-950/90');
+          dot.classList.add('bg-rose-400');
+        } else if (type === 'success') {
+          banner.classList.add('border-emerald-400', 'bg-emerald-950/90');
+          dot.classList.add('bg-emerald-400');
+        } else if (type === 'running') {
+          banner.classList.add('border-white/20', 'bg-spi-navy/90');
+          dot.classList.add('bg-spi-yellow');
+        } else {
+          banner.classList.add('border-white/20', 'bg-spi-navy/90');
+          dot.classList.add('bg-emerald-400');
+        }
+      }
+
+      function updateCrystalVisuals() {
+        const lvl = LEVELS[state.currentLevelIdx];
+        document.getElementById('hud-crystals').textContent = `${state.collectedCrystals.size} / ${lvl.crystals.length}`;
+
+        crystalMeshes.forEach((obj, key) => {
+          obj.root.visible = !state.collectedCrystals.has(key);
+        });
+
+        // Shift Portal color to emerald-gold when all crystals are collected!
+        if (portalObj) {
+          const allReady = state.collectedCrystals.size === lvl.crystals.length;
+          portalObj.outerRingMat.color.setHex(allReady ? 0x10B981 : 0x176DF8);
+          portalObj.outerRingMat.emissive.setHex(allReady ? 0x10B981 : 0x176DF8);
+          portalObj.innerRingMat.color.setHex(allReady ? 0xFFC928 : 0x89BEFF);
+          portalObj.innerRingMat.emissive.setHex(allReady ? 0xFFC928 : 0x89BEFF);
+        }
+      }
+
+      function resetSimulation(keepStatus = false) {
+        if (state.stepTimer) {
+          clearTimeout(state.stepTimer);
+          state.stepTimer = null;
+        }
+        const lvl = LEVELS[state.currentLevelIdx];
+        state.mode = 'IDLE';
+        state.activeBlockId = null;
+        state.stepsExecuted = 0;
+        runtimeGen = null;
+
+        state.robot.x = lvl.start.x;
+        state.robot.z = lvl.start.z;
+        state.robot.dir = lvl.start.dir;
+        state.robot.visX = lvl.start.x * TILE_SIZE;
+        state.robot.visY = 0;
+        state.robot.visZ = lvl.start.z * TILE_SIZE;
+        state.robot.visYaw = DIR_VECTORS[lvl.start.dir].yaw;
+        state.robot.mood = 'happy';
+        state.robot.animating = false;
+        state.robot.animProgress = 0;
+        state.robot.animType = 'NONE';
+
+        robotRig.eyeMat.color.setHex(0x38BDF8);
+        robotRig.eyeMat.emissive.setHex(0x38BDF8);
+        robotRig.thrusterMat.opacity = 0;
+
+        state.collectedCrystals = new Set();
+        updateCrystalVisuals();
+        renderWorkspace();
+        updateControlButtons();
+
+        if (!keepStatus) {
+          setStatus(
+            'idle',
+            state.driveMode
+              ? '3D Drive Mode aktif: gunakan WASD / Panah / Spasi / E untuk menguji robot!'
+              : 'Siap dijalankan. Tekan RUN atau STEP untuk menguji program blokmu.',
+            'Siap'
+          );
+        }
+      }
+
+      function performRobotAction(action, isManualDrive = false) {
+        const lvl = LEVELS[state.currentLevelIdx];
+        const vec = DIR_VECTORS[state.robot.dir];
+
+        if (action === 'TURN_LEFT') {
+          const oldYaw = state.robot.visYaw;
+          state.robot.dir = (state.robot.dir + 3) % 4;
+          playTone('turn');
+          startRobotAnim('TURN', state.robot.visX, state.robot.visZ, state.robot.visX, state.robot.visZ, oldYaw, oldYaw + Math.PI / 2);
+          return { ok: true, msg: 'Turn Left (berputar 90° ke kiri)' };
+        }
+
+        if (action === 'TURN_RIGHT') {
+          const oldYaw = state.robot.visYaw;
+          state.robot.dir = (state.robot.dir + 1) % 4;
+          playTone('turn');
+          startRobotAnim('TURN', state.robot.visX, state.robot.visZ, state.robot.visX, state.robot.visZ, oldYaw, oldYaw - Math.PI / 2);
+          return { ok: true, msg: 'Turn Right (berputar 90° ke kanan)' };
+        }
+
+        if (action === 'MOVE_FORWARD') {
+          const nx = state.robot.x + vec.dx;
+          const nz = state.robot.z + vec.dz;
+          const targetTile = getTileAt(lvl, nx, nz);
+
+          if (!targetTile || targetTile.type === 'GAP') {
+            startRobotAnim('FALL', state.robot.visX, state.robot.visZ, nx * TILE_SIZE, nz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+            state.robot.x = nx;
+            state.robot.z = nz;
+            return {
+              ok: false,
+              msg: 'Robot terjatuh ke celah! Gunakan blok Jump tepat di depan celah.'
+            };
+          }
+
+          if (targetTile.type === 'LASER') {
+            startRobotAnim('ZAP', state.robot.visX, state.robot.visZ, nx * TILE_SIZE, nz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+            state.robot.x = nx;
+            state.robot.z = nz;
+            spawn3DBurst(nx * TILE_SIZE, 0.7, nz * TILE_SIZE, 0xFF3B30, 22);
+            return {
+              ok: false,
+              msg: 'Robot terkena laser! Lompati rintangan laser dengan blok Jump.'
+            };
+          }
+
+          playTone('move');
+          startRobotAnim('MOVE', state.robot.visX, state.robot.visZ, nx * TILE_SIZE, nz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+          state.robot.x = nx;
+          state.robot.z = nz;
+          return { ok: true, msg: `Move Forward → (${nx}, ${nz})` };
+        }
+
+        if (action === 'JUMP') {
+          const lx = state.robot.x + vec.dx * 2;
+          const lz = state.robot.z + vec.dz * 2;
+          const landTile = getTileAt(lvl, lx, lz);
+
+          playTone('jump');
+          spawn3DBurst(state.robot.visX, 0.2, state.robot.visZ, 0x89BEFF, 10);
+
+          if (!landTile || landTile.type === 'GAP') {
+            startRobotAnim('FALL', state.robot.visX, state.robot.visZ, lx * TILE_SIZE, lz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+            state.robot.x = lx;
+            state.robot.z = lz;
+            return {
+              ok: false,
+              msg: 'Robot melompat dan terjatuh ke celah! Periksa jarak lompatan (2 petak).'
+            };
+          }
+
+          if (landTile.type === 'LASER') {
+            startRobotAnim('ZAP', state.robot.visX, state.robot.visZ, lx * TILE_SIZE, lz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+            state.robot.x = lx;
+            state.robot.z = lz;
+            spawn3DBurst(lx * TILE_SIZE, 0.7, lz * TILE_SIZE, 0xFF3B30, 22);
+            return {
+              ok: false,
+              msg: 'Robot mendarat tepat di atas laser! Lompati dari 1 petak sebelum laser.'
+            };
+          }
+
+          startRobotAnim('JUMP', state.robot.visX, state.robot.visZ, lx * TILE_SIZE, lz * TILE_SIZE, state.robot.visYaw, state.robot.visYaw);
+          state.robot.x = lx;
+          state.robot.z = lz;
+          return { ok: true, msg: `Jump → mendarat di (${lx}, ${lz})` };
+        }
+
+        if (action === 'COLLECT') {
+          const key = tileKey(state.robot.x, state.robot.z);
+          const hasCrystal = lvl.crystals.some((c) => tileKey(c.x, c.z) === key) && !state.collectedCrystals.has(key);
+          if (hasCrystal) {
+            state.collectedCrystals.add(key);
+            updateCrystalVisuals();
+            playTone('collect');
+            spawn3DBurst(state.robot.visX, 0.9, state.robot.visZ, 0xFFC928, 22);
+            return { ok: true, msg: `Kristal energi di (${state.robot.x}, ${state.robot.z}) terkumpul!` };
+          }
+          playTone('move');
+          return { ok: true, msg: `Memindai petak (${state.robot.x}, ${state.robot.z}) — tidak ada kristal baru.` };
+        }
+
+        return { ok: true, msg: '' };
+      }
+
+      function startRobotAnim(type, fromX, fromZ, toX, toZ, fromYaw, toYaw) {
+        state.robot.animating = true;
+        state.robot.animProgress = 0;
+        state.robot.animType = type;
+        state.robot.fromX = fromX;
+        state.robot.fromZ = fromZ;
+        state.robot.toX = toX;
+        state.robot.toZ = toZ;
+        state.robot.fromYaw = fromYaw;
+        state.robot.toYaw = toYaw;
+      }
+
+      function evaluateProgramEnd() {
+        const lvl = LEVELS[state.currentLevelIdx];
+        const allCollected = state.collectedCrystals.size === lvl.crystals.length;
+        const onPortal = state.robot.x === lvl.portal.x && state.robot.z === lvl.portal.z;
+
+        state.activeBlockId = null;
+        renderWorkspace();
+
+        if (onPortal && allCollected) {
+          state.mode = 'SUCCESS';
+          state.robot.mood = 'win';
+          robotRig.eyeMat.color.setHex(0xFFC928);
+          robotRig.eyeMat.emissive.setHex(0xFFC928);
+          playTone('win');
+          spawn3DBurst(lvl.portal.x * TILE_SIZE, 1.0, lvl.portal.z * TILE_SIZE, 0xFFC928, 32);
+          setStatus('success', 'Misi Berhasil! Semua kristal terkumpul dan robot masuk portal.', `Selesai (${state.stepsExecuted} langkah)`);
+
+          if (!savedProgress.completedLevels.includes(lvl.id)) {
+            savedProgress.completedLevels.push(lvl.id);
+            savedProgress.xp += 100;
+            persistProgress();
+            updateHeaderStats();
+            renderLevelSelector();
+          }
+
+          updateControlButtons();
+          setTimeout(() => openReflectionModal(), 700);
+          return;
+        }
+
+        state.mode = 'FAILED';
+        state.robot.mood = 'oops';
+        robotRig.eyeMat.color.setHex(0xFF3B30);
+        robotRig.eyeMat.emissive.setHex(0xFF3B30);
+        playTone('error');
+        updateControlButtons();
+
+        if (onPortal && !allCollected) {
+          setStatus(
+            'error',
+            'Semua kristal energi harus dikumpulkan sebelum masuk portal. Tambahkan blok Collect di petak kristal!',
+            'Kristal Kurang'
+          );
+        } else if (!onPortal && allCollected) {
+          setStatus(
+            'error',
+            `Semua kristal sudah terkumpul, tetapi robot berhenti di (${state.robot.x}, ${state.robot.z}) sebelum portal (${lvl.portal.x}, ${lvl.portal.z}).`,
+            'Belum Sampai Portal'
+          );
+        } else {
+          setStatus(
+            'error',
+            `Program selesai di (${state.robot.x}, ${state.robot.z}), tetapi misi belum tuntas. Periksa urutan blok lalu tekan RESET.`,
+            'Perlu Debugging'
+          );
+        }
+      }
+
+      function executeSingleStep(isContinuous) {
+        const lvl = LEVELS[state.currentLevelIdx];
+        if (!runtimeGen) {
+          if (state.program.length === 0) {
+            setStatus('error', 'Workspace masih kosong! Tambahkan blok perintah terlebih dahulu.', '0 Blok');
+            playTone('error');
+            return;
+          }
+          runtimeGen = createRuntimeGenerator(state.program);
+        }
+
+        const currentTile = getTileAt(lvl, state.robot.x, state.robot.z);
+        const isBlueSensor = Boolean(currentTile && currentTile.type === 'BLUE_SENSOR');
+        const stepRes = runtimeGen.next(isBlueSensor);
+
+        if (stepRes.error) {
+          state.mode = 'FAILED';
+          state.robot.mood = 'oops';
+          playTone('error');
+          setStatus('error', stepRes.error, 'Error');
+          updateControlButtons();
+          return;
+        }
+
+        if (stepRes.done) {
+          evaluateProgramEnd();
+          return;
+        }
+
+        state.stepsExecuted += 1;
+        state.activeBlockId = stepRes.blockId;
+        state.robot.mood = 'focused';
+        renderWorkspace();
+
+        const outcome = performRobotAction(stepRes.action, false);
+        if (!outcome.ok) {
+          state.mode = 'FAILED';
+          state.robot.mood = 'oops';
+          robotRig.eyeMat.color.setHex(0xFF3B30);
+          robotRig.eyeMat.emissive.setHex(0xFF3B30);
+          playTone('error');
+          setStatus('error', outcome.msg, 'Gagal');
+          updateControlButtons();
+          return;
+        }
+
+        setStatus('running', `Langkah ${state.stepsExecuted}: ${outcome.msg}`, `Langkah ${state.stepsExecuted}`);
+
+        if (isContinuous && state.mode === 'RUNNING') {
+          const delay = Math.round(540 / state.speedMultiplier);
+          state.stepTimer = setTimeout(() => {
+            if (state.mode === 'RUNNING') {
+              executeSingleStep(true);
+            }
+          }, delay);
+        } else if (!isContinuous) {
+          state.mode = 'STEPPING';
+          updateControlButtons();
+        }
+      }
+
+      // =========================================================================
+      // 8. 60FPS THREE.JS RENDER & ANIMATION LOOP
+      // =========================================================================
+      let lastFrameTime = 0;
+
+      function animateLoop(timestamp) {
+        requestAnimationFrame(animateLoop);
+
+        if (!lastFrameTime) lastFrameTime = timestamp;
+        const dt = Math.min(0.05, (timestamp - lastFrameTime) / 1000);
+        lastFrameTime = timestamp;
+        const tSec = timestamp * 0.001;
+
+        // 1. Update Robot Interpolation & Articulated Limb Swing
+        if (state.robot.animating) {
+          const speed = 3.1 * state.speedMultiplier;
+          state.robot.animProgress += dt * speed;
+          const p = Math.min(1, state.robot.animProgress);
+          const ease = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+
+          state.robot.visX = state.robot.fromX + (state.robot.toX - state.robot.fromX) * ease;
+          state.robot.visZ = state.robot.fromZ + (state.robot.toZ - state.robot.fromZ) * ease;
+          state.robot.visYaw = state.robot.fromYaw + (state.robot.toYaw - state.robot.fromYaw) * ease;
+
+          if (state.robot.animType === 'JUMP') {
+            state.robot.visY = Math.sin(p * Math.PI) * 1.65;
+            robotRig.thrusterMat.opacity = Math.sin(p * Math.PI) * 0.95;
+            robotRig.leftArm.rotation.x = -Math.sin(p * Math.PI) * 1.1;
+            robotRig.rightArm.rotation.x = -Math.sin(p * Math.PI) * 1.1;
+          } else if (state.robot.animType === 'FALL') {
+            state.robot.visY = -p * p * 5.2;
+            robotRig.leftArm.rotation.x = -p * 1.8;
+            robotRig.rightArm.rotation.x = -p * 1.8;
+          } else if (state.robot.animType === 'MOVE') {
+            state.robot.visY = Math.abs(Math.sin(p * Math.PI * 2)) * 0.08;
+            const swing = Math.sin(p * Math.PI * 2) * 0.65;
+            robotRig.leftLeg.rotation.x = swing;
+            robotRig.rightLeg.rotation.x = -swing;
+            robotRig.leftArm.rotation.x = -swing * 0.8;
+            robotRig.rightArm.rotation.x = swing * 0.8;
+          }
+
+          if (p >= 1) {
+            state.robot.animating = false;
+            state.robot.visX = state.robot.toX;
+            state.robot.visZ = state.robot.toZ;
+            state.robot.visYaw = DIR_VECTORS[state.robot.dir].yaw;
+            if (state.robot.animType !== 'FALL') state.robot.visY = 0;
+            robotRig.thrusterMat.opacity = 0;
+            robotRig.leftLeg.rotation.x = 0;
+            robotRig.rightLeg.rotation.x = 0;
+            robotRig.leftArm.rotation.x = 0;
+            robotRig.rightArm.rotation.x = 0;
+          }
+        } else {
+          // Idle hover & celebratory spin on win
+          robotRig.bodyGroup.position.y = 0.86 + Math.sin(tSec * 3.5) * 0.03;
+          if (state.robot.mood === 'win') {
+            state.robot.visYaw += dt * 4.5;
+            state.robot.visY = Math.abs(Math.sin(tSec * 6)) * 0.35;
+          }
+        }
+
+        robotRig.root.position.set(state.robot.visX, state.robot.visY, state.robot.visZ);
+        robotRig.root.rotation.y = state.robot.visYaw;
+
+        // 2. Animate Crystals, Sensors, Lasers & Goal Portal
+        crystalMeshes.forEach((obj, key) => {
+          if (!obj.root.visible) return;
+          obj.gem.rotation.y = tSec * 2.2;
+          obj.gem.position.y = Math.sin(tSec * 3.4) * 0.14;
+        });
+
+        sensorMeshes.forEach((pad) => {
+          const s = 0.9 + 0.12 * Math.sin(tSec * 4.5);
+          pad.scale.set(s, s, 1);
+        });
+
+        laserBeams.forEach((beam, idx) => {
+          beam.material.opacity = 0.65 + 0.3 * Math.sin(tSec * 14 + idx);
+        });
+
+        if (portalObj) {
+          portalObj.outerRing.rotation.z = tSec * 1.6;
+          portalObj.outerRing.rotation.y = Math.sin(tSec * 1.2) * 0.35;
+          portalObj.innerRing.rotation.z = -tSec * 2.4;
+        }
+
+        // 3. Update Dynamic 3D Particles
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const pt = fxParticles[i];
+          pt.mesh.position.x += pt.vx * dt;
+          pt.mesh.position.y += pt.vy * dt;
+          pt.mesh.position.z += pt.vz * dt;
+          pt.vy -= 5.5 * dt;
+          pt.life -= dt * 1.7;
+          pt.mesh.material.opacity = Math.max(0, pt.life);
+          if (pt.life <= 0) {
+            fxGroup.remove(pt.mesh);
+            fxParticles.splice(i, 1);
+          }
+        }
+
+        // Slowly drift ambient particles
+        ambientPoints.rotation.y = tSec * 0.03;
+
+        // 4. Smooth Camera Orbit Tracking
+        const desiredTarget = state.cameraPreset === 'follow'
+          ? new THREE.Vector3(state.robot.visX, 0.5, state.robot.visZ)
+          : boardCenter;
+        camOrbit.target.lerp(desiredTarget, Math.min(1, dt * 6));
+
+        const sinPhi = Math.sin(camOrbit.phi);
+        const cosPhi = Math.cos(camOrbit.phi);
+        const sinTheta = Math.sin(camOrbit.theta);
+        const cosTheta = Math.cos(camOrbit.theta);
+
+        camera.position.set(
+          camOrbit.target.x + camOrbit.radius * sinPhi * sinTheta,
+          camOrbit.target.y + camOrbit.radius * cosPhi,
+          camOrbit.target.z + camOrbit.radius * sinPhi * cosTheta
+        );
+        camera.lookAt(camOrbit.target);
+
+        renderer.render(scene, camera);
+      }
+
+      // =========================================================================
+      // 9. UI RENDERING & EVENT HANDLERS
+      // =========================================================================
+      const BLOCK_META = {
+        MOVE_FORWARD: { label: 'Move Forward', icon: '⬆️', bg: 'bg-spi-blue text-white' },
+        TURN_LEFT: { label: 'Turn Left', icon: '↺', bg: 'bg-indigo-600 text-white' },
+        TURN_RIGHT: { label: 'Turn Right', icon: '↻', bg: 'bg-indigo-600 text-white' },
+        JUMP: { label: 'Jump', icon: '⤴️', bg: 'bg-sky-500 text-white' },
+        COLLECT: { label: 'Collect', icon: '💎', bg: 'bg-amber-500 text-white' },
+        REPEAT: { label: 'Repeat', icon: '🔁', bg: 'bg-purple-600 text-white' },
+        IF_BLUE: { label: 'If Sensor == Blue', icon: '📡', bg: 'bg-teal-600 text-white' }
+      };
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderWorkspace() {
+        const container = document.getElementById('program-list');
+        const countBadge = document.getElementById('block-count-badge');
+        const targetLabel = document.getElementById('insertion-target-label');
+        const resetTargetBtn = document.getElementById('btn-reset-target');
+
+        countBadge.textContent = `${countBlocks(state.program)} Blok`;
+
+        if (state.insertionTarget.containerId) {
+          const targetBlk = findContainerById(state.program, state.insertionTarget.containerId);
+          if (targetBlk) {
+            if (targetBlk.type === 'REPEAT') {
+              targetLabel.textContent = `Dalam Repeat (${targetBlk.count}x)`;
+            } else {
+              targetLabel.textContent = state.insertionTarget.branch === 'then'
+                ? 'Cabang THEN (Sensor == Blue)'
+                : 'Cabang ELSE (Bukan Biru)';
+            }
+            resetTargetBtn.classList.remove('hidden');
+          } else {
+            state.insertionTarget = { containerId: null, branch: 'main' };
+            targetLabel.textContent = 'Program Utama';
+            resetTargetBtn.classList.add('hidden');
+          }
+        } else {
+          targetLabel.textContent = 'Program Utama';
+          resetTargetBtn.classList.add('hidden');
+        }
+
+        container.innerHTML = '';
+        if (state.program.length === 0) {
+          container.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center text-center py-8 px-4 text-slate-400">
+              <span class="text-2xl mb-1.5" aria-hidden="true">🤖</span>
+              <p class="text-xs font-semibold text-slate-600">Workspace masih kosong</p>
+              <p class="text-[11px] mt-0.5">Klik tombol perintah di atas untuk menyusun algoritma ROBO-SPI.</p>
+            </div>
+          `;
+        } else {
+          state.program.forEach((blk, idx) => {
+            container.appendChild(createBlockElement(blk, idx, state.program.length));
+          });
+        }
+
+        // Sync Live Python Panel
+        const pyLines = buildPythonLines(state.program);
+        const pyOutput = document.getElementById('python-code-output');
+        pyOutput.innerHTML = pyLines
+          .map((line) => {
+            const isActive = state.activeBlockId && line.blockId === state.activeBlockId;
+            const cls = isActive
+              ? 'bg-spi-yellow/25 text-spi-yellow font-bold px-2 py-0.5 rounded-md border-l-2 border-spi-yellow block'
+              : 'text-sky-100/90 px-2 py-0.5 block';
+            return `<span class="${cls}">${escapeHtml(line.text)}</span>`;
+          })
+          .join('');
+      }
+
+      function createBlockElement(blk, idx, siblingCount) {
+        const meta = BLOCK_META[blk.type];
+        const isExecuting = state.activeBlockId === blk.id;
+
+        if (blk.type === 'REPEAT') {
+          const isTarget = state.insertionTarget.containerId === blk.id && state.insertionTarget.branch === 'body';
+          const wrap = document.createElement('div');
+          wrap.className = `rounded-xl border-2 ${isTarget ? 'border-spi-yellow ring-2 ring-spi-yellow/40' : 'border-purple-600'} bg-purple-50/70 overflow-hidden transition-all ${isExecuting ? 'block-executing' : ''}`;
+
+          wrap.innerHTML = `
+            <div class="bg-purple-600 text-white px-2.5 py-2 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 font-heading font-bold text-xs">
+                <span>${meta.icon}</span>
+                <span>Repeat</span>
+                <div class="inline-flex items-center bg-purple-800 rounded-lg px-1 py-0.5 ml-1">
+                  <button type="button" data-action="COUNT_DOWN" data-id="${blk.id}" aria-label="Kurangi perulangan" class="w-6 h-6 rounded hover:bg-purple-700 font-bold text-xs">−</button>
+                  <span class="px-2 font-mono text-xs text-spi-yellow">${blk.count}x</span>
+                  <button type="button" data-action="COUNT_UP" data-id="${blk.id}" aria-label="Tambah perulangan" class="w-6 h-6 rounded hover:bg-purple-700 font-bold text-xs">+</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                ${renderMoveDeleteButtons(blk.id, idx, siblingCount)}
+              </div>
+            </div>
+            <div class="p-2 pl-3.5 border-l-4 border-purple-500 flex flex-col gap-1.5" data-drop-body="${blk.id}"></div>
+            <div class="px-2.5 py-1.5 bg-purple-100/80">
+              <button
+                type="button"
+                data-select-target="${blk.id}"
+                data-branch="body"
+                class="text-[11px] font-heading font-bold ${isTarget ? 'text-purple-950 underline' : 'text-purple-700 hover:text-purple-950'} py-0.5"
+              >
+                ${isTarget ? '✓ Sedang Menambah ke Repeat' : '+ Tambah Blok ke Repeat'}
+              </button>
+            </div>
+          `;
+
+          const bodySlot = wrap.querySelector(`[data-drop-body="${blk.id}"]`);
+          if (blk.body.length === 0) {
+            bodySlot.innerHTML = `<p class="text-[11px] text-purple-700/70 italic py-0.5">Kosong — klik "+ Tambah Blok ke Repeat"</p>`;
+          } else {
+            blk.body.forEach((child, cIdx) => {
+              bodySlot.appendChild(createBlockElement(child, cIdx, blk.body.length));
+            });
+          }
+          return wrap;
+        }
+
+        if (blk.type === 'IF_BLUE') {
+          const isThenTarget = state.insertionTarget.containerId === blk.id && state.insertionTarget.branch === 'then';
+          const isElseTarget = state.insertionTarget.containerId === blk.id && state.insertionTarget.branch === 'else';
+
+          const wrap = document.createElement('div');
+          wrap.className = `rounded-xl border-2 ${(isThenTarget || isElseTarget) ? 'border-spi-yellow ring-2 ring-spi-yellow/40' : 'border-teal-600'} bg-teal-50/70 overflow-hidden transition-all ${isExecuting ? 'block-executing' : ''}`;
+
+          wrap.innerHTML = `
+            <div class="bg-teal-600 text-white px-2.5 py-2 flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 font-heading font-bold text-xs">
+                <span>${meta.icon}</span>
+                <span>If Sensor == Blue</span>
+              </div>
+              <div class="flex items-center gap-1">
+                ${renderMoveDeleteButtons(blk.id, idx, siblingCount)}
+              </div>
+            </div>
+
+            <div class="p-2 pl-3 border-l-4 border-teal-500">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-teal-800">THEN (Jika Sensor Biru):</span>
+                <button
+                  type="button"
+                  data-select-target="${blk.id}"
+                  data-branch="then"
+                  class="text-[11px] font-heading font-bold ${isThenTarget ? 'text-teal-950 underline' : 'text-teal-700 hover:text-teal-950'}"
+                >
+                  ${isThenTarget ? '✓ Aktif' : '+ Tambah ke Then'}
+                </button>
+              </div>
+              <div class="flex flex-col gap-1.5" data-slot-then="${blk.id}"></div>
+            </div>
+
+            <div class="p-2 pl-3 border-l-4 border-slate-400 bg-slate-100/70 border-t border-teal-200/70">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-heading font-bold uppercase tracking-wider text-slate-700">ELSE (Jika Bukan Biru):</span>
+                <button
+                  type="button"
+                  data-select-target="${blk.id}"
+                  data-branch="else"
+                  class="text-[11px] font-heading font-bold ${isElseTarget ? 'text-spi-blue underline' : 'text-slate-600 hover:text-spi-navy'}"
+                >
+                  ${isElseTarget ? '✓ Aktif' : '+ Tambah ke Else'}
+                </button>
+              </div>
+              <div class="flex flex-col gap-1.5" data-slot-else="${blk.id}"></div>
+            </div>
+          `;
+
+          const thenSlot = wrap.querySelector(`[data-slot-then="${blk.id}"]`);
+          if (blk.thenBranch.length === 0) {
+            thenSlot.innerHTML = `<p class="text-[11px] text-teal-700/70 italic">Belum ada aksi THEN</p>`;
+          } else {
+            blk.thenBranch.forEach((child, cIdx) => {
+              thenSlot.appendChild(createBlockElement(child, cIdx, blk.thenBranch.length));
+            });
+          }
+
+          const elseSlot = wrap.querySelector(`[data-slot-else="${blk.id}"]`);
+          if (blk.elseBranch.length === 0) {
+            elseSlot.innerHTML = `<p class="text-[11px] text-slate-500 italic">Belum ada aksi ELSE</p>`;
+          } else {
+            blk.elseBranch.forEach((child, cIdx) => {
+              elseSlot.appendChild(createBlockElement(child, cIdx, blk.elseBranch.length));
+            });
+          }
+
+          return wrap;
+        }
+
+        const card = document.createElement('div');
+        card.className = `${meta.bg} rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-xs transition-all ${isExecuting ? 'block-executing' : ''}`;
+        card.innerHTML = `
+          <div class="flex items-center gap-2 font-heading font-semibold text-xs">
+            <span>${meta.icon}</span>
+            <span>${meta.label}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            ${renderMoveDeleteButtons(blk.id, idx, siblingCount)}
+          </div>
+        `;
+        return card;
+      }
+
+      function renderMoveDeleteButtons(id, idx, siblingCount) {
+        return `
+          <button type="button" data-action="UP" data-id="${id}" ${idx === 0 ? 'disabled' : ''} aria-label="Pindah ke atas" class="w-7 h-7 rounded-lg bg-black/15 hover:bg-black/25 disabled:opacity-30 flex items-center justify-center text-xs">↑</button>
+          <button type="button" data-action="DOWN" data-id="${id}" ${idx === siblingCount - 1 ? 'disabled' : ''} aria-label="Pindah ke bawah" class="w-7 h-7 rounded-lg bg-black/15 hover:bg-black/25 disabled:opacity-30 flex items-center justify-center text-xs">↓</button>
+          <button type="button" data-action="DELETE" data-id="${id}" aria-label="Hapus blok" class="w-7 h-7 rounded-lg bg-rose-500/85 hover:bg-rose-600 flex items-center justify-center text-xs font-bold">✕</button>
+        `;
+      }
+
+      function updateHeaderStats() {
+        document.getElementById('header-xp').textContent = `${savedProgress.xp} XP`;
+        document.getElementById('header-mastery').textContent = `${savedProgress.masteredLevels.length}/10 Mastery`;
+      }
+
+      function updateControlButtons() {
+        const isRunning = state.mode === 'RUNNING';
+        document.getElementById('btn-run').disabled = isRunning;
+        document.getElementById('btn-step').disabled = isRunning || state.mode === 'SUCCESS' || state.mode === 'FAILED';
+      }
+
+      function renderLevelSelector() {
+        const bar = document.getElementById('level-selector-bar');
+        bar.innerHTML = LEVELS.map((lvl, idx) => {
+          const isCurrent = idx === state.currentLevelIdx;
+          const isDone = savedProgress.completedLevels.includes(lvl.id);
+          const isMastered = savedProgress.masteredLevels.includes(lvl.id);
+
+          let pillStyle = 'bg-white/10 hover:bg-white/20 text-white border-white/15';
+          if (isCurrent) {
+            pillStyle = 'bg-spi-yellow text-spi-navy border-spi-yellow font-bold shadow-xs';
+          } else if (isDone) {
+            pillStyle = 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border-emerald-400/40';
+          }
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isCurrent}"
+              data-select-level="${idx}"
+              class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-heading transition-colors flex items-center gap-1.5 ${pillStyle}"
+            >
+              <span>Lv.${lvl.id}</span>
+              ${isMastered ? '<span title="Concept Mastery Terbuka">⭐</span>' : isDone ? '<span title="Selesai">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function loadLevel(idx) {
+        state.currentLevelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+        const lvl = LEVELS[state.currentLevelIdx];
+
+        state.program = cloneBlocksWithIds(lvl.starterBlocks);
+        state.insertionTarget = state.program.length > 0 && state.program[0].type === 'REPEAT'
+          ? { containerId: state.program[0].id, branch: 'body' }
+          : { containerId: null, branch: 'main' };
+
+        state.hintStage = 0;
+        document.getElementById('hint-box').classList.add('hidden');
+        document.getElementById('btn-hint-text').textContent = 'HINT (1/2)';
+
+        document.getElementById('mission-stage-badge').textContent = lvl.stage;
+        document.getElementById('mission-title').textContent = `Level ${lvl.id}: ${lvl.title}`;
+        document.getElementById('mission-optimal-badge').textContent = `Target Optimal: ${lvl.optimalBlocks} Blok`;
+        document.getElementById('mission-desc').textContent = lvl.desc;
+
+        build3DLevelScene(lvl);
+        renderLevelSelector();
+        resetSimulation(false);
+      }
+
+      function openReflectionModal() {
+        const lvl = LEVELS[state.currentLevelIdx];
+        const modal = document.getElementById('modal-reflection');
+        const usedCount = countBlocks(state.program);
+
+        document.getElementById('reflection-modal-title').textContent = `Level ${lvl.id}: ${lvl.title} — Tuntas!`;
+        document.getElementById('modal-efficiency-badge').textContent =
+          usedCount <= lvl.optimalBlocks
+            ? `✨ Sangat Efisien: ${usedCount} Blok (Target Optimal: ${lvl.optimalBlocks} Blok)`
+            : `✅ Solusi Valid: ${usedCount} Blok (Target Optimal: ${lvl.optimalBlocks} Blok)`;
+
+        document.getElementById('modal-concept-name').textContent = lvl.conceptName;
+        document.getElementById('modal-concept-explanation').textContent = lvl.conceptExplanation;
+        document.getElementById('modal-reflection-question').textContent = lvl.reflectionQuestion;
+
+        const alreadyMastered = savedProgress.masteredLevels.includes(lvl.id);
+        const statusBadge = document.getElementById('modal-mastery-status');
+        if (alreadyMastered) {
+          statusBadge.textContent = '⭐ Mastery Terbuka';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          statusBadge.textContent = 'Jawab untuk Mastery';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+        }
+
+        const feedbackEl = document.getElementById('modal-reflection-feedback');
+        feedbackEl.classList.add('hidden');
+
+        const optionsContainer = document.getElementById('modal-reflection-options');
+        optionsContainer.innerHTML = lvl.reflectionOptions
+          .map((opt, i) => `
+            <button
+              type="button"
+              data-reflection-idx="${i}"
+              class="w-full text-left min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 hover:border-spi-blue hover:bg-blue-50/50 text-xs sm:text-sm font-medium text-spi-navy transition-colors"
+            >
+              ${escapeHtml(opt.text)}
+            </button>
+          `)
+          .join('');
+
+        const nextBtn = document.getElementById('btn-next-level');
+        nextBtn.textContent = state.currentLevelIdx < LEVELS.length - 1
+          ? `Lanjut ke Level ${lvl.id + 1} →`
+          : 'Ulangi dari Level 1 ↺';
+
+        modal.classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS (WORKSPACE, EXECUTION, 3D DRIVE MODE & MOBILE TABS)
+      // =========================================================================
+      document.getElementById('block-palette').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add-block]');
+        if (!btn) return;
+        addBlockToTarget(btn.getAttribute('data-add-block'));
+      });
+
+      document.getElementById('program-list').addEventListener('click', (e) => {
+        const targetBtn = e.target.closest('[data-select-target]');
+        if (targetBtn) {
+          state.insertionTarget = {
+            containerId: targetBtn.getAttribute('data-select-target'),
+            branch: targetBtn.getAttribute('data-branch')
+          };
+          playTone('click');
+          renderWorkspace();
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn || state.mode === 'RUNNING') return;
+
+        const action = actionBtn.getAttribute('data-action');
+        const id = actionBtn.getAttribute('data-id');
+        if (action === 'COUNT_UP') mutateBlockInList(state.program, id, 'COUNT', 1);
+        else if (action === 'COUNT_DOWN') mutateBlockInList(state.program, id, 'COUNT', -1);
+        else mutateBlockInList(state.program, id, action);
+
+        if (state.mode === 'FAILED' || state.mode === 'SUCCESS') {
+          resetSimulation(false);
+        } else {
+          playTone('click');
+          renderWorkspace();
+        }
+      });
+
+      document.getElementById('btn-reset-target').addEventListener('click', () => {
+        state.insertionTarget = { containerId: null, branch: 'main' };
+        playTone('click');
+        renderWorkspace();
+      });
+
+      document.getElementById('btn-clear-blocks').addEventListener('click', () => {
+        if (state.mode === 'RUNNING') return;
+        state.program = [];
+        state.insertionTarget = { containerId: null, branch: 'main' };
+        playTone('click');
+        resetSimulation(false);
+      });
+
+      document.getElementById('btn-run').addEventListener('click', () => {
+        if (state.mode === 'RUNNING') return;
+        if (state.mode !== 'STEPPING') {
+          resetSimulation(true);
+        }
+        state.mode = 'RUNNING';
+        updateControlButtons();
+        executeSingleStep(true);
+      });
+
+      document.getElementById('btn-step').addEventListener('click', () => {
+        if (state.mode === 'RUNNING') return;
+        if (state.mode === 'FAILED' || state.mode === 'SUCCESS') {
+          resetSimulation(true);
+        }
+        executeSingleStep(false);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        playTone('click');
+        resetSimulation(false);
+      });
+
+      document.getElementById('btn-hint').addEventListener('click', () => {
+        const lvl = LEVELS[state.currentLevelIdx];
+        const hintBox = document.getElementById('hint-box');
+        const stageLabel = document.getElementById('hint-stage-label');
+        const hintText = document.getElementById('hint-text');
+        const btnText = document.getElementById('btn-hint-text');
+
+        state.hintStage = state.hintStage < 2 ? state.hintStage + 1 : 1;
+        hintBox.classList.remove('hidden');
+
+        if (state.hintStage === 1) {
+          stageLabel.textContent = 'Petunjuk Tahap 1 — Strategi Konsep';
+          hintText.textContent = lvl.hints[0];
+          btnText.textContent = 'HINT (2/2)';
+        } else {
+          stageLabel.textContent = 'Petunjuk Tahap 2 — Struktur Blok';
+          hintText.textContent = lvl.hints[1];
+          btnText.textContent = 'HINT (1/2)';
+        }
+        playTone('click');
+      });
+
+      document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          applyCameraPreset(btn.getAttribute('data-cam-preset'));
+        });
+      });
+
+      document.getElementById('btn-speed').addEventListener('click', (e) => {
+        state.speedMultiplier = state.speedMultiplier === 1 ? 2 : 1;
+        e.currentTarget.textContent = `${state.speedMultiplier}x`;
+        playTone('click');
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', (e) => {
+        state.soundEnabled = !state.soundEnabled;
+        e.currentTarget.setAttribute('aria-pressed', String(state.soundEnabled));
+        document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        if (state.soundEnabled) playTone('click');
+      });
+
+      // 3D Drive Mode Toggle & Manual Controls
+      function handleManualDriveAction(action) {
+        if (!state.driveMode || state.mode === 'RUNNING') return;
+        if (state.mode === 'FAILED') {
+          resetSimulation(true);
+        }
+        const res = performRobotAction(action, true);
+        if (!res.ok) {
+          state.mode = 'FAILED';
+          state.robot.mood = 'oops';
+          playTone('error');
+          setStatus('error', `${res.msg} (Tekan RESET untuk mencoba lagi)`, 'Test Drive');
+          return;
+        }
+
+        const lvl = LEVELS[state.currentLevelIdx];
+        const allCollected = state.collectedCrystals.size === lvl.crystals.length;
+        const onPortal = state.robot.x === lvl.portal.x && state.robot.z === lvl.portal.z;
+
+        if (onPortal && allCollected) {
+          playTone('win');
+          spawn3DBurst(lvl.portal.x * TILE_SIZE, 1.0, lvl.portal.z * TILE_SIZE, 0xFFC928, 24);
+          setStatus(
+            'success',
+            'Rute manual berhasil! Sekarang susun blok kode untuk rute ini lalu tekan RUN untuk membuka XP & Mastery.',
+            'Rute Teruji!'
+          );
+        } else {
+          setStatus('idle', `3D Drive: ${res.msg}`, 'Manual');
+        }
+      }
+
+      document.getElementById('btn-drive-mode').addEventListener('click', (e) => {
+        state.driveMode = !state.driveMode;
+        const btn = e.currentTarget;
+        const hud = document.getElementById('drive-mode-hud');
+        btn.setAttribute('aria-pressed', String(state.driveMode));
+
+        if (state.driveMode) {
+          btn.classList.add('bg-spi-yellow', 'text-spi-navy', 'border-spi-yellow');
+          btn.classList.remove('bg-spi-navy/85', 'text-white');
+          hud.classList.remove('hidden');
+          resetSimulation(false);
+        } else {
+          btn.classList.remove('bg-spi-yellow', 'text-spi-navy', 'border-spi-yellow');
+          btn.classList.add('bg-spi-navy/85', 'text-white');
+          hud.classList.add('hidden');
+          resetSimulation(false);
+        }
+        playTone('click');
+      });
+
+      document.querySelectorAll('[data-drive-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          handleManualDriveAction(btn.getAttribute('data-drive-action'));
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('modal-reflection').classList.add('hidden');
+          return;
+        }
+        if (!state.driveMode) return;
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'w' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          handleManualDriveAction('MOVE_FORWARD');
+        } else if (key === 'a' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          handleManualDriveAction('TURN_LEFT');
+        } else if (key === 'd' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          handleManualDriveAction('TURN_RIGHT');
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          handleManualDriveAction('JUMP');
+        } else if (key === 'e') {
+          e.preventDefault();
+          handleManualDriveAction('COLLECT');
+        }
+      });
+
+      document.getElementById('btn-copy-python').addEventListener('click', (e) => {
+        const pyText = buildPythonLines(state.program).map((l) => l.text).join('\n');
+        const tempArea = document.createElement('textarea');
+        tempArea.value = pyText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          const btn = e.currentTarget;
+          btn.textContent = '✓ Tersalin!';
+          setTimeout(() => { btn.textContent = 'Salin Kode'; }, 1600);
+        } catch (err) {
+          // Ignore
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      document.getElementById('level-selector-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-select-level]');
+        if (!btn) return;
+        playTone('click');
+        loadLevel(Number(btn.getAttribute('data-select-level')));
+      });
+
+      document.getElementById('modal-reflection-options').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reflection-idx]');
+        if (!btn) return;
+        const lvl = LEVELS[state.currentLevelIdx];
+        const optIdx = Number(btn.getAttribute('data-reflection-idx'));
+        const chosen = lvl.reflectionOptions[optIdx];
+        const feedbackEl = document.getElementById('modal-reflection-feedback');
+
+        feedbackEl.classList.remove(
+          'hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300',
+          'bg-amber-50', 'text-amber-900', 'border-amber-300'
+        );
+        feedbackEl.classList.add('border');
+
+        if (chosen.correct) {
+          playTone('collect');
+          feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+          feedbackEl.textContent = `⭐ Concept Mastery Terbuka! ${lvl.reflectionSuccessNote}`;
+
+          if (!savedProgress.masteredLevels.includes(lvl.id)) {
+            savedProgress.masteredLevels.push(lvl.id);
+            persistProgress();
+            updateHeaderStats();
+            renderLevelSelector();
+          }
+          const statusBadge = document.getElementById('modal-mastery-status');
+          statusBadge.textContent = '⭐ Mastery Terbuka';
+          statusBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          playTone('error');
+          feedbackEl.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+          feedbackEl.textContent = 'Belum tepat — perhatikan kembali bagaimana robot 3D menjalankan blok kodemu dan coba pilihan lainnya!';
+        }
+      });
+
+      document.getElementById('btn-replay-level').addEventListener('click', () => {
+        document.getElementById('modal-reflection').classList.add('hidden');
+        resetSimulation(false);
+      });
+
+      document.getElementById('btn-next-level').addEventListener('click', () => {
+        document.getElementById('modal-reflection').classList.add('hidden');
+        if (state.currentLevelIdx < LEVELS.length - 1) {
+          loadLevel(state.currentLevelIdx + 1);
+        } else {
+          loadLevel(0);
+        }
+      });
+
+      // Mobile View Switcher Tabs (< 1024px)
+      document.querySelectorAll('.mobile-tab-btn').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const view = tabBtn.getAttribute('data-mobile-view');
+          document.querySelectorAll('.mobile-tab-btn').forEach((b) => {
+            const active = b === tabBtn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-bold bg-spi-blue text-white shadow-xs transition-colors flex items-center justify-center gap-1.5'
+              : 'mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-semibold text-spi-navy/75 hover:text-spi-navy transition-colors flex items-center justify-center gap-1.5';
+          });
+
+          const world = document.getElementById('panel-world');
+          const blocks = document.getElementById('panel-blocks');
+          const python = document.getElementById('panel-python');
+
+          if (window.innerWidth < 1024) {
+            world.classList.toggle('hidden', view !== 'world');
+            blocks.classList.toggle('hidden', view !== 'blocks');
+            python.classList.toggle('hidden', view !== 'python');
+            python.classList.toggle('flex', view === 'python');
+            if (view === 'world') resizeThreeStage();
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          document.getElementById('panel-world').classList.remove('hidden');
+          document.getElementById('panel-blocks').classList.remove('hidden');
+          const py = document.getElementById('panel-python');
+          py.classList.remove('hidden');
+          py.classList.add('flex');
+        }
+      });
+
+      // Start Three.js Animation Loop on Window Load
+      window.onload = function () {
+        updateHeaderStats();
+        loadLevel(0);
+        resizeThreeStage();
+        requestAnimationFrame(animateLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
