@@ -38,9 +38,10 @@ export const SPI_CONFIG = {
 
   /**
    * Google Apps Script Web App that stores Hour of Code 2026 registrations in the management spreadsheet
-   * (see apps-script/hour-of-code-registration.gs and apps-script/README.md). Set VITE_HOC_API_URL at build time.
+   * (see apps-script/hour-of-code-registration.gs and apps-script/README.md). VITE_HOC_API_URL overrides it at build time.
+   * The address is public by design (the browser calls it); the script itself validates, de-duplicates and only appends rows.
    */
-  HOC_API_URL: import.meta.env.VITE_HOC_API_URL || '',
+  HOC_API_URL: import.meta.env.VITE_HOC_API_URL || 'https://script.google.com/macros/s/AKfycbzBJlywx9wMNHIydu46yiG5Co3UWetgaq2bhO14kjgGde7pquLL6ZHzvBGLOC5-8RD6/exec',
 
   /** Google Sheets Web App URL for registration form submissions */
   GOOGLE_SHEETS_SCRIPT_URL: import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://script.google.com/macros/s/AKfycbyfDSJhH_8VSA6txBcLdvm5LayzGxckaKwM-01fLpFpukbEcOYpQY3afB0gm7OMKhQ/exec',
