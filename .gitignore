@@ -1,4 +1,5 @@
 node_modules/
+server/codeverse.sqlite*
 build/
 dist/
 coverage/

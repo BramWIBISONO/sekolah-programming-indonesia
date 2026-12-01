@@ -2,6 +2,7 @@ import type { TriText } from './sections';
 
 /** Trilingual strings for shared chrome (navigation, footer, modals) and partnership content. */
 export const pageTranslations: Record<string, TriText> = {
+  'nav.bulletin': { id: 'Buletin SPI Indonesia', en: 'SPI Indonesia Bulletin', zh: 'SPI 印度尼西亚简报' },
   /* ---------- Partnership section ---------- */
   'partner.eyebrow': { id: 'Kemitraan SPI', en: 'SPI Partnership', zh: 'SPI 合作伙伴' },
   'partner.heading': {

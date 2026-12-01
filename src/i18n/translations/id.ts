@@ -81,17 +81,17 @@ export const idTranslations: Record<string, string> = {
 
   // ─── Parent Value ────────────────────────────────────────
   'parent.title': 'Kenapa Orang Tua Memilih SPI?',
-  'parent.subtitle': 'Bukan Sekadar Belajar Coding. Anak Belajar Menciptakan Teknologi.',
+  'parent.subtitle': 'Dari ide pertama sampai proyek yang bisa dijelaskan dan ditunjukkan.',
   'parent.card1_title': 'Melatih Cara Berpikir',
-  'parent.card1_desc': 'Anak tidak hanya belajar coding, tetapi juga problem solving dan logical thinking.',
+  'parent.card1_desc': 'Anak berlatih memecah masalah, mencari pola, dan menyusun langkah sebelum menulis kode.',
   'parent.card2_title': 'Belajar Lewat Project',
-  'parent.card2_desc': 'Anak membuat karya nyata dari apa yang dipelajari.',
+  'parent.card2_desc': 'Ide dicoba melalui proyek, dari permainan sederhana hingga aplikasi atau rangkaian elektronik.',
   'parent.card3_title': 'Didampingi Mentor',
-  'parent.card3_desc': 'Anak mendapatkan arahan dan pendampingan selama proses pembelajaran.',
+  'parent.card3_desc': 'Mentor membantu anak menguji ide, memahami kesalahan, dan mencoba kembali.',
   'parent.card4_title': 'Perkembangan yang Terarah',
-  'parent.card4_desc': 'Pembelajaran disusun berdasarkan kemampuan dan perkembangan anak.',
+  'parent.card4_desc': 'Tahap belajar disesuaikan dengan kemampuan dan perkembangan anak.',
   'parent.card5_title': 'Online & Offline',
-  'parent.card5_desc': 'Orang tua dapat memilih metode belajar yang sesuai dengan kebutuhan keluarga.',
+  'parent.card5_desc': 'Keluarga dapat memilih belajar secara online atau datang ke lokasi SPI.',
 
   // ─── Mentors ─────────────────────────────────────────────
   'mentors.title': 'Kenali Mentor Kami',

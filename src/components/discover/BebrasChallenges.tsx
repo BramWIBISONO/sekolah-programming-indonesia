@@ -1,16 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CheckCircle2, Lightbulb, RotateCcw, XCircle, ArrowRight, Trophy } from 'lucide-react';
 
-interface BebrasTask {
-  title: string;
-  topic: string;
-  story: string;
-  visual?: React.ReactNode;
-  options: string[];
-  answer: number;
-  hint: string;
-  explain: string;
-}
+import { riverTasks, type BebrasTask } from './riverTasks';
 
 const lamp = (on: boolean, i: number) => (
   <span
@@ -93,123 +84,77 @@ const TASKS: BebrasTask[] = [
   },
 ];
 
-export const BebrasChallenges: React.FC = () => {
-  const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-  const [hintOpen, setHintOpen] = useState(false);
-  const [finished, setFinished] = useState(false);
+const primary = 'min-h-11 rounded-xl bg-[#041A5A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1059D4] focus-visible:outline-2 focus-visible:outline-[#1870FF] disabled:opacity-50';
+const secondary = 'min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#1870FF] dark:border-slate-600';
 
-  const task = TASKS[index];
-  const answered = picked !== null;
-  const correct = picked === task.answer;
+export function BebrasChallenges({ workbook = false }: { workbook?: boolean }) {
+  const tasks = workbook ? riverTasks : TASKS;
+  const [index,setIndex] = useState(0);
+  const [answers,setAnswers] = useState<Record<number,number>>({});
+  const [choice,setChoice] = useState<number | null>(null);
+  const [hintOpen,setHintOpen] = useState(false);
+  const [finished,setFinished] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const task = tasks[index];
+  const submitted = answers[index];
+  const answered = submitted !== undefined;
+  const correct = submitted === task.answer;
+  const count = Object.keys(answers).length;
+  const score = tasks.filter((item,i)=>answers[i]===item.answer).length;
 
-  const choose = (i: number) => {
-    if (answered) return;
-    setPicked(i);
-    if (i === task.answer) setScore(s => s + 1);
-  };
-
-  const next = () => {
-    if (index === TASKS.length - 1) {
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
-    setPicked(null);
-    setHintOpen(false);
-  };
-
-  const restart = () => {
-    setIndex(0);
-    setPicked(null);
-    setScore(0);
+  function navigate(i:number) {
+    setIndex(i);
+    setChoice(null);
     setHintOpen(false);
     setFinished(false);
-  };
-
-  if (finished) {
-    return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-[#F8FAFC] p-8 text-center dark:border-slate-700 dark:bg-slate-800/50">
-        <Trophy className="mx-auto size-12 text-[#FFC928]" aria-hidden="true" />
-        <h4 className="mt-3 text-xl font-extrabold text-[#041A5A] dark:text-white">Kamu menjawab {score} dari {TASKS.length} soal dengan benar</h4>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-          {score === TASKS.length
-            ? 'Sempurna! Kamu berpikir seperti seorang programmer.'
-            : 'Setiap jawaban yang salah adalah petunjuk. Coba lagi dan lihat apakah kamu bisa menang.'}
-        </p>
-        <button type="button" onClick={restart} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1870FF] px-5 text-sm font-bold text-white transition-colors hover:bg-[#1059D4]">
-          <RotateCcw className="size-4" aria-hidden="true" /> Main lagi
-        </button>
-      </div>
-    );
+    title.current?.focus();
   }
 
-  return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 dark:border-slate-700 dark:bg-slate-800/50">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="rounded-full bg-[#FFC928] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#041A5A]">{task.topic}</span>
-        <span className="text-xs font-bold text-slate-500">Soal {index + 1} dari {TASKS.length}</span>
-      </div>
-      <div className="mb-4 flex gap-1.5" aria-hidden="true">
-        {TASKS.map((_, i) => (
-          <span key={i} className={`h-1.5 flex-1 rounded-full ${i < index || (i === index && answered) ? 'bg-[#1870FF]' : 'bg-slate-200'}`} />
-        ))}
-      </div>
+  if (finished) return <div className="mx-auto max-w-2xl rounded-2xl bg-[#F4F8FF] p-6 text-[#041A5A] dark:bg-slate-800 dark:text-white">
+    <Trophy aria-hidden="true" className="mb-3 size-8 text-[#1870FF]"/>
+    <h4 className="text-2xl font-extrabold">Hasil latihan · {score} dari {tasks.length} benar</h4>
+    <ul className="my-4 divide-y divide-[#DCE7FB]">{tasks.map((item,i)=><li key={item.title}><button className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-sm" onClick={()=>navigate(i)}><strong>{item.title}</strong><span>{answers[i]===item.answer?'Benar':'Lihat pembahasan'}</span></button></li>)}</ul>
+    <button type="button" className={primary} onClick={()=>{setAnswers({});navigate(0);}}><RotateCcw className="mr-2 inline size-4" aria-hidden="true"/>Ulangi latihan</button>
+  </div>;
 
-      <h4 className="text-base font-extrabold text-[#041A5A] dark:text-white">{task.title}</h4>
-      <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{task.story}</p>
-      {task.visual && <div className="my-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">{task.visual}</div>}
-
-      <div className="mt-4 grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilihan jawaban">
-        {task.options.map((option, i) => {
-          const isAnswer = answered && i === task.answer;
-          const isWrongPick = answered && i === picked && !correct;
-          return (
-            <button
-              key={option}
-              type="button"
-              disabled={answered}
-              aria-pressed={picked === i}
-              onClick={() => choose(i)}
-              className={`min-h-11 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-all ${
-                isAnswer
-                  ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                  : isWrongPick
-                    ? 'border-rose-400 bg-rose-50 text-rose-800'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-[#1870FF] hover:bg-[#F4F8FF] disabled:hover:border-slate-200 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-              }`}
-            >
-              {option}
-            </button>
-          );
-        })}
-      </div>
-
-      {!answered && (
-        <div className="mt-4">
-          <button type="button" onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1870FF] hover:underline">
-            <Lightbulb className="size-4" aria-hidden="true" /> {hintOpen ? 'Sembunyikan petunjuk' : 'Perlu petunjuk?'}
-          </button>
-          {hintOpen && <p className="mt-2 rounded-xl bg-[#FFF8DC] p-3 text-xs leading-relaxed text-slate-700">{task.hint}</p>}
-        </div>
-      )}
-
-      {answered && (
-        <div role="status" className={`mt-4 flex items-start gap-2.5 rounded-xl border p-4 text-xs sm:text-sm ${correct ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-rose-200 bg-rose-50 text-rose-800'}`}>
-          {correct ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden="true" /> : <XCircle className="mt-0.5 size-5 shrink-0 text-rose-600" aria-hidden="true" />}
-          <div>
-            <p className="font-bold">{correct ? 'Benar!' : `Belum tepat. Jawabannya: ${task.options[task.answer]}`}</p>
-            <p className="mt-1 text-xs leading-relaxed">{task.explain}</p>
-          </div>
-        </div>
-      )}
-
-      {answered && (
-        <button type="button" onClick={next} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-5 text-sm font-bold text-white transition-colors hover:bg-[#1059D4]">
-          {index === TASKS.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} <ArrowRight className="size-4" aria-hidden="true" />
-        </button>
-      )}
+  return <div className="text-[#041A5A] dark:text-white">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <label className="grid max-w-full gap-1 text-sm font-bold">Pilih soal
+        <select value={index} onChange={e=>navigate(Number(e.target.value))} className={secondary+' max-w-full bg-white dark:bg-slate-900'}>
+          {tasks.map((item,i)=><option value={i} key={item.title}>{i+1}. {item.title}</option>)}
+        </select>
+      </label>
+      <span className="text-sm font-semibold">{count} dari {tasks.length} terjawab</span>
     </div>
-  );
-};
+    <div className="grid overflow-hidden rounded-2xl border border-[#DCE7FB] dark:border-slate-700 lg:grid-cols-[1.15fr_1fr]">
+      <div className="min-w-0 bg-[#F4F8FF] p-4 sm:p-6 dark:bg-slate-800">
+        <p className="text-sm font-bold text-[#1059D4] dark:text-blue-200">Soal {index+1} · {task.topic}</p>
+        <h4 ref={title} tabIndex={-1} className="mt-2 scroll-mt-24 text-2xl font-extrabold">{task.title}</h4>
+        <p className="mt-3 leading-relaxed">{task.story}</p>
+        {task.visual && <div className="mt-5 rounded-xl border border-[#DCE7FB] bg-white p-3 text-[#041A5A] sm:p-4">{task.visual}</div>}
+      </div>
+      <div className="min-w-0 p-4 sm:p-6">
+        <fieldset disabled={answered}><legend className="mb-3 text-lg font-extrabold">{task.question??'Pilih jawabanmu'}</legend>
+          <div className="grid gap-2">{task.options.map((option,i)=><label key={option} className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-semibold focus-within:ring-2 focus-within:ring-[#1870FF] ${answered&&i===task.answer?'border-[#1870FF] bg-[#EEF4FF] text-[#041A5A]': 'border-slate-300 dark:border-slate-600'} ${answered?'':'cursor-pointer'}`}>
+            <input type="radio" name={task.title} checked={(answered?submitted:choice)===i} onChange={()=>setChoice(i)} className="size-4 shrink-0 accent-[#1870FF]"/>
+            {option}
+          </label>)}</div>
+        </fieldset>
+        {!answered && <><div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className={primary} disabled={choice===null} onClick={()=>{if(choice!==null)setAnswers({...answers,[index]:choice});}}>Periksa jawaban</button>
+          <button type="button" className={secondary} aria-expanded={hintOpen} onClick={()=>setHintOpen(!hintOpen)}><Lightbulb aria-hidden="true" className="mr-1 inline size-4"/>{hintOpen?'Tutup petunjuk':'Petunjuk'}</button>
+        </div>{hintOpen&&<p className="mt-3 rounded-xl bg-[#F4F8FF] p-3 text-sm leading-relaxed text-[#041A5A]">{task.hint}</p>}</>}
+        {answered && <><div role="status" className="mt-4 border-l-4 border-[#FFC928] pl-4 text-sm leading-relaxed">
+          <p className="font-extrabold">{correct?<><CheckCircle2 aria-hidden="true" className="mr-1 inline size-4"/>Benar!</>:<><XCircle aria-hidden="true" className="mr-1 inline size-4"/>Jawaban yang tepat adalah {task.options[task.answer]}.</>}</p>
+          <p className="mt-1">{task.explain}</p></div>
+          <button type="button" className={primary+' mt-4'} onClick={()=>{
+            if(count===tasks.length){setFinished(true);return;}
+            let next=(index+1)%tasks.length;
+            while(answers[next]!==undefined)next=(next+1)%tasks.length;
+            navigate(next);
+          }}>{count===tasks.length?'Lihat hasil':'Soal berikutnya'} <ArrowRight aria-hidden="true" className="ml-1 inline size-4"/></button>
+        </>}
+      </div>
+    </div>
+  </div>;
+}

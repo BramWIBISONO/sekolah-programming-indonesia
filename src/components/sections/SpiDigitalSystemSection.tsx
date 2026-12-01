@@ -92,12 +92,14 @@ export const SpiDigitalSystemSection: React.FC<SpiDigitalSystemSectionProps> = (
             </div>
           </div>
 
-          <aside className="lg:col-span-6 rounded-3xl bg-[#041A5A] p-8 sm:p-12 text-white">
-            <h3 className="text-2xl font-bold">Cara membaca laporan proyek</h3>
-            <dl className="mt-6 space-y-5">
-              <div><dt className="font-bold text-[#89BEFF]">Pengolahan data</dt><dd>Bagaimana siswa mengubah masukan sensor menjadi keluaran yang diinginkan?</dd></div>
-              <div><dt className="font-bold text-[#89BEFF]">Pengujian</dt><dd>Bagaimana siswa menguji dan memperbaiki sistem agar alat bekerja?</dd></div>
-              <div><dt className="font-bold text-[#89BEFF]">Pemilihan komponen</dt><dd>Mengapa komponen elektronika yang dipilih sesuai dengan tujuan proyek?</dd></div>
+          <aside className="lg:col-span-6 rounded-3xl bg-[#041A5A] p-6 sm:p-10 text-white shadow-xl">
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-200">Contoh pertanyaan refleksi</p>
+            <h3 className="mt-2 text-2xl font-extrabold">Cara membaca laporan proyek</h3>
+            <p className="mt-3 text-sm leading-relaxed text-blue-100">Lihat proses berpikir di balik karya, dari pilihan komponen sampai pengujian.</p>
+            <dl className="mt-6 grid gap-3">
+              <div className="rounded-2xl bg-white/10 p-4"><dt className="font-bold text-blue-200">01 · Pengolahan data</dt><dd className="mt-1 text-sm leading-relaxed">Bagaimana siswa mengubah masukan sensor menjadi keluaran yang diinginkan?</dd></div>
+              <div className="rounded-2xl bg-white/10 p-4"><dt className="font-bold text-blue-200">02 · Pengujian</dt><dd className="mt-1 text-sm leading-relaxed">Bagaimana siswa menguji dan memperbaiki sistem agar alat bekerja?</dd></div>
+              <div className="rounded-2xl bg-white/10 p-4"><dt className="font-bold text-blue-200">03 · Pemilihan komponen</dt><dd className="mt-1 text-sm leading-relaxed">Mengapa komponen elektronika yang dipilih sesuai dengan tujuan proyek?</dd></div>
             </dl>
           </aside>
 

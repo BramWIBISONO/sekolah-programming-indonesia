@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, Instagram, MessageCircle } from 'lucide-react';
 import { StudentProject } from '../../types';
 import { STUDENT_PROJECTS } from '../../data/mockData';
 import { PORTFOLIO } from '../../data/portfolio';
@@ -79,21 +79,21 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onBack, onPlayVideo,
       {/* Portfolio */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
         {/* Instagram Project Reel Highlight (PROJECTS-01) */}
-        <div className="mb-12 p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#F4F8FF] border border-[#E3EAF8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#1870FF] to-pink-500 text-white flex items-center justify-center shadow-md shrink-0">
-              <ArrowRight className="w-6 h-6" />
+            <div className="w-14 h-14 rounded-2xl bg-[#1870FF] text-white flex items-center justify-center shrink-0">
+              <Instagram className="w-7 h-7" aria-hidden="true" />
             </div>
             <div>
-              <h4 className="font-bold text-sm text-[#041A5A]">Video Dokumentasi Karya & Proyek Siswa di Instagram</h4>
-              <p className="text-xs text-slate-500 mt-0.5">Lihat demonstrasi project coding dan interaksi siswa SPI di feed resmi.</p>
+              <h4 className="font-extrabold text-xl text-[#041A5A]">Lihat karya siswa beraksi</h4>
+              <p className="text-sm text-slate-600 mt-1">Tonton demonstrasi proyek siswa melalui Instagram SPI.</p>
             </div>
           </div>
           <a
             href="https://www.instagram.com/reel/DHm586eTECC/?hvrq=OWJsdmxvaWo5Nnlt"
             target="_blank"
             rel="noopener noreferrer"
-            className="h-10 px-5 rounded-xl bg-[#1870FF] hover:bg-[#1059D4] text-white font-bold text-xs flex items-center gap-2 shrink-0 transition-colors shadow-sm"
+            className="min-h-12 px-5 rounded-xl bg-[#1870FF] hover:bg-[#1059D4] text-white font-bold text-sm flex items-center gap-2 shrink-0 transition-colors"
           >
             Buka di Instagram →
           </a>

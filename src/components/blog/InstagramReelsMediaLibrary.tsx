@@ -110,6 +110,7 @@ const CURATED_REELS: ReelItem[] = [
 
 export const InstagramReelsMediaLibrary: React.FC = () => {
   const [filter, setFilter] = useState<'ALL' | 'Informasi & Edukasi' | 'Tips & Trik'>('ALL');
+  const [activeReel, setActiveReel] = useState<string | null>(null);
 
   const filteredReels = filter === 'ALL' 
     ? CURATED_REELS 
@@ -139,7 +140,8 @@ export const InstagramReelsMediaLibrary: React.FC = () => {
             {(['ALL', 'Informasi & Edukasi', 'Tips & Trik'] as const).map(cat => (
               <button
                 key={cat}
-                onClick={() => setFilter(cat)}
+                onClick={() => { setFilter(cat); setActiveReel(null); }}
+                aria-pressed={filter === cat}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   filter === cat
                     ? 'bg-[#1870FF] text-white shadow-sm'
@@ -162,16 +164,25 @@ export const InstagramReelsMediaLibrary: React.FC = () => {
               className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group"
             >
               <div>
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-[#041A5A] to-[#1870FF] flex items-center justify-center p-4 text-center text-white mb-4">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                  <div className="relative z-10 flex flex-col items-center">
-                    <span className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                      <Play className="w-5 h-5 ml-0.5 fill-current" />
-                    </span>
-                    <span className="text-[11px] font-bold tracking-wider uppercase text-blue-100">
-                      SPI Official Reel
-                    </span>
-                  </div>
+                <div className="relative aspect-[9/16] max-h-[560px] rounded-xl overflow-hidden bg-[#041A5A] text-white mb-4">
+                  {activeReel === item.id ? (
+                    <iframe
+                      src={`${item.url.split('?')[0]}embed/`}
+                      title={`Instagram Reel: ${item.title}`}
+                      className="h-full w-full border-0 bg-white"
+                      allow="encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  ) : (
+                    <button type="button" onClick={() => setActiveReel(item.id)}
+                      aria-label={`Putar ${item.title} di halaman ini`}
+                      className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#041A5A] to-[#1870FF] p-6 text-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1870FF] shadow-lg"><Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" /></span>
+                      <span className="text-sm font-bold uppercase tracking-wider text-blue-100">Putar Reel SPI</span>
+                      <span className="max-w-xs text-lg font-extrabold">{item.title}</span>
+                    </button>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2 mb-2">
@@ -187,17 +198,18 @@ export const InstagramReelsMediaLibrary: React.FC = () => {
                 <h3 className="font-extrabold text-base text-[#041A5A] dark:text-white leading-snug group-hover:text-[#1870FF] transition-colors">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {item.summary}
                 </p>
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                {activeReel === item.id && <button type="button" onClick={() => setActiveReel(null)} className="min-h-11 text-sm font-bold text-[#041A5A] dark:text-white">Tutup video</button>}
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1870FF] hover:text-[#1059D4] dark:text-[#89BEFF]"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[#1870FF] hover:text-[#1059D4] dark:text-[#89BEFF]"
                 >
                   <span>Buka di Instagram</span>
                   <ExternalLink className="w-3.5 h-3.5" />

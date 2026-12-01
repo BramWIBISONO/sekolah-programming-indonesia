@@ -2,9 +2,10 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode 
 import { ArrowRight, Bot, Box, ExternalLink, Gamepad2, Gem, Play, Puzzle } from 'lucide-react';
 import { asset } from '../../constants/assets';
 import { RoboRushBoard } from './RoboRushBoard';
-import { CodeverseWorldBoard } from './CodeverseWorldBoard';
+import { WorldCover } from './WorldCover';
 import { levels, start } from './roboRushEngine';
 import { worlds, type World } from './codeverseWorlds';
+import { describe, initialActivity } from './activityEngine';
 
 const CodeverseWorld = lazy(() => import('./CodeverseWorld'));
 const ThinkingChallenges = lazy(() => import('./ComputationalThinkingMiniGames').then(({ ComputationalThinkingMiniGames }) => ({ default: ComputationalThinkingMiniGames })));
@@ -100,7 +101,7 @@ function DemoWindow() {
   );
 }
 
-const HERO_BG = 'bg-gradient-to-br from-[#06185A] via-[#0B2A8C] to-[#1870FF]';
+const HERO_BG = 'bg-gradient-to-br from-[#041A5A] to-[#1870FF]';
 const DOTS = { backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)', backgroundSize: '22px 22px' };
 const ghost = 'inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-white/40 px-5 font-bold text-white transition-colors hover:bg-white hover:text-[#041A5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2A8C]';
 const solid = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-5 font-bold text-white shadow-[0_14px_28px_-14px_rgba(24,112,255,0.9)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2';
@@ -111,7 +112,7 @@ export function CodeverseTeaser({ onNavigate }: { onNavigate: (path: string) => 
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="codeverse-teaser-title">
       <div className={`relative isolate overflow-hidden rounded-[32px] ${HERO_BG} text-white shadow-[0_44px_80px_-40px_rgba(24,112,255,0.8)]`}>
         <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-30 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" style={DOTS} />
-        <div aria-hidden="true" className="absolute -right-16 -top-20 -z-10 size-80 rounded-full bg-[#22D3EE]/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -right-16 -top-20 -z-10 size-80 rounded-full bg-[#1870FF]/30 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-24 left-1/4 -z-10 size-72 rounded-full bg-[#FFC928]/20 blur-3xl" />
 
         <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12 lg:p-12">
@@ -162,7 +163,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
   }
   const [playing, setPlaying] = useState(false);
   const [playing3d, setPlaying3d] = useState(false);
-  const [challengesOpen, setChallengesOpen] = useState(false);
+  const [challengesOpen, setChallengesOpen] = useState(()=>window.location.hash==='#thinking-challenges');
   const [age, setAge] = useState('');
   const [difficulty, setDifficulty] = useState('');
   const canPlay = (!age || age === '7–12') && (!difficulty || difficulty === 'Pemula');
@@ -178,7 +179,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
       {/* Hero */}
       <section className={`relative isolate overflow-hidden ${HERO_BG} pb-24 pt-28 text-white sm:pb-28 sm:pt-32`}>
         <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-30 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" style={DOTS} />
-        <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-96 rounded-full bg-[#22D3EE]/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 size-96 rounded-full bg-[#1870FF]/30 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-32 left-1/4 -z-10 size-80 rounded-full bg-[#FFC928]/20 blur-3xl" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
           <div>
@@ -197,7 +198,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
               <a className={ghost} href="#cara-belajar">Cara belajar</a>
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-6">
-              {[['10', 'misi RoboRush'], [String(worlds.length), 'game prototipe'], ['0', 'akun diperlukan']].map(([n, l]) => (
+              {[['10', 'misi RoboRush'], [String(worlds.length), 'arena 3D'], ['3', 'level per arena']].map(([n, l]) => (
                 <div key={l}><dt className="sr-only">{l}</dt><dd className="text-3xl font-black text-[#FFC928]">{n}<span className="mt-1 block text-xs font-semibold text-blue-100">{l}</span></dd></div>
               ))}
             </dl>
@@ -248,7 +249,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
               </a>
             </div>
             <div id="roborush-3d-player">
-              {playing3d && <iframe title="RoboRush 3D: The Robot Adventure" src={roborush3dUrl} allow="clipboard-write"
+              {playing3d && <iframe title="RoboRush 3D: The Robot Adventure" src={roborush3dUrl} allow="clipboard-write; fullscreen" allowFullScreen
                 className="mt-5 block h-[78dvh] min-h-[440px] w-full rounded-xl border border-[#DCE7FB] bg-[#041A5A]" />}
             </div>
           </div>
@@ -259,7 +260,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="codeverse-library">
         <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1870FF]">Katalog</p>
         <h2 id="codeverse-library" tabIndex={-1} className="mt-2 scroll-mt-24 text-3xl font-black tracking-tight text-[#041A5A] sm:text-4xl">Katalog game</h2>
-        <p className="mt-3 max-w-2xl text-slate-600">Pilih kategori, usia, dan tingkat kesulitan. Game berlabel prototipe sudah bisa dicoba dan akan terus bertambah.</p>
+        <p className="mt-3 max-w-2xl text-slate-600">Rakit rangkaian, kemudikan mobil, atau bangun maket. Setiap arena punya tiga level dan rekor yang bisa disimpan dengan username.</p>
 
         <div className="mt-6 rounded-2xl border border-[#E3EAF8] bg-white p-4 shadow-sm sm:p-5">
           <div role="group" aria-label="Kategori dan keterampilan game" className="flex flex-wrap gap-2">
@@ -302,7 +303,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
             <li className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
               <div className={`${HERO_BG} p-5 text-white`}>
                 <span className={`${badge} bg-[#FFC928] text-[#041A5A]`}>Bisa dimainkan</span>
-                <Gamepad2 className="mt-5 size-12 text-white/90" aria-hidden="true" />
+                <div className="mt-4"><RoboRushBoard name={featured[0]} map={featured[1]} /></div>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-black text-[#041A5A]">RoboRush</h3>
@@ -313,13 +314,16 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
           )}
           {showChallenges && (
             <li className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
-              <div className="bg-gradient-to-br from-[#0B2A8C] to-[#22D3EE] p-5 text-white">
+              <div className={`${HERO_BG} p-5 text-white`}>
                 <span className={`${badge} bg-[#FFC928] text-[#041A5A]`}>Bisa dimainkan · 6 tantangan</span>
-                <Puzzle className="mt-5 size-12 text-white/90" aria-hidden="true" />
+                <div className="mt-5 flex min-h-32 items-center justify-center gap-3" aria-hidden="true">
+                  <Puzzle className="size-14 text-[#FFC928]" />
+                  <div className="grid grid-cols-3 gap-2">{['●', '▲', '■', '▲', '■', '?'].map((symbol, i) => <span key={i} className="grid size-10 place-items-center rounded-xl bg-white/15 text-xl font-black">{symbol}</span>)}</div>
+                </div>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-black text-[#041A5A]">Tantangan berpikir komputasional</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Temukan pola, pecah masalah, perbaiki bug, cari rute aman, dan coba soal ala Bebras.</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Siapa pulang dulu dari dermaga? Baca peta, telusuri antrean, dan pecahkan enam soal orisinal SPI ala Bebras.</p>
                 <button type="button" className={`${solid} mt-5 w-full`} aria-expanded={challengesOpen} aria-controls="thinking-challenges" onClick={() => {
                   const next = !challengesOpen;
                   setChallengesOpen(next);
@@ -332,17 +336,17 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
           )}
           {prototypes.map(game => (
             <li key={game.id} className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
-              <div className="p-5" style={{ background: `linear-gradient(135deg, ${game.color}, #0f172a)` }}>
+              <div className={`${HERO_BG} p-5`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className={`${badge} bg-white/20 text-white`}>{game.category}</span>
-                  <span className={`${badge} bg-white/15 text-white/90`}>Prototipe</span>
+                  <span className={`${badge} bg-white/15 text-white/90`}>3D · 3 level</span>
                 </div>
-                <div className="@container mx-auto mt-4 w-full max-w-[210px]"><CodeverseWorldBoard world={game} preview /></div>
+                <div className="mt-4"><WorldCover world={game} /></div>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="break-words text-xl font-black text-[#041A5A]">{game.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{game.goal}</p>
-                <p className="mt-3 inline-flex w-fit rounded-lg bg-[#F4F8FF] px-2.5 py-1 text-xs font-bold text-[#1870FF]">{game.skill}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{describe(game.id,0,initialActivity(game.id,0)).brief}</p>
+                <p className="mt-3 inline-flex w-fit rounded-lg bg-[#F4F8FF] px-2.5 py-1 text-sm font-bold text-[#041A5A]">{describe(game.id,0,initialActivity(game.id,0)).title}</p>
                 <p className="mt-2 text-xs font-semibold text-slate-500">Usia 9+ · Menengah</p>
                 <button type="button" onClick={event => {
                   worldTrigger.current = event.currentTarget;
@@ -372,9 +376,10 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1870FF]">Cara belajar</p>
           <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Dari bermain sampai membuat game</h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">Mulai dengan mencoba misi, lalu susun dan uji instruksi. Setiap tahap memberi ruang untuk berpikir dan memperbaiki ide.</p>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {stages.map(([title, description, status], i) => (
-              <li key={title} className="flex flex-col rounded-2xl border border-[#E3EAF8] bg-white p-5">
+              <li key={title} className="flex flex-col rounded-2xl border border-[#E3EAF8] bg-white p-6 shadow-sm">
                 <span className={`flex size-10 items-center justify-center rounded-xl text-base font-black ${status ? 'bg-slate-200 text-slate-600' : 'bg-[#1870FF] text-white'}`}>{i + 1}</span>
                 <h3 className="mt-4 text-lg font-black">{title}</h3>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{description}</p>

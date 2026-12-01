@@ -21,6 +21,15 @@ import { BebrasChallenges } from './BebrasChallenges';
 type GameType = 'algorithm' | 'pattern' | 'decomposition' | 'debugging' | 'maze' | 'bebras';
 
 export const ComputationalThinkingMiniGames: React.FC = () => {
+  return <section className="mt-12 rounded-3xl border border-[#E3EAF8] bg-white p-4 text-[#041A5A] shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+    <h3 className="text-3xl font-extrabold">Tantangan Sungai · Latihan ala Bebras</h3>
+    <p className="my-4 max-w-2xl leading-relaxed">Enam soal orisinal SPI. Baca cerita, amati petunjuk di gambar atau tabel, lalu pilih jawaban yang bisa kamu jelaskan.</p>
+    <BebrasChallenges workbook/>
+    <details className="mt-6 border-t border-[#E3EAF8] pt-2"><summary className="min-h-11 cursor-pointer py-3 text-sm font-bold">Latihan dasar dan kuis tambahan</summary><BasicPractice/></details>
+  </section>;
+};
+
+const BasicPractice: React.FC = () => {
   const [activeGame, setActiveGame] = useState<GameType>('algorithm');
   
   // Game 1: Algorithm (Sequence robot instructions)

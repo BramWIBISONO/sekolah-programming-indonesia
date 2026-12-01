@@ -268,10 +268,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onNavigate }) => {
                     ) : (
                       <>
                         <AnimatedGridPattern className="text-[#1870FF]/25" />
-                        <span className="absolute left-[30%] top-[24%] h-2.5 w-2.5 rounded-full bg-[#FFC928] shadow-[0_0_0_4px_rgba(255,201,40,0.2)]" aria-hidden="true" />
-                        <span className="absolute bottom-[22%] right-[30%] h-2 w-2 rounded-full bg-[#1870FF]/60" aria-hidden="true" />
-                        <span className="relative flex h-24 w-24 items-center justify-center rounded-[28px] bg-white shadow-[0_22px_40px_-18px_rgba(24,112,255,0.55)] ring-8 ring-white/70 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
-                          <SpiIcon name={item.icon} size={56} animate="hover" />
+                        <span className="relative flex h-full w-full items-center justify-between gap-4 p-6 sm:p-8">
+                          <span className="flex max-w-[65%] flex-col gap-3"><span className="w-fit rounded-full bg-[#1870FF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{item.category}</span><span className="text-lg font-black leading-snug text-[#041A5A]">{item.title}</span></span>
+                          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white shadow-md"><SpiIcon name={item.icon} size={48} animate="hover" /></span>
                         </span>
                       </>
                     )}

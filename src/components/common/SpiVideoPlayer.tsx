@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, Maximize2 } from 'lucide-react';
+import { asset } from '../../constants/assets';
 
 interface SpiVideoPlayerProps {
   src: string;
@@ -22,6 +23,7 @@ export const SpiVideoPlayer: React.FC<SpiVideoPlayerProps> = ({
   const [isMuted, setIsMuted] = useState(true);
   const [hasError, setHasError] = useState(false);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const videoSrc = src.startsWith('assets/') ? asset(src) : src;
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -56,7 +58,7 @@ export const SpiVideoPlayer: React.FC<SpiVideoPlayerProps> = ({
         <div className="w-full aspect-video flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-white">
           <p className="text-sm font-semibold text-slate-300">Video tidak dapat dimuat secara langsung.</p>
           <a
-            href={src}
+            href={videoSrc}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 text-xs font-bold text-[#1870FF] bg-white px-4 py-2 rounded-xl hover:bg-slate-100"
@@ -68,7 +70,7 @@ export const SpiVideoPlayer: React.FC<SpiVideoPlayerProps> = ({
         <div className="relative w-full aspect-video">
           <video
             ref={videoRef}
-            src={src}
+            src={videoSrc}
             poster={poster}
             preload="metadata"
             muted={isMuted}

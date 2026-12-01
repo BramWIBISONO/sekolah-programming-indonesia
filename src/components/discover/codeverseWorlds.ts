@@ -11,7 +11,46 @@ export const worlds = [
   { id: 'battle-bots', name: 'Battle Bots Arena', category: 'Logika', action: 'Tandai beacon', skill: 'Strategi dan kondisi', goal: 'Aktifkan sakelar arena, tandai kedua beacon, dan capai portal.', color: '#1e3a8a', sky: '#a5d8ff', icon: '🎯', map: ['S.s.*', '.###.', '.dG#.', '.###.', '.*...'] },
 ] as const;
 
-export type World = typeof worlds[number];
+type Definition = typeof worlds[number];
+export type World = Omit<Definition, 'map'> & { map: readonly string[]; ordered?: boolean };
+
+// S start, G goal, * mission object, s switch, d door, ~ jump, # solid.
+const routes: Record<World['id'], [string[], string[]]> = {
+  'pixel-dungeon': [['S.*G'], ['S.*##', '##.##', '*...*', '.###.', '...G.']],
+  'neon-drift': [['S.*.', '###G'], ['S.*..', '####.', '*...*', '.####', '....G']],
+  'monster-lab': [['S..', '#*G'], ['S..*.', '.###.', '*#G#*', '.#.#.', '.....']],
+  'circuit-city': [['Ssd*G'], ['Ss..#', '###d#', '*...*', '.###.', '...G.']],
+  'escape-the-lab': [['S*.', '##s', 'G.d'], ['S..*#', '.##.#', '*#.s#', '.#d##', '...G#']],
+  aquaquest: [['S~*G'], ['S~*..', '###~#', '*..*#', '~####', '....G']],
+  'factory-frenzy': [['S.*G'], ['S.*..', '####.', '*..*.', '.####', '.*..G']],
+  'pixel-architect': [['S*.', '##G'], ['S*.*.', '.###.', '.*.*.', '.###.', '.*..G']],
+  'rhythm-coder': [['S*~G'], ['S*~.*', '####.', '*.~.*', '.####', '.*..G']],
+  'battle-bots': [['Ss.', '##d', 'G*.'], ['Ss..*', '.###.', '.*dG.', '.###.', '*....']],
+};
+export const stageNames = ['Orientasi', 'Misi utama', 'Tantangan lanjutan'];
+export const fieldNotes: Record<World['id'],string> = {
+  'neon-drift':'Lintasi bendera secara berurutan. Checkpoint tercatat begitu roda melewatinya.',
+  'monster-lab':'Hentikan rover tepat di atas organisme sebelum merekam sampelnya.',
+  'circuit-city':'Aktifkan sakelar kuning untuk membuka gerbang dan memberi daya ke LED.',
+  'escape-the-lab':'Kumpulkan semua kartu akses sebelum mengaktifkan sakelar pintu.',
+  'aquaquest':'Lompati aliran air dan ambil benda yang tertinggal di tepian.',
+  'factory-frenzy':'Pemindai membaca paket otomatis saat robot melewati konveyor.',
+  'pixel-architect':'Temukan setiap titik cetak biru lalu gunakan Pasang ubin.',
+  'rhythm-coder':'Mainkan pad sesuai nomor partitur, lalu berhenti di ujung panggung.',
+  'battle-bots':'Hidupkan pemancar sebelum menandai beacon arena.',
+  'pixel-dungeon':'Telusuri lorong batu, ambil setiap rune, lalu cari portal.',
+};
+export function missionFor(world: World, stage: number): World {
+  const [training, expert] = routes[world.id];
+  return { ...world, map: [training, world.map, expert][stage], ordered: ['rhythm-coder', 'neon-drift'].includes(world.id) };
+}
+export function targetSequence(world: World) {
+  // The return lane on odd pairs of rows runs in the opposite direction.
+  return world.map.flatMap((row, y) => {
+    const points = [...row].flatMap((tile, x) => tile === '*' ? [`${x},${y}`] : []);
+    return Math.floor(y / 2) % 2 ? points.reverse() : points;
+  });
+}
 export const actions = { maju: 'Maju', kiri: 'Putar kiri', kanan: 'Putar kanan', lompat: 'Lompat', aksi: 'Interaksi', ulang: 'Ulangi maju 2×', jika: 'Jika aman: maju' };
 export type Action = keyof typeof actions;
 const python: Record<Action, string> = {
@@ -59,8 +98,18 @@ export function simulateWorld(world: World, program: Action[]): Frame[] {
       else if (command === 'aksi') {
         const tile = world.map[current.y][current.x];
         const key = `${current.x},${current.y}`;
-        if (tile === 's') next.powered = true;
-        else if (tile === '*' && !current.collected.includes(key)) next.collected = [...current.collected, key];
+        if (tile === 's' && world.id==='escape-the-lab' && current.collected.length<required) {
+          next.status='error'; next.message='Pintu terkunci. Ambil semua kartu akses dahulu.';
+        } else if (tile === 's') next.powered = true;
+        else if(tile==='*' && ['circuit-city','battle-bots'].includes(world.id) && !current.powered) {
+          next.status='error'; next.message='Daya belum aktif. Gunakan interaksi pada sakelar.';
+        }
+        else if (tile === '*' && !current.collected.includes(key)) {
+          if (world.ordered && key !== targetSequence(world)[current.collected.length]) {
+            next.status = 'error';
+            next.message = 'Ikuti nomor target dari yang terkecil.';
+          } else next.collected = [...current.collected, key];
+        }
         else { next.status = 'error'; next.message = 'Gunakan interaksi di atas target atau sakelar.'; }
       } else {
         const distance = command === 'lompat' ? 2 : 1;
@@ -71,7 +120,14 @@ export function simulateWorld(world: World, program: Action[]): Frame[] {
         const middle = world.map[current.y + dy]?.[current.x + dx];
         const blocked = !tile || tile === '#' || tile === '~' || (tile === 'd' && !current.powered)
           || (distance === 2 && (middle === '#' || (middle === 'd' && !current.powered)));
-        if (!blocked) { next.x = x; next.y = y; }
+        if (!blocked) {
+          next.x = x; next.y = y;
+          const key=`${x},${y}`;
+          if(tile==='*' && !current.collected.includes(key) && (world.id==='factory-frenzy' ||
+            (world.id==='neon-drift' && key===targetSequence(world)[current.collected.length]))) {
+            next.collected=[...current.collected,key];
+          }
+        }
         else if (command !== 'jika') { next.status = 'error'; next.message = 'Jalur terhalang. Periksa arah, jarak lompatan, atau sakelar.'; }
       }
       frames.push(next);

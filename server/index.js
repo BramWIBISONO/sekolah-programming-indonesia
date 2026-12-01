@@ -10,6 +10,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { query, get, run } from './db.js';
 import { registerGrowthRoutes } from './growth/routes.js';
+import { registerCodeverse } from './codeverse.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +48,7 @@ app.use((req, res, next) => {
 });
 app.use(cors({ origin: (origin, callback) => callback(null, !origin || ALLOWED_ORIGINS.includes(origin)) }));
 app.use(express.json({ limit: '100kb' }));
+registerCodeverse(app);
 
 const handleError = (res, error) => {
   console.error(error);

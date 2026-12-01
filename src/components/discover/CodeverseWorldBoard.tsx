@@ -3,7 +3,7 @@ import { initialFrame, type Frame, type World } from './codeverseWorlds';
 
 export function CodeverseWorldBoard({ world, frame = initialFrame(), preview = false }: { world: World; frame?: Frame; preview?: boolean }) {
   return (
-    <div className={`grid grid-cols-5 gap-1 rounded-xl p-2 ${preview ? '' : 'sm:gap-2 sm:p-3'}`} style={{ backgroundColor: world.color }}
+    <div className={`grid gap-1 rounded-xl p-2 ${preview ? '' : 'sm:gap-2 sm:p-3'}`} style={{ backgroundColor: world.color, gridTemplateColumns: `repeat(${world.map[0].length},minmax(0,1fr))` }}
       aria-hidden={preview || undefined} role={preview ? undefined : 'img'} aria-label={`Peta ${world.name}. Robot di baris ${frame.y + 1}, kolom ${frame.x + 1}, menghadap ${['kanan', 'bawah', 'kiri', 'atas'][frame.direction]}. Target tercapai ${frame.collected.length}.`}>
       {world.map.flatMap((row, y) => [...row].map((tile, x) => (
         <div key={`${x},${y}`} className={`relative grid aspect-square place-items-center overflow-hidden rounded-[18%] ${preview ? 'text-[clamp(8px,2.5cqw,14px)]' : 'text-lg sm:text-3xl'}`}
