@@ -1,0 +1,62 @@
+[
+  {
+    "priority": 1,
+    "title": "Cara anak belajar computational thinking",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 2,
+    "title": "Panduan memilih kelas coding",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 3,
+    "title": "Memulai proyek Scratch",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 4,
+    "title": "Dasar Python untuk pemula",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 5,
+    "title": "Sensor dan robotika",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 6,
+    "title": "Literasi AI untuk keluarga",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 7,
+    "title": "Cara menguji proyek siswa",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 8,
+    "title": "Pola dan algoritma sehari-hari",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 9,
+    "title": "Menyiapkan portofolio proyek",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  },
+  {
+    "priority": 10,
+    "title": "Peran mentor dalam proyek",
+    "status": "draft_topic",
+    "evidence": "Perlu validasi kurikulum dan penulis"
+  }
+]

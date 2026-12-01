@@ -1,0 +1,39 @@
+[
+  {
+    "id": "GEO-001",
+    "category": "Technical",
+    "title": "Metadata dan konten route bergantung pada JavaScript",
+    "severity": "high",
+    "verification_status": "verified",
+    "affected_files": [
+      "index.html",
+      "src/App.tsx",
+      "src/utils/seo.ts"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "GEO-002",
+    "category": "Technical",
+    "title": "Sitemap lokal belum mencantumkan buletin",
+    "severity": "medium",
+    "verification_status": "verified",
+    "affected_files": [
+      "public/sitemap.xml",
+      "src/constants/seo.ts"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "GEO-003",
+    "category": "Technical",
+    "title": "Respons robots dan sitemap produksi",
+    "severity": "high",
+    "verification_status": "unverified",
+    "affected_urls": [
+      "https://www.sekolahprogrammingindonesia.com/robots.txt",
+      "https://www.sekolahprogrammingindonesia.com/sitemap.xml"
+    ],
+    "status": "blocked"
+  }
+]

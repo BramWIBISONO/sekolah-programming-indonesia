@@ -5,6 +5,8 @@ import type { TriText } from './sections';
  * Keep titles under about 60 characters and descriptions under about 160, since search results cut longer text.
  */
 export const seoTranslations: Record<string, TriText> = {
+  'seo.bulletin.title': { id: 'Buletin SPI Indonesia', en: 'SPI Indonesia Bulletin', zh: 'SPI 印度尼西亚简报' },
+  'seo.bulletin.desc': { id: 'Bacaan SPI tentang pendidikan teknologi, cara berpikir, dan pendampingan belajar anak.', en: 'SPI articles on technology education, thinking, and supporting children’s learning.', zh: 'SPI 关于科技教育、思维和支持儿童学习的文章。' },
   'seo.home.title': {
     id: 'Sekolah Programming Indonesia (SPI) | Bukan Sekadar Belajar Coding',
     en: 'Sekolah Programming Indonesia (SPI) | More Than Learning to Code',

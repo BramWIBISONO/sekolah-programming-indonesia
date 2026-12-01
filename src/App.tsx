@@ -12,6 +12,7 @@ import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
 import { SEO_PAGES, NOINDEX_PREFIXES } from './constants/seo';
+import { getArticle } from './data/spiArticles';
 import { applyPageSeo } from './utils/seo';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
 
@@ -63,6 +64,7 @@ const PartnershipPage = lazy(() => import('./components/pages/PartnershipPage').
 const BlogPage = lazy(() => import('./components/pages/BlogPage').then(({ BlogPage }) => ({ default: BlogPage })));
 const SpiArticlePage = lazy(() => import('./components/pages/SpiArticlePage').then(({ SpiArticlePage }) => ({ default: SpiArticlePage })));
 const JournalPage = lazy(() => import('./components/pages/JournalPage').then(({ JournalPage }) => ({ default: JournalPage })));
+const BulletinPage = lazy(() => import('./components/pages/BulletinPage').then(({ BulletinPage }) => ({ default: BulletinPage })));
 const AchievementPage = lazy(() => import('./components/pages/AchievementPage').then(({ AchievementPage }) => ({ default: AchievementPage })));
 const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
 const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
@@ -122,11 +124,12 @@ function AppContent() {
   // Runs after the page's own effects, so a page's own tab title is replaced by the search title listed in SEO_PAGES.
   useEffect(() => {
     const page = SEO_PAGES[currentPath];
+    const article = currentPath.startsWith('/artikel/') ? getArticle(currentPath.slice('/artikel/'.length)) : undefined;
     applyPageSeo({
       path: currentPath,
-      title: page && t(page.title),
-      description: page && t(page.desc),
-      noindex: NOINDEX_PREFIXES.some((prefix) => currentPath.startsWith(prefix)),
+      title: article ? `${article.title} | Sekolah Programming Indonesia` : page ? t(page.title) : t('seo.home.title'),
+      description: article ? article.excerpt : page ? t(page.desc) : t('seo.home.desc'),
+      noindex: NOINDEX_PREFIXES.some((prefix) => currentPath === prefix || currentPath.startsWith(prefix + '/')),
     });
   }, [currentPath, t]);
   const [selectedTrialTrack, setSelectedTrialTrack] = useState<string>('SPI Core');
@@ -382,6 +385,10 @@ function AppContent() {
 
         {currentPath === '/journal' && (
           <JournalPage onBack={() => handleNavigate('/')} />
+        )}
+
+        {currentPath === '/buletin' && (
+          <BulletinPage onNavigate={handleNavigate} />
         )}
 
         {currentPath === '/achievement' && (

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "T1",
+    "priority": "P0",
+    "task": "Uji HTML awal dan perbaiki metadata serta noindex setelah persetujuan",
+    "status": "pending",
+    "dependencies": [
+      "Persetujuan kode"
+    ]
+  },
+  {
+    "id": "T2",
+    "priority": "P1",
+    "task": "Audit sitemap terhadap route publik dan status produksi",
+    "status": "pending",
+    "dependencies": [
+      "Verifikasi produksi"
+    ]
+  },
+  {
+    "id": "T3",
+    "priority": "P1",
+    "task": "Verifikasi data cabang dan schema",
+    "status": "blocked",
+    "dependencies": [
+      "Data pemilik"
+    ]
+  }
+]

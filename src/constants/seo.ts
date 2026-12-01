@@ -20,6 +20,7 @@ export const SEO_PAGES: Record<string, { title: string; desc: string }> = {
   '/partnership': { title: 'seo.partnership.title', desc: 'seo.partnership.desc' },
   '/blog': { title: 'seo.blog.title', desc: 'seo.blog.desc' },
   '/journal': { title: 'seo.journal.title', desc: 'seo.journal.desc' },
+  '/buletin': { title: 'seo.bulletin.title', desc: 'seo.bulletin.desc' },
   '/achievement': { title: 'seo.achievement.title', desc: 'seo.achievement.desc' },
   '/acara': { title: 'seo.events.title', desc: 'seo.events.desc' },
   '/acara/hour-of-code-2026/daftar': { title: 'seo.hoc.title', desc: 'seo.hoc.desc' },

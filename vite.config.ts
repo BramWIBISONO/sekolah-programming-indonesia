@@ -1,11 +1,52 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'vite';
+import { SEO_PAGES, NOINDEX_PREFIXES, SITE_URL } from './src/constants/seo';
+import { seoTranslations } from './src/i18n/translations/seo';
+import { SPI_ARTICLES } from './src/data/spiArticles';
+
+function staticPageMetadata() {
+  const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  return {
+    name: 'spi-static-page-metadata',
+    apply: 'build' as const,
+    async closeBundle() {
+      const output = path.resolve(__dirname, 'dist');
+      const shell = await readFile(path.join(output, 'index.html'), 'utf8');
+      const pages = Object.entries(SEO_PAGES)
+        .filter(([route]) => route !== '/' && route !== '/free-resources' && route !== '/careers/freelance-marketing-partner')
+        .map(([route, entry]) => ({ route, title: seoTranslations[entry.title].id, description: seoTranslations[entry.desc].id }));
+      for (const article of SPI_ARTICLES) pages.push({
+        route: '/artikel/' + article.slug,
+        title: article.title + ' | Sekolah Programming Indonesia',
+        description: article.excerpt,
+      });
+      for (const page of pages) {
+        const url = escape(SITE_URL + page.route);
+        const title = escape(page.title);
+        const description = escape(page.description);
+        const noindex = NOINDEX_PREFIXES.some(prefix => page.route === prefix || page.route.startsWith(prefix + '/'));
+        const html = shell.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+          .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`)
+          .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`)
+          .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow'}" />`)
+          .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`)
+          .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${title}" />`)
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`);
+        const file = path.join(output, page.route.slice(1) + '.html');
+        const folder = path.dirname(file);
+        await mkdir(folder, { recursive: true });
+        await writeFile(file, html);
+      }
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), staticPageMetadata()],
 
     base: process.env.VERCEL
       ? "/"
@@ -28,7 +69,7 @@ export default defineConfig(() => {
 
     server: {
       fs: {
-        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/asset-originals/**', '**/*[Rr][Ee][Pp][Oo][Rr][Tt]*.pdf', '**/Management_SPI*.xlsx'],
+        deny: ['.env', '.env.*', '*.{crt,pem}', '**/*.sqlite*', '**/.git/**', '**/asset-originals/**', '**/*[Rr][Ee][Pp][Oo][Rr][Tt]*.pdf', '**/Management_SPI*.xlsx'],
       },
       hmr: process.env.DISABLE_HMR !== "true",
       watch: process.env.DISABLE_HMR === "true" ? null : {

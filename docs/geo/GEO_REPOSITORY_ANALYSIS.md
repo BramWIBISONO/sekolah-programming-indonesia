@@ -1,0 +1,3 @@
+# Analisis repository
+
+React 19, Vite 6, TypeScript dan Express lokal dengan SQLite. Vercel dikonfigurasi sebagai SPA statis melalui rewrite seluruh jalur ke index.html. App.tsx memakai History API dan merender halaman di browser. SEO_PAGES di src/constants/seo.ts dan applyPageSeo di src/utils/seo.ts mengubah metadata sesudah JavaScript berjalan. index.html menyediakan metadata beranda dan JSON-LD EducationalOrganization serta WebSite. public/robots.txt dan public/sitemap.xml tersedia. Terdapat banyak perubahan kerja yang belum di-commit, termasuk src/App.tsx dan src/constants/seo.ts, sehingga perubahan berikutnya perlu mempertahankan pekerjaan tersebut.
