@@ -45,10 +45,12 @@ export const SPI_CONFIG = {
 
   /**
    * SPI Holiday Program 2026 registration: the address of its own Apps Script web app (apps-script/holiday-registration.gs),
-   * separate from Hour of Code. Until it is set, the form shows a WhatsApp button instead of a form.
+   * separate from Hour of Code. VITE_HOLIDAY_API_URL overrides it; if it is empty, the form shows a WhatsApp button instead.
    * It is public by design (the browser calls it); the script validates, de-duplicates and only appends rows.
    */
-  HOLIDAY_API_URL: import.meta.env.VITE_HOLIDAY_API_URL || '',
+  HOLIDAY_API_URL:
+    import.meta.env.VITE_HOLIDAY_API_URL ||
+    'https://script.google.com/macros/s/AKfycbzeYUnHbgLuKvOojsW1GNl1qy2O7KkKb5w_Yo2rVDSNCE_9YfjQp7BS4ieUniGsCnBE/exec',
 
   /** Google Sheets Web App URL for registration form submissions */
   GOOGLE_SHEETS_SCRIPT_URL: import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://script.google.com/macros/s/AKfycbyfDSJhH_8VSA6txBcLdvm5LayzGxckaKwM-01fLpFpukbEcOYpQY3afB0gm7OMKhQ/exec',

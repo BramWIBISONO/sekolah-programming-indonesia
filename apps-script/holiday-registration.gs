@@ -10,7 +10,8 @@
  *   never taken from the browser.
  * - Requests run one at a time under a script lock, so IDs are unique and the same child is never stored twice.
  * - Success is returned only after the row was written and read back.
- * - Cells are written as plain text, so nothing a visitor types can run as a spreadsheet formula.
+ * - Text that starts with = + - @ is stored with a leading apostrophe (Sheets' text marker), so nothing a visitor types
+ *   can run as a spreadsheet formula. Sheets hides the apostrophe, so the cell shows the visitor's text.
  * - It only ADDS rows to one worksheet and returns no stored data.
  */
 
@@ -119,6 +120,11 @@ function holAge_(dob) {
 
 function holTrue_(value) {
   return value === true || value === 'true' || value === 'TRUE';
+}
+
+/** Sheets runs a cell that starts with = as a formula even in a text-formatted cell. A leading apostrophe stops that. */
+function holSafe_(value) {
+  return typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
 }
 
 function holEsc_(value) {
@@ -421,9 +427,9 @@ function holidayRegister_(body) {
     const target = last + 1;
     if (target > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 10);
     const range = sheet.getRange(target, 1, 1, HOL_HEADERS.length);
-    // Plain-text cells (except dates and numbers): a value such as =HYPERLINK(...) stays text and is never evaluated.
+    // Text cells (except dates and numbers) are formatted as plain text; risky text also gets the apostrophe marker.
     range.setNumberFormats([holFormats_()]);
-    range.setValues([rowValues]);
+    range.setValues([rowValues.map(holSafe_)]);
     SpreadsheetApp.flush();
 
     // Success only when the row can be read back.

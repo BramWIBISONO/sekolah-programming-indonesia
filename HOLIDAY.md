@@ -21,7 +21,7 @@ Browser (React)  --POST text/plain-->  Apps Script web app (khusus Holiday)  -->
                                           +-- validasi ulang, ID, duplikat, kunci skrip
 ```
 
-Situs live di Vercel adalah statis tanpa server. Karena itu penyimpanan memakai Google Apps Script. Holiday adalah acara lain, jadi punya Apps Script **sendiri** dengan alamat sendiri (`VITE_HOLIDAY_API_URL`), terpisah dari Hour of Code yang tidak diubah. Tanpa alamat itu formulir tidak ditampilkan dan pengunjung diarahkan ke WhatsApp. Tidak ada kunci Google di browser maupun di repo.
+Situs live di Vercel adalah statis tanpa server. Karena itu penyimpanan memakai Google Apps Script. Holiday adalah acara lain, jadi punya Apps Script **sendiri** dengan alamat sendiri (`VITE_HOLIDAY_API_URL`), terpisah dari Hour of Code yang tidak diubah. Alamat bawaannya ada di `src/constants/config.ts` (alamat ini publik, dipanggil browser); kalau dikosongkan, formulir tidak ditampilkan dan pengunjung diarahkan ke WhatsApp. Tidak ada kunci Google di browser maupun di repo.
 
 Jalur yang disebut dalam brief (Google Sheets API dengan service account, `/api/holiday/register`) tidak dipakai karena memerlukan server dan kunci rahasia yang belum tersedia. Jika nanti ada server, `HolidayForm.tsx` cukup mengganti alamat tujuan.
 

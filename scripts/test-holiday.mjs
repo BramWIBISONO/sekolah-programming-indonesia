@@ -53,7 +53,14 @@ const makeEnv = (options = {}) => {
           setValues(values) {
             values.forEach((row, i) => {
               const target = (self.rows[r - 1 + i] = self.rows[r - 1 + i] || []);
-              row.forEach((value, j) => { target[c - 1 + j] = value; });
+              row.forEach((value, j) => {
+                // Like Sheets: a leading apostrophe is the text marker and is not part of the value; a bare = starts a formula.
+                if (typeof value === 'string') {
+                  if (value.startsWith("'")) value = value.slice(1);
+                  else if (value.startsWith('=')) value = `#FORMULA:${value}`;
+                }
+                target[c - 1 + j] = value;
+              });
             });
             return this;
           },
@@ -242,7 +249,12 @@ const base = (extra = {}) => ({
   const r = env.call(base({ student_name: '=HYPERLINK("http://evil.example","x")', school: '+SUM(1,1)', learning_expectation: '@cmd', idempotency_key: crypto.randomUUID() }));
   check('formula-looking text is accepted as plain text', r.ok === true);
   const row = env.regRows()[0];
-  check('formula-looking text is stored literally in text-formatted cells', row[3].startsWith('=HYPERLINK') && env.regSheet().formats[1][3] === '@' && env.regSheet().formats[1][7] === '@' && env.regSheet().formats[1][16] === '@');
+  check('formula-looking text is stored as text and never as a formula', row[3] === '=HYPERLINK("http://evil.example","x")' && row[7] === '+SUM(1,1)' && row[16] === '@cmd', JSON.stringify([row[3], row[7], row[16]]));
+  check('no cell in the row became a formula', row.every((cell) => !(typeof cell === 'string' && cell.startsWith('#FORMULA:'))));
+  const cmd = makeEnv();
+  cmd.call(base({ learning_expectation: '=1+1', referral_code: '-2+3', nickname: '@SUM(A1)', marketing_source_other: '', idempotency_key: crypto.randomUUID() }));
+  const crow = cmd.regRows()[0];
+  check('every kind of leading character is protected (= + - @)', crow[16] === '=1+1' && crow[19] === '-2+3' && crow[4] === '@SUM(A1)' && crow.every((cell) => !(typeof cell === 'string' && cell.startsWith('#FORMULA:'))));
 }
 
 {
