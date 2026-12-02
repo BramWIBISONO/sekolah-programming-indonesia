@@ -33,6 +33,25 @@ export interface SpiEvent {
 
 export const SPI_EVENTS: SpiEvent[] = [
   {
+    id: 'spi-holiday-program-2026',
+    date: '2026-12-21',
+    endDate: '2026-12-23',
+    featured: true,
+    time: '13.00 WIB',
+    registerPath: '/holiday',
+    registerLabel: { id: 'Daftar Holiday Program', en: 'Register for Holiday Program', zh: '报名假期课程' },
+    title: {
+      id: 'SPI Holiday Program 2026: Python & AI Bootcamp',
+      en: 'SPI Holiday Program 2026: Python & AI Bootcamp',
+      zh: 'SPI Holiday Program 2026：Python 与 AI 训练营',
+    },
+    description: {
+      id: 'Tiga hari belajar Python atau Artificial Intelligence lewat project, 21–23 Desember 2026. Pilih satu program. Harga Early Bird Rp199.000, mengikuti kuota dan konfirmasi pembayaran.',
+      en: 'Three days of project-based learning in Python or Artificial Intelligence, 21–23 December 2026. Choose one program. Early Bird price Rp199,000, subject to quota and payment confirmation.',
+      zh: '2026 年 12 月 21–23 日，三天项目式学习 Python 或人工智能，任选一个课程。早鸟价 Rp199.000，视名额与付款确认而定。',
+    },
+  },
+  {
     id: 'hour-of-code-2026',
     date: '2026-12-01',
     endDate: '2026-12-15',
