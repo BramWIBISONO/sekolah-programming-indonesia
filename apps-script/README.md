@@ -116,3 +116,38 @@ File: `apps-script/holiday-registration.gs`
 Worksheet `Holiday Registrations 2026`, `Holiday Program Settings`, dan `Holiday Dashboard` sudah ada di spreadsheet. Script hanya menambah baris di `Holiday Registrations 2026`.
 
 Email konfirmasi dikirim dari akun Google pemilik script (batas Gmail biasa sekitar 100 email per hari). Jika email gagal, pendaftaran tetap tersimpan dan halaman sukses mengatakannya. Setiap perubahan script perlu **versi penerapan baru**.
+
+---
+
+# Pencatat klik dan kunjungan: Apps Script tersendiri
+
+Mencatat berapa kali tiap tombol atau bagian diklik dan tiap halaman dibuka, per hari, ke spreadsheet `Management_SPI Jakarta 2026`. Hanya hitungan yang dikirim: path halaman, nama bagian, nama tombol, dan angka. Tidak ada cookie, nama, alamat IP, atau isi formulir. Pengunjung yang mengaktifkan Do Not Track atau Global Privacy Control tidak dihitung, begitu juga bot mesin pencari. Halaman `/admin`, `/discover/report`, dan `/holiday/success` tidak dihitung.
+
+File: `apps-script/click-tracker.gs`
+
+1. Di [script.google.com](https://script.google.com) buat **New project**, beri nama `SPI Click Tracker`.
+2. Hapus isi `Code.gs`, tempel seluruh isi `click-tracker.gs`, simpan.
+3. Pilih fungsi `setupClickTracker`, klik **Run**, setujui izin spreadsheet.
+4. **Deploy > New deployment > Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. Salin alamat `/exec`.
+5. Alamat itu dipasang di `src/constants/config.ts` (`CLICK_TRACKER_URL`) atau lewat `VITE_CLICK_TRACKER_URL`. Tanpa alamat, tidak ada yang dihitung. Saat `npm run dev` pun tidak mengirim kecuali `VITE_CLICK_TRACKER_DEV=true`.
+
+## Cara membaca hasil
+
+- **Click Tracker**: ubah tanggal di sel `B2` (isi awal hari ini). Tampil total klik, kunjungan halaman, daftar paling sering diklik (bagian + tombol), klik dan kunjungan per halaman, serta total harian 60 hari terakhir.
+- **Click Pivot**: satu baris per tanggal, **satu kolom per bagian > tombol**. Kolom baru muncul sendiri saat ada tombol baru yang diklik.
+- **Click Log**: data mentah, satu baris per hari + halaman + bagian + tombol. Jangan diedit.
+
+## Menamai tombol
+
+Tombol diberi nama otomatis dari teks atau `aria-label`-nya, dan bagian dari judul section-nya. Untuk nama yang tetap walau bahasa situs diganti, tambahkan atribut:
+
+```tsx
+<button data-track="Coba Kelas Gratis" data-track-section="Menu">...</button>
+```
+
+`data-no-track` pada sebuah elemen membuat klik di dalamnya tidak dihitung.
+
+## Batas
+
+Apps Script gratis membatasi jumlah eksekusi per hari. Browser mengirim hitungan sekaligus (tiap 20 detik atau saat halaman ditutup), jadi satu kunjungan biasanya satu kiriman. Script menolak lebih dari 300 kiriman per menit.
+

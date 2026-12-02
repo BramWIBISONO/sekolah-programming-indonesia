@@ -12,6 +12,8 @@ import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
 import { SEO_PAGES, NOINDEX_PREFIXES, CANONICAL_OVERRIDES } from './constants/seo';
+import { startClickTracking, trackPageView } from './features/analytics/clickTracker';
+import { SPI_CONFIG } from './constants/config';
 import { getArticle } from './data/spiArticles';
 import { applyPageSeo } from './utils/seo';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
@@ -122,6 +124,14 @@ function AppContent() {
   const [isTrialModalOpen, setIsTrialModalOpen] = useState<boolean>(false);
   const [isRegistrationMode, setIsRegistrationMode] = useState<boolean>(false);
   const { t } = useLanguage();
+
+  // Counts clicks and page visits per day (counts only, nothing personal). See src/features/analytics/clickTracker.ts.
+  useEffect(() => {
+    startClickTracking(SPI_CONFIG.CLICK_TRACKER_URL, import.meta.env.VITE_CLICK_TRACKER_DEV === 'true');
+  }, []);
+  useEffect(() => {
+    trackPageView(currentPath);
+  }, [currentPath]);
 
   // Search snippet, share tags and canonical URL for the current page, in the visitor's language.
   // Runs after the page's own effects, so a page's own tab title is replaced by the search title listed in SEO_PAGES.

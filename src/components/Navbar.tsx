@@ -549,6 +549,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
+              data-track="Coba Kelas Gratis"
               onClick={onOpenTrial}
               className="h-10 px-4 rounded-xl bg-[#1870FF] hover:bg-[#1059D4] text-white text-[13px] font-bold shadow-sm whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
             >
@@ -560,6 +561,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className={`flex ${HIDE_DESKTOP} items-center gap-2`}>
             <button
               type="button"
+              data-track="Coba Kelas Gratis"
               onClick={() => {
                 onOpenTrial();
                 setMobileMenuOpen(false);

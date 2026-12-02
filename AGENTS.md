@@ -95,6 +95,10 @@ Aturan tampilan lengkap ada di **`DESIGN-GUIDE-FOR-CODEX.md`** (wajib dibaca unt
 
 ---
 
+## 4b. Tombol baru dan pelacakan klik
+
+Situs menghitung klik per tombol (hanya angka, lihat `apps-script/README.md`). Tombol penting baru diberi nama tetap: `data-track="Nama tombol"`, dan blok baru diberi `data-track-section="Nama bagian"`. Jangan mengirim teks isian formulir atau data pribadi ke pelacak, dan jangan menambah pelacak lain (Google Analytics, pixel) tanpa bertanya.
+
 ## 5. Sebelum bilang "selesai"
 
 1. `npm run lint`, `npm run check:i18n`, `npm run build` harus lulus. Jika menyentuh formulir/backend: `npm run test:growth` juga.

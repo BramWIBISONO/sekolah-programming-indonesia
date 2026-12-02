@@ -98,7 +98,7 @@ export const HolidayPage: React.FC<Props> = ({ initialProgram, onNavigate }) => 
   return (
     <div className="bg-white text-[#101828]">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#F4F8FF] pb-14 pt-28 sm:pb-20 sm:pt-32">
+      <section data-track-section="Hero" className="relative isolate overflow-hidden bg-[#F4F8FF] pb-14 pt-28 sm:pb-20 sm:pt-32">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]"

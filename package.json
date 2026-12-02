@@ -21,6 +21,7 @@
     "resources:generate": "node scripts/generate-resources.mjs",
     "test:growth": "node scripts/test-growth.mjs",
     "test:holiday": "node scripts/test-holiday.mjs",
+    "test:clicks": "node scripts/test-click-tracker.mjs",
     "holiday:qr": "node scripts/generate-holiday-qr.mjs"
   },
   "dependencies": {

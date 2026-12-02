@@ -148,6 +148,8 @@ export const WhatsAppButton: React.FC = () => {
             <div className="p-4 pt-3 bg-white">
               <button
                 ref={startRef}
+                data-track="Mulai chat WhatsApp"
+                data-track-section="Tombol melayang"
                 type="button"
                 onClick={startChat}
                 className="group w-full h-12 rounded-xl bg-[#25D366] hover:bg-[#1EBE57] text-white font-bold flex items-center justify-center gap-2 shadow-[0_12px_24px_-12px_rgba(18,161,80,0.9)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150] focus-visible:ring-offset-2"
@@ -162,6 +164,8 @@ export const WhatsAppButton: React.FC = () => {
 
       <button
         ref={fabRef}
+        data-track="Tombol WhatsApp melayang"
+        data-track-section="Tombol melayang"
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}

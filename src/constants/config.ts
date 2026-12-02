@@ -52,6 +52,12 @@ export const SPI_CONFIG = {
     import.meta.env.VITE_HOLIDAY_API_URL ||
     'https://script.google.com/macros/s/AKfycbzeYUnHbgLuKvOojsW1GNl1qy2O7KkKb5w_Yo2rVDSNCE_9YfjQp7BS4ieUniGsCnBE/exec',
 
+  /**
+   * Click and visit counter: the address of its own Apps Script web app (apps-script/click-tracker.gs).
+   * Only counts are sent (see src/features/analytics/clickTracker.ts). Empty means nothing is counted.
+   */
+  CLICK_TRACKER_URL: import.meta.env.VITE_CLICK_TRACKER_URL || '',
+
   /** Google Sheets Web App URL for registration form submissions */
   GOOGLE_SHEETS_SCRIPT_URL: import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://script.google.com/macros/s/AKfycbyfDSJhH_8VSA6txBcLdvm5LayzGxckaKwM-01fLpFpukbEcOYpQY3afB0gm7OMKhQ/exec',
 } as const;
