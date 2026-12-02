@@ -7,6 +7,16 @@ import type { TriText } from './sections';
 export const seoTranslations: Record<string, TriText> = {
   'seo.bulletin.title': { id: 'Buletin SPI Indonesia', en: 'SPI Indonesia Bulletin', zh: 'SPI 印度尼西亚简报' },
   'seo.bulletin.desc': { id: 'Bacaan SPI tentang pendidikan teknologi, cara berpikir, dan pendampingan belajar anak.', en: 'SPI articles on technology education, thinking, and supporting children’s learning.', zh: 'SPI 关于科技教育、思维和支持儿童学习的文章。' },
+  'seo.privacy.title': {
+    id: 'Kebijakan Privasi | Sekolah Programming Indonesia',
+    en: 'Privacy Policy | Sekolah Programming Indonesia',
+    zh: '隐私政策 | Sekolah Programming Indonesia',
+  },
+  'seo.privacy.desc': {
+    id: 'Cara SPI mengumpulkan, menggunakan, menyimpan, dan melindungi data pengguna website serta peserta program.',
+    en: 'How SPI collects, uses, stores and protects website user and program participant data.',
+    zh: '了解 SPI 如何收集、使用、存储和保护网站用户及课程参与者的数据。',
+  },
   'seo.home.title': {
     id: 'Sekolah Programming Indonesia (SPI) | Bukan Sekadar Belajar Coding',
     en: 'Sekolah Programming Indonesia (SPI) | More Than Learning to Code',

@@ -12,6 +12,7 @@ export const SEO_PAGES: Record<string, { title: string; desc: string }> = {
   '/discover': { title: 'seo.discover.title', desc: 'seo.discover.desc' },
   '/discover/report': { title: 'seo.discover_report.title', desc: 'seo.discover_report.desc' },
   '/about': { title: 'seo.about.title', desc: 'seo.about.desc' },
+  '/privacy-policy': { title: 'seo.privacy.title', desc: 'seo.privacy.desc' },
   '/gerakan-ai-literacy': { title: 'seo.ai_literacy.title', desc: 'seo.ai_literacy.desc' },
   '/career': { title: 'seo.career.title', desc: 'seo.career.desc' },
   '/projects': { title: 'seo.projects.title', desc: 'seo.projects.desc' },

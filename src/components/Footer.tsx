@@ -220,6 +220,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTrial }) => {
                   {t('footer.help')}
                 </a>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/privacy-policy')}
+                  data-track="Footer - Kebijakan Privasi"
+                  className="min-h-11 cursor-pointer text-left transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
+                >
+                  {t('footer.privacy')}
+                </button>
+              </li>
             </ul>
           </div>
 

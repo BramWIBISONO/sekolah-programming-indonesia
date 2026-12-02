@@ -81,6 +81,7 @@ const ResourcesCtaBand = lazy(() => import('./features/resources/ResourcesCtaBan
 const FreeResourcesPage = lazy(() => import('./features/resources/FreeResourcesPage').then(({ FreeResourcesPage }) => ({ default: FreeResourcesPage })));
 const PartnerPage = lazy(() => import('./features/partner/PartnerPage').then(({ PartnerPage }) => ({ default: PartnerPage })));
 const DiscoveryReportPage = lazy(() => import('./components/pages/DiscoveryReportPage').then(({ DiscoveryReportPage }) => ({ default: DiscoveryReportPage })));
+const PrivacyPolicyPage = lazy(() => import('./components/pages/PrivacyPolicyPage').then(({ PrivacyPolicyPage }) => ({ default: PrivacyPolicyPage })));
 
 // Modals are requested only after a visitor opens one.
 const FreeTrialModal = lazy(() => import('./components/modals/FreeTrialModal').then(({ FreeTrialModal }) => ({ default: FreeTrialModal })));
@@ -101,7 +102,7 @@ const pathFromUrl = () => {
 };
 
 /** Pages where the opening pop-up stays away: registration forms, the free guides, the games and the admin area. */
-const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar', '/holiday'];
+const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/privacy-policy', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar', '/holiday'];
 
 function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(pathFromUrl);
@@ -362,6 +363,8 @@ function AppContent() {
           <CareerPage onBack={() => handleNavigate('/')} />
         )}
 
+        {currentPath === '/privacy-policy' && <PrivacyPolicyPage />}
+
         {GROWTH_ENABLED && currentPath === RESOURCES_PATH && (
           <FreeResourcesPage onNavigate={handleNavigate} />
         )}
@@ -530,7 +533,6 @@ export default function App() {
     </ThemeProvider>
   );
 }
-
 
 
 
