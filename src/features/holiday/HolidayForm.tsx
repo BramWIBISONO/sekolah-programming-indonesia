@@ -137,7 +137,30 @@ interface Props {
   onNavigate: (path: string) => void;
 }
 
-export const HolidayForm: React.FC<Props> = ({ program, onProgramChange, onNavigate }) => {
+export const HolidayForm: React.FC<Props> = (props) => {
+  // Without the address of the registration script nothing could be saved, so no form is shown.
+  if (!SPI_CONFIG.HOLIDAY_API_URL) {
+    return (
+      <div className="text-center">
+        <p className="rounded-xl bg-[#FFF8E1] px-4 py-3 text-sm leading-relaxed text-[#6B4E00]">
+          Pendaftaran online lewat situs ini belum dibuka. Hubungi tim SPI lewat WhatsApp untuk mendaftar.
+        </p>
+        <a
+          href={buildHolidayWhatsAppUrl('general_inquiry')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${primaryButtonClass} mt-5`}
+          onClick={() => track('holiday_whatsapp_clicked', { cta_location: 'form_unavailable', message_template_id: 'general_inquiry' })}
+        >
+          <MessageCircle className="size-4" aria-hidden="true" /> Daftar lewat WhatsApp
+        </a>
+      </div>
+    );
+  }
+  return <HolidayFormSteps {...props} />;
+};
+
+const HolidayFormSteps: React.FC<Props> = ({ program, onProgramChange, onNavigate }) => {
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});

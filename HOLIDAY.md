@@ -16,12 +16,12 @@ Parameter `utm_*` dibaca saat halaman dibuka, disimpan di sessionStorage (hanya 
 ## Arsitektur
 
 ```
-Browser (React)  --POST text/plain-->  Apps Script web app  -->  Google Sheet "Holiday Registrations 2026"
+Browser (React)  --POST text/plain-->  Apps Script web app (khusus Holiday)  -->  Google Sheet "Holiday Registrations 2026"
                                           |                       (+ email konfirmasi via MailApp)
                                           +-- validasi ulang, ID, duplikat, kunci skrip
 ```
 
-Situs live di Vercel adalah statis tanpa server. Karena itu penyimpanan memakai Google Apps Script yang sudah dipakai Hour of Code (alamat yang sama, `action: "holiday_register"`). Tidak ada kunci Google di browser maupun di repo.
+Situs live di Vercel adalah statis tanpa server. Karena itu penyimpanan memakai Google Apps Script. Holiday adalah acara lain, jadi punya Apps Script **sendiri** dengan alamat sendiri (`VITE_HOLIDAY_API_URL`), terpisah dari Hour of Code yang tidak diubah. Tanpa alamat itu formulir tidak ditampilkan dan pengunjung diarahkan ke WhatsApp. Tidak ada kunci Google di browser maupun di repo.
 
 Jalur yang disebut dalam brief (Google Sheets API dengan service account, `/api/holiday/register`) tidak dipakai karena memerlukan server dan kunci rahasia yang belum tersedia. Jika nanti ada server, `HolidayForm.tsx` cukup mengganti alamat tujuan.
 
@@ -89,7 +89,7 @@ Gambar email (`email-header.png`, `python-email-banner.png`, `ai-email-banner.pn
 
 Uji browser (Playwright, endpoint ditiru): tiga rute di 390 dan 1280 px tanpa scroll horizontal; rute program memilih program; validasi per langkah; klik ganda mengirim satu kali; halaman sukses tanpa data pribadi di alamat atau penyimpanan browser; muat ulang halaman sukses tidak menampilkan data dan tidak mendaftar ulang.
 
-Belum diuji: pengiriman ke Google yang sebenarnya dari versi script terbaru (menunggu script dipasang), dan tautan WhatsApp di Android, iOS, serta email di Gmail dan Outlook.
+Belum diuji: pengiriman ke Google yang sebenarnya (menunggu script Holiday dipasang dan alamatnya diisi), dan tautan WhatsApp di Android, iOS, serta email di Gmail dan Outlook.
 
 ## Keputusan yang masih menunggu manajemen
 
@@ -109,4 +109,4 @@ Belum diuji: pengiriman ke Google yang sebenarnya dari versi script terbaru (men
 
 ## Rollback
 
-Halaman ada di branch `holiday-program-2026`. Untuk membatalkan: jangan gabungkan branch, atau `git revert` commit penggabungnya. Script lama tetap berfungsi tanpa file `holiday-registration.gs`, kecuali baris router di `doPost` (aman: hanya aktif jika ada `holiday_register`).
+Halaman ada di branch `holiday-program-2026`. Untuk membatalkan: jangan gabungkan branch, atau `git revert` commit penggabungnya. Script Hour of Code tidak berubah sama sekali, jadi tidak ada yang perlu dikembalikan di sana.

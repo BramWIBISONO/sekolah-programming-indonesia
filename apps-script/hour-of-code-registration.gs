@@ -103,8 +103,6 @@ function doPost(e) {
   } catch (err) {
     return reply_({ ok: false, code: 'VALIDATION_ERROR', message: 'Permintaan tidak valid.' });
   }
-  // SPI Holiday Program 2026 registrations are handled in holiday-registration.gs (same project, same web app address).
-  if (body && body.action === 'holiday_register') return holidayRegister_(body);
   if (!body || body.action !== 'register') {
     return reply_({ ok: false, code: 'VALIDATION_ERROR', message: 'Permintaan tidak valid.' });
   }

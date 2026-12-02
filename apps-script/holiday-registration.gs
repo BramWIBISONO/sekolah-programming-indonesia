@@ -1,9 +1,8 @@
 /**
- * SPI Holiday Program 2026: registration handler.
+ * SPI Holiday Program 2026: registration web app.
  *
- * This file goes in the SAME Apps Script project as hour-of-code-registration.gs. That file's doPost sends every
- * request with action "holiday_register" to holidayRegister_ below, so the web app address does not change.
- * Steps are in apps-script/README.md.
+ * This is its own Apps Script project with its own web app address. It is separate from the Hour of Code script,
+ * which is not touched. Steps are in apps-script/README.md.
  *
  * What it guarantees (the website checks the same rules, but this file decides):
  * - Every field is validated again; unknown fields (for example payment_status or amount_due) are refused.
@@ -323,7 +322,30 @@ function holCheckRate_() {
   return count <= HOL_MAX_PER_MINUTE;
 }
 
-/* ------------------------------------------------------------------ entry point */
+/* ------------------------------------------------------------------ web app entry points */
+
+function doPost(e) {
+  let body;
+  try {
+    body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  } catch (err) {
+    return holFail_('VALIDATION_ERROR', 'Permintaan tidak valid.');
+  }
+  if (!body || body.action !== 'holiday_register') return holFail_('VALIDATION_ERROR', 'Permintaan tidak valid.');
+  return holidayRegister_(body);
+}
+
+/** Lets you open the web app address in a browser to check that it is deployed. It returns no data. */
+function doGet() {
+  return holReply_({ ok: true, service: 'spi-holiday-registration' });
+}
+
+/** Run once from the Apps Script editor after pasting the script. Creates the worksheet with headers if it is missing. */
+function setupHolidaySheet() {
+  holSheet_();
+}
+
+/* ------------------------------------------------------------------ registration */
 
 function holidayRegister_(body) {
   // Anything that is not on the list of public fields is refused. This blocks attempts to send payment or status values.

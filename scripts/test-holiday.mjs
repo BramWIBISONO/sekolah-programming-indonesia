@@ -105,7 +105,7 @@ const makeEnv = (options = {}) => {
       },
     },
   });
-  for (const file of ['hour-of-code-registration.gs', 'holiday-registration.gs']) {
+  for (const file of options.files || ['holiday-registration.gs']) {
     vm.runInContext(fs.readFileSync(path.join(root, 'apps-script', file), 'utf8'), context, { filename: file });
   }
   const call = (payload) => {
@@ -341,11 +341,18 @@ const base = (extra = {}) => ({
 }
 
 {
-  // The existing Hour of Code registration keeps working through the shared entry point.
-  const env = makeEnv();
+  // Hour of Code is a separate script and is untouched: it works on its own and ignores Holiday requests.
+  const env = makeEnv({ files: ['hour-of-code-registration.gs'] });
   const hoc = env.call({ action: 'register', fullName: 'Uji HoC', childEmail: 'hoc.uji@example.com', grade: 'Kelas 5 SD', parentEmail: 'ortu.hoc@example.com', parentPhone: '081200000009', submissionId: 'hoc-submission-001' });
   check('Hour of Code registration still works', hoc.ok === true && /^SPI-HOC-/.test(hoc.registration_id), JSON.stringify(hoc));
   check('Hour of Code data never lands in the Holiday worksheet', !env.regSheet());
+  const crossed = env.call(base());
+  check('the Hour of Code script refuses Holiday requests and stores nothing', crossed.ok === false && !env.regSheet());
+  const holiday = makeEnv();
+  const wrongAction = holiday.call({ action: 'register', fullName: 'Uji', childEmail: 'a@b.co' });
+  check('the Holiday script refuses Hour of Code requests', wrongAction.ok === false && holiday.regRows().length === 0);
+  const ping = vm.runInContext('doGet', holiday.context)();
+  check('the Holiday web app answers a plain visit without any data', JSON.parse(ping.text).service === 'spi-holiday-registration');
 }
 
 /* ------------------------------------------------------------------ content and WhatsApp */

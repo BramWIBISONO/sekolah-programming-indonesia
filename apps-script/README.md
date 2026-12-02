@@ -100,18 +100,19 @@ Jika script diubah, buat versi deployment baru. Selama `VITE_HOC_API_URL` belum 
 
 ---
 
-# SPI Holiday Program 2026: pasang di Apps Script yang sama
+# SPI Holiday Program 2026: Apps Script tersendiri
 
-Pendaftaran `/holiday` memakai web app yang **sudah terpasang** untuk Hour of Code (alamat `/exec` tidak berubah). Yang perlu dilakukan:
+Holiday Program adalah acara lain, jadi memakai Apps Script **terpisah** dari Hour of Code. Script Hour of Code tidak diubah.
 
-1. Buka proyek Apps Script yang sudah ada (spreadsheet `Management_SPI Jakarta 2026` > Extensions > Apps Script).
-2. Ganti isi `hour-of-code-registration.gs` dengan versi terbaru dari repo. Perubahannya hanya satu baris: permintaan `holiday_register` diteruskan ke file baru.
-3. Tambah file baru (ikon +, **Script**), beri nama `holiday-registration`, lalu tempel seluruh isi `holiday-registration.gs`. Simpan.
-4. **Deploy > Manage deployments**, klik pensil pada penerapan yang ada, pilih **Version: New version**, lalu **Deploy**. Alamat `/exec` tetap sama. Pastikan *Who has access* tetap **Anyone**.
-5. Pertama kali, Google meminta izin baru (mengirim email). Setujui. Izin ini dipakai untuk email konfirmasi ke orang tua.
-6. Uji: buka alamat `/exec` di browser. Harus muncul `{"ok":true,...}`.
+File: `apps-script/holiday-registration.gs`
 
-Worksheet `Holiday Registrations 2026`, `Holiday Program Settings`, dan `Holiday Dashboard` sudah dibuat di spreadsheet. Script hanya menambah baris di `Holiday Registrations 2026`.
+1. Buka spreadsheet `Management_SPI Jakarta 2026` (ID `1pyBPRTmw4immfzyOyHCdEYcOE4OPmP9LiOGKmHsefac`) > **Extensions > Apps Script**. Itu proyek yang sudah ada untuk Hour of Code. Buat proyek baru: di halaman [script.google.com](https://script.google.com), klik **New project**, beri nama `SPI Holiday Registration`.
+2. Hapus isi `Code.gs`, tempel seluruh isi `holiday-registration.gs`, simpan.
+3. Pilih fungsi `setupHolidaySheet`, klik **Run**, dan setujui izin (akses spreadsheet dan kirim email). Fungsi ini hanya memastikan worksheet `Holiday Registrations 2026` ada.
+4. **Deploy > New deployment > Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. Salin alamat berakhiran `/exec`.
+5. Isi alamat itu ke `VITE_HOLIDAY_API_URL` (di `.env.local` untuk `npm run dev`, dan di Vercel untuk situs live), lalu build ulang.
+6. Uji: buka alamat `/exec` di browser. Harus muncul `{"ok":true,"service":"spi-holiday-registration"}`.
 
-Email konfirmasi dikirim dari akun Google pemilik script. Batas Gmail biasa sekitar 100 email per hari. Jika email gagal, pendaftaran tetap tersimpan dan halaman sukses mengatakannya.
+Worksheet `Holiday Registrations 2026`, `Holiday Program Settings`, dan `Holiday Dashboard` sudah ada di spreadsheet. Script hanya menambah baris di `Holiday Registrations 2026`.
 
+Email konfirmasi dikirim dari akun Google pemilik script (batas Gmail biasa sekitar 100 email per hari). Jika email gagal, pendaftaran tetap tersimpan dan halaman sukses mengatakannya. Setiap perubahan script perlu **versi penerapan baru**.
