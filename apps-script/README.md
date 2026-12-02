@@ -98,3 +98,20 @@ Script hanya menambah baris di worksheet itu. Worksheet lain (termasuk `DB Murid
 
 Jika script diubah, buat versi deployment baru. Selama `VITE_HOC_API_URL` belum diisi, halaman hanya menawarkan pendaftaran lewat WhatsApp (di live), atau menyimpan ke `data/hour_of_code_2026.csv` (saat `npm run dev`).
 
+---
+
+# SPI Holiday Program 2026: pasang di Apps Script yang sama
+
+Pendaftaran `/holiday` memakai web app yang **sudah terpasang** untuk Hour of Code (alamat `/exec` tidak berubah). Yang perlu dilakukan:
+
+1. Buka proyek Apps Script yang sudah ada (spreadsheet `Management_SPI Jakarta 2026` > Extensions > Apps Script).
+2. Ganti isi `hour-of-code-registration.gs` dengan versi terbaru dari repo. Perubahannya hanya satu baris: permintaan `holiday_register` diteruskan ke file baru.
+3. Tambah file baru (ikon +, **Script**), beri nama `holiday-registration`, lalu tempel seluruh isi `holiday-registration.gs`. Simpan.
+4. **Deploy > Manage deployments**, klik pensil pada penerapan yang ada, pilih **Version: New version**, lalu **Deploy**. Alamat `/exec` tetap sama. Pastikan *Who has access* tetap **Anyone**.
+5. Pertama kali, Google meminta izin baru (mengirim email). Setujui. Izin ini dipakai untuk email konfirmasi ke orang tua.
+6. Uji: buka alamat `/exec` di browser. Harus muncul `{"ok":true,...}`.
+
+Worksheet `Holiday Registrations 2026`, `Holiday Program Settings`, dan `Holiday Dashboard` sudah dibuat di spreadsheet. Script hanya menambah baris di `Holiday Registrations 2026`.
+
+Email konfirmasi dikirim dari akun Google pemilik script. Batas Gmail biasa sekitar 100 email per hari. Jika email gagal, pendaftaran tetap tersimpan dan halaman sukses mengatakannya.
+

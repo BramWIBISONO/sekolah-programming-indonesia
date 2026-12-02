@@ -43,6 +43,15 @@ export const SPI_CONFIG = {
    */
   HOC_API_URL: import.meta.env.VITE_HOC_API_URL || 'https://script.google.com/macros/s/AKfycbzBJlywx9wMNHIydu46yiG5Co3UWetgaq2bhO14kjgGde7pquLL6ZHzvBGLOC5-8RD6/exec',
 
+  /**
+   * SPI Holiday Program 2026 registration. The same Apps Script web app handles it (action "holiday_register",
+   * apps-script/holiday-registration.gs), so there is nothing extra to deploy. VITE_HOLIDAY_API_URL overrides it.
+   */
+  HOLIDAY_API_URL:
+    import.meta.env.VITE_HOLIDAY_API_URL ||
+    import.meta.env.VITE_HOC_API_URL ||
+    'https://script.google.com/macros/s/AKfycbzBJlywx9wMNHIydu46yiG5Co3UWetgaq2bhO14kjgGde7pquLL6ZHzvBGLOC5-8RD6/exec',
+
   /** Google Sheets Web App URL for registration form submissions */
   GOOGLE_SHEETS_SCRIPT_URL: import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://script.google.com/macros/s/AKfycbyfDSJhH_8VSA6txBcLdvm5LayzGxckaKwM-01fLpFpukbEcOYpQY3afB0gm7OMKhQ/exec',
 } as const;

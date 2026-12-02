@@ -24,6 +24,9 @@ export const SEO_PAGES: Record<string, { title: string; desc: string }> = {
   '/achievement': { title: 'seo.achievement.title', desc: 'seo.achievement.desc' },
   '/acara': { title: 'seo.events.title', desc: 'seo.events.desc' },
   '/acara/hour-of-code-2026/daftar': { title: 'seo.hoc.title', desc: 'seo.hoc.desc' },
+  '/holiday': { title: 'seo.holiday.title', desc: 'seo.holiday.desc' },
+  '/holiday/python': { title: 'seo.holiday.title', desc: 'seo.holiday.desc' },
+  '/holiday/ai': { title: 'seo.holiday.title', desc: 'seo.holiday.desc' },
   '/acara/workshop-series-2026/daftar': { title: 'seo.acara_daftar.title', desc: 'seo.acara_daftar.desc' },
   '/ai-literacy/daftar': { title: 'seo.ai_literacy_daftar.title', desc: 'seo.ai_literacy_daftar.desc' },
   '/galeri': { title: 'seo.gallery.title', desc: 'seo.gallery.desc' },
@@ -32,4 +35,10 @@ export const SEO_PAGES: Record<string, { title: string; desc: string }> = {
 };
 
 /** Pages kept out of search results: registration forms, a visitor's personal report and the admin area. */
-export const NOINDEX_PREFIXES = ['/ai-literacy/daftar', '/acara/hour-of-code-2026/daftar', '/acara/workshop-series-2026/daftar', '/discover/report', '/admin'];
+export const NOINDEX_PREFIXES = ['/holiday/success', '/ai-literacy/daftar', '/acara/hour-of-code-2026/daftar', '/acara/workshop-series-2026/daftar', '/discover/report', '/admin'];
+
+/** Pages whose address carries tracking or program variants but whose canonical page is another one (avoids duplicate content). */
+export const CANONICAL_OVERRIDES: Record<string, string> = {
+  '/holiday/python': '/holiday',
+  '/holiday/ai': '/holiday',
+};

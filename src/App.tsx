@@ -11,7 +11,7 @@ import { CORPORATE_OVERVIEW_PATH, corporateTrackByPath, isCorporatePath } from '
 import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
-import { SEO_PAGES, NOINDEX_PREFIXES } from './constants/seo';
+import { SEO_PAGES, NOINDEX_PREFIXES, CANONICAL_OVERRIDES } from './constants/seo';
 import { getArticle } from './data/spiArticles';
 import { applyPageSeo } from './utils/seo';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
@@ -69,6 +69,8 @@ const AchievementPage = lazy(() => import('./components/pages/AchievementPage').
 const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
 const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
 const WorkshopRegisterPage = lazy(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
+const HolidayPage = lazy(() => import('./features/holiday/HolidayPage').then(({ HolidayPage }) => ({ default: HolidayPage })));
+const HolidaySuccessPage = lazy(() => import('./features/holiday/HolidaySuccessPage').then(({ HolidaySuccessPage }) => ({ default: HolidaySuccessPage })));
 const HourOfCodeRegisterPage = lazy(() => import('./components/pages/HourOfCodeRegisterPage').then(({ HourOfCodeRegisterPage }) => ({ default: HourOfCodeRegisterPage })));
 const AILiteracyRegisterPage = lazy(() => import('./components/pages/AILiteracyRegisterPage').then(({ AILiteracyRegisterPage }) => ({ default: AILiteracyRegisterPage })));
 const CsrPage = lazy(() => import('./components/pages/CsrPage').then(({ CsrPage }) => ({ default: CsrPage })));
@@ -92,11 +94,12 @@ const BASE_PATH = import.meta.env.BASE_URL.slice(0, -1);
 const pathFromUrl = () => {
   const { pathname } = window.location;
   const rel = BASE_PATH && pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : pathname;
-  return rel === '' ? '/' : rel;
+  // A trailing slash (/holiday/) is the same page as /holiday.
+  return rel === '' ? '/' : rel.length > 1 ? rel.replace(/\/+$/, '') || '/' : rel;
 };
 
 /** Pages where the opening pop-up stays away: registration forms, the free guides, the games and the admin area. */
-const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar'];
+const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar', '/holiday'];
 
 function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(pathFromUrl);
@@ -130,6 +133,7 @@ function AppContent() {
       title: article ? `${article.title} | Sekolah Programming Indonesia` : page ? t(page.title) : t('seo.home.title'),
       description: article ? article.excerpt : page ? t(page.desc) : t('seo.home.desc'),
       noindex: NOINDEX_PREFIXES.some((prefix) => currentPath === prefix || currentPath.startsWith(prefix + '/')),
+      canonicalPath: CANONICAL_OVERRIDES[currentPath],
     });
   }, [currentPath, t]);
   const [selectedTrialTrack, setSelectedTrialTrack] = useState<string>('SPI Core');
@@ -397,6 +401,17 @@ function AppContent() {
 
         {currentPath === '/ai-literacy/daftar' && (
           <AILiteracyRegisterPage onNavigate={handleNavigate} />
+        )}
+
+        {(currentPath === '/holiday' || currentPath === '/holiday/python' || currentPath === '/holiday/ai') && (
+          <HolidayPage
+            initialProgram={currentPath === '/holiday/python' ? 'PYTHON' : currentPath === '/holiday/ai' ? 'AI' : undefined}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPath === '/holiday/success' && (
+          <HolidaySuccessPage onNavigate={handleNavigate} />
         )}
 
         {currentPath === '/acara/hour-of-code-2026/daftar' && (

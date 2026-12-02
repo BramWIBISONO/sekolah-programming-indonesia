@@ -50,6 +50,17 @@ export const seoTranslations: Record<string, TriText> = {
     zh: '报名第六届国际编程比赛 Hour of Code 2026，2026 年 12 月 1 日至 15 日，面向中小学生免费。',
   },
 
+  'seo.holiday.title': {
+    id: 'SPI Holiday Program 2026 | Python & AI Bootcamp',
+    en: 'SPI Holiday Program 2026 | Python & AI Bootcamp',
+    zh: 'SPI Holiday Program 2026 | Python 与 AI 训练营',
+  },
+  'seo.holiday.desc': {
+    id: 'Isi liburan dengan belajar Python dan Artificial Intelligence bersama Sekolah Programming Indonesia pada 21–23 Desember 2026.',
+    en: 'Spend the holiday learning Python and Artificial Intelligence with Sekolah Programming Indonesia on 21–23 December 2026.',
+    zh: '2026 年 12 月 21–23 日，与 Sekolah Programming Indonesia 一起在假期学习 Python 与人工智能。',
+  },
+
   'seo.core.title': {
     id: 'SPI Core: Kelas Coding & Programming untuk Anak | SPI',
     en: 'SPI Core: Coding & Programming Classes for Kids | SPI',

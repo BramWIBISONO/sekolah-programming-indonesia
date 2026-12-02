@@ -28,11 +28,13 @@ export interface PageSeo {
   /** Search description. Left out, the description stays as it was. */
   description?: string;
   noindex: boolean;
+  /** Canonical page when it differs from this path. */
+  canonicalPath?: string;
 }
 
 /** Sets the search snippet, share tags, canonical URL and robots directive for the page now on screen. */
-export const applyPageSeo = ({ path, title, description, noindex }: PageSeo) => {
-  const url = `${SITE_URL}${path}`;
+export const applyPageSeo = ({ path, title, description, noindex, canonicalPath }: PageSeo) => {
+  const url = `${SITE_URL}${canonicalPath || path}`;
   if (title) {
     document.title = title;
     setMeta('property', 'og:title', title);
