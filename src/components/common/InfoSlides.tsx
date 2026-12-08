@@ -57,16 +57,16 @@ export const ResourcesSlide: React.FC<{ onClose: () => void; onNavigate: (path: 
 /** The Free Trial poster, shown whole on a soft background so none of its text is cropped. */
 export const TrialPosterSlide: React.FC<{ onClose: () => void; onOpenTrial: () => void }> = ({ onClose, onOpenTrial }) => (
   <>
-    <div className="flex h-[218px] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F5F9FF] to-[#DCE8FF] px-6 pt-5 sm:h-[300px]">
+    <div className="flex h-[clamp(176px,33dvh,350px)] items-center justify-center overflow-hidden bg-gradient-to-b from-[#F5F9FF] to-[#DCE8FF] px-6 pt-4 sm:h-[300px] sm:pt-5">
       <img
         src={asset('assets/brand/prepare-tomorrows-innovators.webp')}
         alt="SPI Free Trial: Siapkan anak untuk masa depan. Promo, diskon 50% biaya pendaftaran, dan diskon pembayaran SPP."
-        className="h-full w-auto max-w-full rounded-t-2xl object-cover object-top shadow-[0_24px_40px_-18px_rgba(4,26,90,0.55)]"
+        className="h-full w-auto max-w-full rounded-t-2xl object-contain object-top shadow-[0_24px_40px_-18px_rgba(4,26,90,0.55)]"
         width={1092}
         height={1440}
       />
     </div>
-    <div className="space-y-4 px-6 pb-6 pt-5 sm:px-8">
+    <div className="space-y-3 px-5 pb-5 pt-4 sm:space-y-4 sm:px-8 sm:pb-6 sm:pt-5">
       <Eyebrow>Free Trial</Eyebrow>
       <div className="space-y-3">
         <h2 id="trial-popup-title" className={TITLE}>Coba kelas gratis di SPI</h2>
