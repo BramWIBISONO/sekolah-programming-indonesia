@@ -99,6 +99,14 @@ Aturan tampilan lengkap ada di **`DESIGN-GUIDE-FOR-CODEX.md`** (wajib dibaca unt
 
 Situs menghitung klik per tombol (hanya angka, lihat `apps-script/README.md`). Tombol penting baru diberi nama tetap: `data-track="Nama tombol"`, dan blok baru diberi `data-track-section="Nama bagian"`. Jangan mengirim teks isian formulir atau data pribadi ke pelacak, dan jangan menambah pelacak lain (Google Analytics, pixel) tanpa bertanya.
 
+## 4c. Ponsel (di bawah 768px)
+
+Di ponsel situs memakai bilah menu bawah (`Navbar.tsx`: Beranda, Program, Coba Gratis, Acara, Menu), header ringkas, dan bagian panjang di beranda dibungkus `PhoneCollapse` ("Lihat selengkapnya"). Aturannya:
+- Jangan menaruh tombol tetap di dasar layar. Jarak 4rem + `env(safe-area-inset-bottom)` dipakai bilah menu. Tombol melayang diangkat dengan `max-md:!bottom-[...]`.
+- Bagian beranda baru yang panjang (lebih dari sekitar 1000px di 390px) dibungkus `<PhoneCollapse collapsedHeight={...}>` di `App.tsx`. Di desktop tampil penuh seperti biasa.
+- Teks 9 sampai 11px otomatis menjadi 12px di ponsel (`index.css`). Jangan menulis teks isi di bawah 12px.
+- Uji di lebar 390 dan 375 px, bukan hanya 1280.
+
 ## 5. Sebelum bilang "selesai"
 
 1. `npm run lint`, `npm run check:i18n`, `npm run build` harus lulus. Jika menyentuh formulir/backend: `npm run test:growth` juga.
