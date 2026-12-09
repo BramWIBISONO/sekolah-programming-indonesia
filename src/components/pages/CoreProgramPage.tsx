@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'motion/react';
 import { ArrowRight, ChevronRight, BrainCircuit, Rocket, CheckCircle2, Cpu, Database, Network, BookOpen, Clock, Target, Users, Layout, Layers, Code2, Brain, AlertCircle, Sparkles, Lightbulb, Code, Wrench, Search, Star, BookOpenCheck, Microscope, MonitorSmartphone, GraduationCap, Building2, Play, Youtube, ExternalLink, Filter } from 'lucide-react';
 import { ASSETS } from '../../constants/assets';
 import { StudentProject } from '../../types';

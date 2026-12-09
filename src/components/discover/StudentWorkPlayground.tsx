@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Gamepad2, Play, ExternalLink, Code2, Sparkles, ShieldCheck } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 
 interface StudentScratchProject {
   id: string;

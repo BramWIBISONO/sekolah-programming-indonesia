@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Navigation, ExternalLink, Building } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 import { SPI_LOCATIONS, locationName, mapsSearchUrl } from '../../data/locations';
 
 const LOCATIONS = SPI_LOCATIONS.map((loc) => ({

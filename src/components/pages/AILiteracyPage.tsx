@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowRight, BarChart3, Check, FileText, Image as ImageIcon, Info, Music, MessageCircle, Video, Workflow, type LucideIcon } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { openSpiWhatsApp } from '../../utils/whatsapp';
 import { AILiteracyArt } from '../illustrations/AILiteracyArt';

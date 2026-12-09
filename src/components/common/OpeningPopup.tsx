@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { promoDaysLeft } from '../../utils/promo';
 import { PromoSlide } from './PromoPopup';
@@ -42,6 +42,7 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);
   const countRef = useRef(0);
+  const dir = useRef(1);
 
   useEffect(() => {
     let dismissed = false;
@@ -51,7 +52,9 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
       dismissed = false;
     }
     if (dismissed) return;
-    const id = window.setTimeout(() => setOpen(true), 1200);
+    // On a phone it waits longer, so a visitor who just arrived from a search or an ad can read the page first.
+    const delay = window.matchMedia('(max-width: 767px)').matches ? 8000 : 1200;
+    const id = window.setTimeout(() => setOpen(true), delay);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -66,6 +69,7 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
 
   // Keeps the step inside the slides that exist, without re-creating the handler on every render.
   const step = useCallback((delta: number) => {
+    dir.current = delta < 0 ? -1 : 1;
     setIndex((i) => Math.max(0, Math.min(countRef.current - 1, i + delta)));
   }, []);
 
@@ -192,27 +196,24 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            {/* slides sit side by side; the track slides to the current one. Long slides scroll on their own. */}
+            {/* Only the current slide is on screen, so the box is exactly as tall as that slide. Long slides scroll on their own. */}
             <div className="min-h-0 overflow-hidden">
-              <div
-                className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ transform: `translateX(-${current * 100}%)` }}
-              >
-                {slides.map((s, i) => (
-                  <div
-                    key={s.key}
-                    className="max-h-[calc(92vh-11rem)] w-full shrink-0 overflow-y-auto"
-                    aria-hidden={i !== current}
-                    inert={i !== current}
-                  >
-                    {s.render(close)}
-                  </div>
-                ))}
-              </div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={slides[current].key}
+                  className="max-h-[calc(92dvh-7.5rem)] w-full overflow-y-auto overscroll-contain sm:max-h-[calc(92dvh-10rem)]"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir.current * 28 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir.current * -28 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                >
+                  {slides[current].render(close)}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* footer stays visible under every slide: arrows, what comes next, and the way out */}
-            <div className="shrink-0 border-t border-slate-100 px-4 pb-4 pt-3 sm:px-6">
+            <div className="shrink-0 border-t border-slate-100 px-4 pb-3 pt-2.5 sm:px-6 sm:pb-4 sm:pt-3">
               {slides.length > 1 && (
                 <>
                   <div className="flex items-center gap-3">
@@ -227,13 +228,13 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
                     </button>
 
                     <div className="min-w-0 flex-1 text-center">
-                      <p className="text-[11px] font-black uppercase tracking-wider text-[#1870FF]">
+                      <p className="text-xs font-black uppercase tracking-wider text-[#1870FF]">
                         {t('popup.count').replace('{n}', String(current + 1)).replace('{total}', String(slides.length))}
                       </p>
                       <button
                         type="button"
                         onClick={() => step(isLast ? -1 : 1)}
-                        className="mt-0.5 max-w-full cursor-pointer truncate rounded text-sm font-bold text-[#041A5A] underline-offset-4 hover:text-[#1870FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                        className="mt-0.5 hidden max-w-full cursor-pointer truncate rounded text-sm font-bold sm:inline-block text-[#041A5A] underline-offset-4 hover:text-[#1870FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
                       >
                         {isLast
                           ? `${t('common.previous')}: ${slides[current - 1].label}`
@@ -253,29 +254,33 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
                     </button>
                   </div>
 
-                  <div className="mt-2.5 flex justify-center gap-1.5">
+                  <div className="mt-0.5 flex justify-center sm:mt-1">
                     {slides.map((s, i) => (
                       <button
                         key={s.key}
                         type="button"
-                        onClick={() => setIndex(i)}
+                        onClick={() => { dir.current = i < current ? -1 : 1; setIndex(i); }}
                         aria-label={s.label}
                         aria-current={i === current ? 'true' : undefined}
-                        className={`h-2 cursor-pointer rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
-                          i === current ? 'w-6 bg-[#1870FF]' : 'w-2 bg-[#C9DAF7] hover:bg-[#9DBEF7]'
-                        }`}
-                      />
+                        className="group flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                      >
+                        <span
+                          className={`block h-2 rounded-full transition-all ${
+                            i === current ? 'w-6 bg-[#1870FF]' : 'w-2 bg-[#C9DAF7] group-hover:bg-[#9DBEF7]'
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
-                  <p className="mt-1.5 text-center text-[11px] font-semibold text-slate-400">{t('popup.swipe')}</p>
+                  <p className="mt-1.5 hidden text-center text-[11px] font-semibold text-slate-400 sm:block">{t('popup.swipe')}</p>
                 </>
               )}
 
-              <div className="mt-2 text-center">
+              <div className="mt-1 text-center sm:mt-2">
                 <button
                   type="button"
                   onClick={close}
-                  className="cursor-pointer rounded text-sm font-bold text-slate-500 underline-offset-4 hover:text-[#1870FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                  className="min-h-11 cursor-pointer rounded px-3 text-sm font-bold text-slate-500 underline-offset-4 hover:text-[#1870FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
                 >
                   {t('ail.popup.later')}
                 </button>

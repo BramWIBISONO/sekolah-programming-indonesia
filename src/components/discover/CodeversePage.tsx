@@ -74,7 +74,7 @@ function DemoWindow() {
   return (
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[28px] bg-white/10 blur-xl" />
-      <div className="overflow-hidden rounded-2xl border border-white/25 bg-[#071448] shadow-[0_34px_60px_-28px_rgba(0,0,0,0.8)]">
+      <div className="overflow-hidden rounded-2xl border border-white/30 bg-[#0C46B8] shadow-[0_34px_60px_-28px_rgba(4,26,90,0.7)]">
         <div className="flex items-center gap-3 border-b border-white/10 bg-white/5 px-4 py-3" aria-hidden="true">
           <span className="text-sm font-black text-white">RoboRush</span>
           <span className="text-xs font-semibold text-blue-200">{featured[0]}</span>
@@ -101,7 +101,7 @@ function DemoWindow() {
   );
 }
 
-const HERO_BG = 'bg-gradient-to-br from-[#041A5A] to-[#1870FF]';
+const HERO_BG = 'bg-gradient-to-br from-[#1059D4] to-[#1870FF]';
 const DOTS = { backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)', backgroundSize: '22px 22px' };
 const ghost = 'inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-white/40 px-5 font-bold text-white transition-colors hover:bg-white hover:text-[#041A5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2A8C]';
 const solid = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-5 font-bold text-white shadow-[0_14px_28px_-14px_rgba(24,112,255,0.9)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2';

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { ASSETS } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { useLanguage } from '../../i18n';

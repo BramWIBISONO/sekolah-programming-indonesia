@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { STUDENT_PROJECTS } from '../../data/mockData';
 import { StudentProject } from '../../types';
@@ -73,7 +73,7 @@ export const StudentWorkShowcase: React.FC<StudentWorkShowcaseProps> = ({ onSele
         ) : (
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {projects.map((proj, idx) => {
-              const thumb = getYouTubeThumbnailUrl(proj.youtubeUrl, 'maxres') || getYouTubeThumbnailUrl(proj.youtubeUrl, 'hq') || '';
+              const thumb = getYouTubeThumbnailUrl(proj.youtubeUrl, 'hq') || '';
               // Clean, translated title (same as the homepage showcase) instead of the YouTube headline.
               const title = t(`projects.item.${proj.id}`);
               const student = proj.studentName || 'SPI';

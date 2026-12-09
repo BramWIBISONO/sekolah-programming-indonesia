@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 
 interface AnimatedGridPatternProps {
   className?: string;

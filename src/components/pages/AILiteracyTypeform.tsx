@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { AlertTriangle, ArrowRight, Check, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { AI_TOOL_NONE, FORM_SECTIONS, type FieldName, type FormField, type FormSection } from '../../data/aiLiteracyForm';
 import { validate, type FieldErrors, type RegistrationValues } from '../../utils/aiLiteracyRegistration';

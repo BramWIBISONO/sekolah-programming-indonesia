@@ -12,6 +12,7 @@ import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
 import { SEO_PAGES, NOINDEX_PREFIXES, CANONICAL_OVERRIDES } from './constants/seo';
+import { PhoneCollapse } from './components/common/PhoneCollapse';
 import { startClickTracking, trackPageView } from './features/analytics/clickTracker';
 import { SPI_CONFIG } from './constants/config';
 import { getArticle } from './data/spiArticles';
@@ -211,7 +212,8 @@ function AppContent() {
 
       {/* Main Content Area */}
       <main className="flex-grow">
-        <Suspense fallback={<div className="py-24 text-center text-sm font-medium text-slate-500" role="status">{t('common.loading')}</div>}>
+        {/* Full-screen height while a page's code arrives: otherwise the footer sits high on the screen and jumps down (layout shift). */}
+        <Suspense fallback={<div className="min-h-[100svh] py-24 text-center text-sm font-medium text-slate-500" role="status">{t('common.loading')}</div>}>
         {currentPath === '/' && (
           <>
             {/* 01. Hero: Positioning & Free Trial */}
@@ -226,15 +228,15 @@ function AppContent() {
                 <WhyCodingAISection />
             </LazyMount>
             <LazyMount>
-                <WhySPISection />
+                <PhoneCollapse collapsedHeight={720}><WhySPISection /></PhoneCollapse>
             </LazyMount>
 
             {/* 03. Think → Build → Innovate: Computational Thinking & Method Example */}
             <LazyMount>
-                <ComputationalThinkingSection />
+                <PhoneCollapse collapsedHeight={760}><ComputationalThinkingSection /></PhoneCollapse>
             </LazyMount>
             <LazyMount>
-                <LearningExperienceSection />
+                <PhoneCollapse collapsedHeight={640}><LearningExperienceSection /></PhoneCollapse>
             </LazyMount>
 
             {/* 04. Program SPI: 4 Core Offerings & Interactive Program Finder */}
@@ -242,16 +244,19 @@ function AppContent() {
                 <ProgramSection onSelectProgram={handleNavigate} onOpenTrial={handleOpenTrial} />
             </LazyMount>
             <LazyMount>
-                <CurriculumExplorerSection onNavigate={handleNavigate} />
+                <PhoneCollapse collapsedHeight={820}><CurriculumExplorerSection onNavigate={handleNavigate} /></PhoneCollapse>
             </LazyMount>
             <LazyMount>
                 <CodeverseTeaser onNavigate={handleNavigate} />
             </LazyMount>
 
             {/* 05. Learning Journey: From Curiosity to Creation Roadmap */}
-            <LazyMount>
+            {/* The same story as the "Dari Rasa Ingin Tahu" flow above, so phones skip it. */}
+            <div className="hidden md:block">
+              <LazyMount>
                 <GlobalCodingSection />
-            </LazyMount>
+              </LazyMount>
+            </div>
 
             {/* 06. Bukti Pembelajaran: Real Student Projects */}
             <LazyMount anchorId="student-projects-section">
@@ -301,7 +306,7 @@ function AppContent() {
                 <FindSPINearYouSection />
             </LazyMount>
             <LazyMount>
-                <PartnershipSection onNavigate={handleNavigate} />
+                <PhoneCollapse collapsedHeight={600}><PartnershipSection onNavigate={handleNavigate} /></PhoneCollapse>
             </LazyMount>
             <LazyMount anchorId="faq-section">
                 <FAQSection />

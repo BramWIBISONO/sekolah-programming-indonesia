@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ASSETS } from '../constants/assets';
 import { ArrowRight, Bot, Lightbulb, Camera, Code2 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { ImageWithFallback } from './common/ImageWithFallback';
 import { useLanguage } from '../i18n';
 import { useParallax, parallaxStyle } from '../utils/useParallax';

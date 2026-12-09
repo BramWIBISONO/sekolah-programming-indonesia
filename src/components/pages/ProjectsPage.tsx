@@ -28,7 +28,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onBack, onPlayVideo,
   // Every project is shown, in the poster format. Posters are 16:9, so they are shown whole (contain).
   const featured = STUDENT_PROJECTS.map((p) => ({
     id: p.id,
-    image: getYouTubeThumbnailUrl(p.youtubeUrl, 'maxres') || getYouTubeThumbnailUrl(p.youtubeUrl, 'hq') || '',
+    image: getYouTubeThumbnailUrl(p.youtubeUrl, 'hq') || '',
     fit: 'contain' as const,
     badge: p.category,
     title: t(`projects.item.${p.id}`),

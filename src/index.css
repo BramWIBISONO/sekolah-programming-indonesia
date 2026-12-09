@@ -257,3 +257,57 @@ button:not(:disabled):not([aria-disabled='true']):active {
 .spi-entry-mark span { display: block; font-size: .85rem; white-space: nowrap; color: #ffc928; }
 @keyframes spi-entry { 0%,100% { opacity: 0; } 20%,65% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .spi-entry-mark { display: none; } }
+
+/* Phones: the bottom bar (see Navbar.tsx) sits over the last 4rem of the page, so the page makes room for it. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/*
+ * Phones: tighter pages and readable small print.
+ * Sections were designed with desktop-sized breathing room. Below 640px that room becomes extra scrolling, so the large
+ * vertical paddings are brought down, and the smallest labels (9 to 11px) are lifted to 12px.
+ * (Utilities with the sm: prefix start at 640px, so they are not affected.)
+ */
+@media (max-width: 639px) {
+  .py-16 { padding-block: 2.75rem; }
+  .py-20 { padding-block: 3rem; }
+  .py-24 { padding-block: 3.25rem; }
+  .py-28 { padding-block: 3.5rem; }
+  .py-32 { padding-block: 3.75rem; }
+  .mt-16 { margin-top: 2.5rem; }
+  .mb-16 { margin-bottom: 2.5rem; }
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] { font-size: 0.75rem; line-height: 1rem; }
+}
+
+/*
+ * Phones: touch comfort.
+ * - Fields at 16px: iOS Safari zooms the whole page when a smaller field is focused.
+ * - No 300ms wait or double-tap zoom on buttons and links; a soft tap highlight in the brand blue.
+ * - Footer links get a finger-sized target.
+ */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  a,
+  button,
+  [role='button'],
+  summary,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(24, 112, 255, 0.14);
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+

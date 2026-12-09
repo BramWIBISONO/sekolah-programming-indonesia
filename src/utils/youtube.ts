@@ -53,6 +53,8 @@ export function getYouTubeThumbnailUrl(url?: string, quality: 'hq' | 'maxres' | 
 
   switch (quality) {
     case 'maxres':
+      // A 1280px thumbnail is about 240 KB. On a phone the 640px one looks the same and weighs a fifth of that.
+      if (typeof window !== 'undefined' && window.innerWidth < 768) return `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;
       return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
     case 'sd':
       return `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`;

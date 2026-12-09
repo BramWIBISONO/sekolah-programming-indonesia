@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { m as motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { STUDENT_PROJECTS } from '../data/mockData';
 import { getYouTubeVideoId, getYouTubeThumbnailUrl } from '../utils/youtube';
 import { useLanguage } from '../i18n';

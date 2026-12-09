@@ -3,7 +3,7 @@ import {
   ArrowRight, CalendarClock, Check, ChevronDown, ClipboardCheck, FlaskConical, Info, Mail, MessageCircle,
   SlidersHorizontal, Target, UserCheck,
 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { SPI_CONFIG } from '../../constants/config';
 import { useLanguage } from '../../i18n';
 import { openSpiWhatsApp } from '../../utils/whatsapp';

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ASSETS, asset } from '../constants/assets';
-import { Menu, X, ChevronDown, ArrowRight, Sun, Moon, Check } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, Sun, Moon, Check, House, LayoutGrid, CalendarDays, Sparkles } from 'lucide-react';
 import { useLanguage, Language } from '../i18n';
 import { useTheme } from '../utils/theme';
 import { SpiIcon, type SpiIconName } from './illustrations/SpiIcon';
@@ -85,6 +85,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { lang, setLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  /** Bottom sheet with the four programmes, opened from the Program tab on phones. */
+  const [programSheet, setProgramSheet] = useState(false);
   /** Which desktop dropdown (nav menu key or 'lang') is open. */
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   /** Programme hovered or focused inside a mega menu; drives the right-hand panel. */
@@ -235,6 +237,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     setPendingLabArea(null);
     onNavigate(path);
     setMobileMenuOpen(false);
+    setProgramSheet(false);
     setOpenMenu(null);
   };
 
@@ -277,14 +280,21 @@ export const Navbar: React.FC<NavbarProps> = ({
     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[3px] bg-[#1870FF] rounded-t-full" aria-hidden="true" />
   );
 
+  const programItems = navItems.find((n) => n.key === 'program')?.mega?.items ?? [];
+  const tabClass = (active: boolean) =>
+    `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
+      active ? 'text-[#1870FF]' : 'text-slate-500 dark:text-slate-400'
+    }`;
+
   return (
+    <>
     <header
       ref={headerRef}
       id="main-navbar"
       className="sticky top-0 z-50 bg-white/95 dark:bg-[#070D18]/95 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(4,26,90,0.06)] transition-colors"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 h-[72px]">
+        <div className="flex items-center justify-between gap-3 h-14 md:h-[72px]">
 
           {/* Official Brand Logo */}
           <div className="flex items-center shrink-0">
@@ -567,14 +577,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onOpenTrial();
                 setMobileMenuOpen(false);
               }}
-              className="h-10 px-3 text-xs font-bold text-white bg-[#1870FF] rounded-xl whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+              className="max-md:hidden h-10 px-3 text-xs font-bold text-white bg-[#1870FF] rounded-xl whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
             >
               {t('cta.free_trial')}
             </button>
+            <a
+              href="http://203.83.43.95:8085/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="md:hidden inline-flex h-10 items-center rounded-lg px-3 text-sm font-bold text-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+            >
+              {t('nav.login')}
+            </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] cursor-pointer"
+              className="max-md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] cursor-pointer"
               aria-label={mobileMenuOpen ? t('nav.close_menu') : t('nav.open_menu')}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
@@ -587,12 +605,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100vh-4.5rem)] bg-white dark:bg-[#070D18]`}>
+          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100dvh-8.5rem)] md:max-h-[calc(100dvh-4.5rem)] bg-white dark:bg-[#070D18]`}>
             {/* Language + theme first, so they are easy to find */}
             <div className="pb-3 mb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 px-3">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="sr-only">{t('nav.language')}</span>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {languages.map((l) => (
                     <button
                       key={l.code}
@@ -691,5 +709,103 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       </div>
     </header>
+
+    {/* Phones: a bottom bar like an app. Home, Programs, the free trial in the middle, Events, and the full menu. */}
+    <nav
+      aria-label={t('tab.bar')}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-8px_24px_-12px_rgba(4,26,90,0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-[#070D18]/95 md:hidden"
+    >
+      <ul className="mx-auto flex max-w-md items-end justify-between gap-1 pt-1.5">
+        <li className="flex flex-1">
+          <button type="button" onClick={() => go('/')} aria-current={currentPath === '/' ? 'page' : undefined} className={tabClass(currentPath === '/')}>
+            <House className="h-6 w-6" aria-hidden="true" />
+            {t('nav.home')}
+          </button>
+        </li>
+        <li className="flex flex-1">
+          <button
+            type="button"
+            onClick={() => { setMobileMenuOpen(false); setProgramSheet((v) => !v); }}
+            aria-expanded={programSheet}
+            aria-controls="program-sheet"
+            className={tabClass(programSheet || currentPath.startsWith('/program'))}
+          >
+            <LayoutGrid className="h-6 w-6" aria-hidden="true" />
+            {t('nav.program')}
+          </button>
+        </li>
+        <li className="flex flex-1 justify-center">
+          <button
+            type="button"
+            data-track="Coba Gratis (tab)"
+            onClick={() => { setProgramSheet(false); setMobileMenuOpen(false); onOpenTrial(); }}
+            className="-mt-5 flex min-h-14 w-[4.75rem] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-2xl bg-[#1870FF] text-[11px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(24,112,255,0.9)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+          >
+            <Sparkles className="h-6 w-6" aria-hidden="true" />
+            {t('tab.trial')}
+          </button>
+        </li>
+        <li className="flex flex-1">
+          <button
+            type="button"
+            onClick={() => go('/acara')}
+            aria-current={currentPath === '/acara' || currentPath.startsWith('/holiday') ? 'page' : undefined}
+            className={tabClass(currentPath === '/acara' || currentPath.startsWith('/holiday'))}
+          >
+            <CalendarDays className="h-6 w-6" aria-hidden="true" />
+            {t('acara.nav')}
+          </button>
+        </li>
+        <li className="flex flex-1">
+          <button
+            type="button"
+            onClick={() => { setProgramSheet(false); setMobileMenuOpen((v) => !v); }}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className={tabClass(mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            {t('tab.menu')}
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    {programSheet && (
+      <div className="fixed inset-x-0 top-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-[65] md:hidden" role="presentation">
+        <button type="button" aria-label={t('nav.close_menu')} onClick={() => setProgramSheet(false)} className="absolute inset-0 cursor-pointer bg-[#041A5A]/40" />
+        <div
+          id="program-sheet"
+          role="dialog"
+          aria-label={t('nav.program')}
+          className="absolute inset-x-0 bottom-0 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-4 pt-3 shadow-[0_-20px_40px_-20px_rgba(4,26,90,0.5)] dark:bg-[#0B1424]"
+        >
+          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+          <p className="px-1 pb-2 text-xs font-black uppercase tracking-wider text-[#1870FF]">{t('nav.program')}</p>
+          <ul className="grid gap-2">
+            {programItems.map((item) => (
+              <li key={item.path}>
+                <button
+                  type="button"
+                  onClick={() => go(item.path)}
+                  aria-current={currentPath === item.path ? 'page' : undefined}
+                  className="flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#E3EAF8] bg-white p-3 text-left transition-colors hover:border-[#1870FF] dark:border-slate-700 dark:bg-slate-900"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF]">
+                    <SpiIcon name={item.icon} size={26} animate="none" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-base font-extrabold text-[#041A5A] dark:text-slate-100">{item.label}</span>
+                    <span className="block text-sm leading-snug text-slate-500 dark:text-slate-400">{item.desc}</span>
+                  </span>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-[#1870FF]" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+    </>
   );
 };

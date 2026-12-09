@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { SpotlightLayer, spotlightMove } from '../common/Spotlight';
 import { CURRICULUM, type CurriculumProduct } from '../../data/curriculum';
