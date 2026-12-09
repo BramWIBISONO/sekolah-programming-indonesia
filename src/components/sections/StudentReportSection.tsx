@@ -7,7 +7,7 @@ interface Page { file: string; label: string }
 interface Report { id: string; tab: string; level: string; project: string; tone: string; total: number; pages: Page[] }
 
 /**
- * Two real SPI student reports. Student names and the student's photo are blurred in every page image.
+ * Four real SPI student reports. Student names and the student's photo are blurred in every page image.
  * `pages` are the three shown on the home page (pages 1 to 3); the full report is assets/student-reports/full/<id>-NN.webp.
  */
 const REPORTS: Report[] = [
@@ -26,7 +26,7 @@ const REPORTS: Report[] = [
   },
   {
     id: 'arduino',
-    tab: 'Arduino',
+    tab: 'Box.dot',
     level: 'Foundation 1.1',
     project: 'Proyek akhir: Box.dot, sensor dan rangkaian elektronik',
     tone: 'from-[#F3ECFF] to-[#E4D6FB]',
@@ -35,6 +35,32 @@ const REPORTS: Report[] = [
       { file: 'arduino-cover', label: 'Sampul laporan' },
       { file: 'arduino-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
       { file: 'arduino-result', label: 'Kemampuan dan materi berikutnya' },
+    ],
+  },
+  {
+    id: 'larry',
+    tab: 'Dustbin · Master',
+    level: 'Foundation 1.1',
+    project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Master',
+    tone: 'from-[#F3ECFF] to-[#E4D6FB]',
+    total: 5,
+    pages: [
+      { file: 'larry-cover', label: 'Sampul laporan' },
+      { file: 'larry-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
+      { file: 'larry-result', label: 'Kemampuan dan materi berikutnya' },
+    ],
+  },
+  {
+    id: 'fillbert',
+    tab: 'Dustbin · Developing',
+    level: 'Foundation 1.1',
+    project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Developing',
+    tone: 'from-[#F3ECFF] to-[#E4D6FB]',
+    total: 5,
+    pages: [
+      { file: 'fillbert-cover', label: 'Sampul laporan' },
+      { file: 'fillbert-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
+      { file: 'fillbert-result', label: 'Kemampuan dan materi berikutnya' },
     ],
   },
 ];
@@ -80,7 +106,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
               active === i ? 'bg-white text-[#041A5A] shadow dark:bg-[#1870FF] dark:text-white' : 'text-slate-600 hover:text-[#041A5A] dark:text-slate-300'
             }`}
           >
-            {r.tab} <span className="hidden font-semibold opacity-70 min-[420px]:inline">· {r.level}</span>
+            {r.tab}
           </button>
         ))}
       </div>
