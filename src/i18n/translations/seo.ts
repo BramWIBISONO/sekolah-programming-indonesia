@@ -60,6 +60,16 @@ export const seoTranslations: Record<string, TriText> = {
     zh: '报名第六届国际编程比赛 Hour of Code 2026，2026 年 12 月 1 日至 15 日，面向中小学生免费。',
   },
 
+  'seo.ebook.title': {
+    id: 'Ebook Gratis: Berpikir Seperti Programmer | Sekolah Programming Indonesia',
+    en: 'Free Ebook: Think Like a Programmer | Sekolah Programming Indonesia',
+    zh: '免费电子书：像程序员一样思考 | Sekolah Programming Indonesia',
+  },
+  'seo.ebook.desc': {
+    id: 'Ebook gratis untuk orang tua: 6 aktivitas tanpa komputer untuk melatih anak usia 6–12 tahun berpikir logis dan memecahkan masalah. Dikirim ke email Anda.',
+    en: 'A free ebook for parents: 6 screen-free activities to help children aged 6 to 12 think logically and solve problems. Sent to your email.',
+    zh: '为家长准备的免费电子书：6 个无需电脑的活动，帮助 6 至 12 岁的孩子培养逻辑思维与解决问题的能力。将发送到您的邮箱。',
+  },
   'seo.holiday.title': {
     id: 'SPI Holiday Program 2026 | Python & AI Bootcamp',
     en: 'SPI Holiday Program 2026 | Python & AI Bootcamp',

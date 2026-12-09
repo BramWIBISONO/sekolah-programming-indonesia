@@ -254,6 +254,7 @@ export const pageTranslations: Record<string, TriText> = {
   'nav.main': { id: 'Navigasi utama', en: 'Main navigation', zh: '主导航' },
   'nav.language': { id: 'Bahasa', en: 'Language', zh: '语言' },
   'nav.open_menu': { id: 'Buka menu', en: 'Open menu', zh: '打开菜单' },
+  'nav.ebook': { id: 'Ebook Gratis', en: 'Free Ebook', zh: '免费电子书' },
   'nav.close_menu': { id: 'Tutup menu', en: 'Close menu', zh: '关闭菜单' },
   'theme.light': { id: 'Mode terang', en: 'Light mode', zh: '浅色模式' },
   'theme.dark': { id: 'Mode gelap', en: 'Dark mode', zh: '深色模式' },

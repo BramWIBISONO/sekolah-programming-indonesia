@@ -52,6 +52,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://www.sekolahprogrammingindonesia.com/ebook</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sekolahprogrammingindonesia.com/holiday</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

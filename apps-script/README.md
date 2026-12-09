@@ -151,3 +151,26 @@ Tombol diberi nama otomatis dari teks atau `aria-label`-nya, dan bagian dari jud
 
 Apps Script gratis membatasi jumlah eksekusi per hari. Browser mengirim hitungan sekaligus (tiap 20 detik atau saat halaman ditutup), jadi satu kunjungan biasanya satu kiriman. Script menolak lebih dari 300 kiriman per menit.
 
+---
+
+# Ebook gratis "Berpikir Seperti Programmer": dikirim ke email
+
+Pengunjung mengisi nama dan email di `/ebook`, datanya masuk ke tab `Ebook Leads` di spreadsheet, dan ebook PDF dikirim sebagai lampiran email. PDF **tidak** ada di situs atau GitHub: ia disimpan di Google Drive dan dilampirkan oleh script.
+
+File: `apps-script/ebook-delivery.gs`
+
+1. **Unggah PDF ke Google Drive** (`Berpikir Seperti Programmer - Ebook SPI.pdf`, di akun yang sama dengan pemilik script). Klik kanan > Bagikan > salin tautan. Kode panjang di tautan (antara `/d/` dan `/view`) adalah **ID file**. Tidak perlu dibagikan ke publik: script membacanya sebagai pemilik.
+2. Di [script.google.com](https://script.google.com) buat **New project**, beri nama `SPI Ebook Delivery`.
+3. Tempel seluruh isi `ebook-delivery.gs` ke `Code.gs`. Ganti baris `const EB_FILE_ID = '';` dengan ID file dari langkah 1. Simpan.
+4. Pilih fungsi `setupEbook`, klik **Run**, dan setujui izin (spreadsheet, Drive, kirim email).
+5. **Deploy > New deployment > Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. Salin alamat `/exec`.
+6. Buka alamat `/exec` di browser. Harus muncul `{"ok":true,"service":"spi-ebook-delivery","configured":true}`.
+7. Pasang alamat itu di `src/constants/config.ts` (`EBOOK_API_URL`) atau `VITE_EBOOK_API_URL`, lalu deploy situs. Tanpa alamat, `/ebook` hanya menawarkan WhatsApp.
+8. Opsional: **Triggers (ikon jam) > Add trigger** untuk fungsi `retryFailedEbookEmails`, setiap jam. Fungsi ini mengirim ulang ebook yang gagal terkirim.
+
+Aturan yang dijaga script: satu alamat email menerima ebook paling banyak sekali per jam dan 5 kali total (formulir tidak bisa dipakai untuk membanjiri inbox orang lain); persetujuan data wajib, persetujuan info program lain terpisah dan opsional; honeypot dan batas waktu isi; tidak ada data yang dikembalikan ke pengunjung.
+
+**Batas email harian:** akun Gmail biasa sekitar 100 email per hari, Google Workspace sekitar 1.500. Jika banyak orang meminta dalam sehari, sisanya berstatus `FAILED` di sheet dan terkirim otomatis oleh trigger di atas keesokan harinya. Halaman memberi tahu pengunjung bahwa tim SPI akan mengirimkannya.
+
+Tab `Ebook Leads` berisi nama, email, WhatsApp, usia anak, sumber (UTM), persetujuan, status pengiriman, jumlah kirim, dan `Follow Up Status` untuk tim marketing.
+
