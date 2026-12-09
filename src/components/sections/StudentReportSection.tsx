@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, FileText, ZoomIn } from 'lucide-react';
 import { asset } from '../../constants/assets';
 import { Dialog } from '../../features/growth/Dialog';
 
-interface Page { file: string; label: string }
-interface Report { id: string; tab: string; level: string; project: string; tone: string; total: number; pages: Page[] }
+interface Report { id: string; tab: string; level: string; project: string; tone: string; total: number }
 
 /**
  * Four real SPI student reports. Student names and the student's photo are blurred in every page image.
- * `pages` are the three shown on the home page (pages 1 to 3); the full report is assets/student-reports/full/<id>-NN.webp.
+ * Every page of each report is shown: assets/student-reports/full/<id>-NN.webp, with a small <id>-NN-sm.webp for the strip.
  */
 const REPORTS: Report[] = [
   {
@@ -18,11 +17,6 @@ const REPORTS: Report[] = [
     project: 'Proyek akhir: game Virtual Pet dengan Scratch',
     tone: 'from-[#E8F3FF] to-[#D3E6FF]',
     total: 17,
-    pages: [
-      { file: 'scratch-cover', label: 'Sampul laporan' },
-      { file: 'scratch-assessment', label: 'Level proyek dan aspek penilaian' },
-      { file: 'scratch-project', label: 'Proyek akhir dan contoh kode' },
-    ],
   },
   {
     id: 'arduino',
@@ -31,11 +25,6 @@ const REPORTS: Report[] = [
     project: 'Proyek akhir: Box.dot, sensor dan rangkaian elektronik',
     tone: 'from-[#F3ECFF] to-[#E4D6FB]',
     total: 5,
-    pages: [
-      { file: 'arduino-cover', label: 'Sampul laporan' },
-      { file: 'arduino-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
-      { file: 'arduino-result', label: 'Kemampuan dan materi berikutnya' },
-    ],
   },
   {
     id: 'larry',
@@ -44,11 +33,6 @@ const REPORTS: Report[] = [
     project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Master',
     tone: 'from-[#F3ECFF] to-[#E4D6FB]',
     total: 5,
-    pages: [
-      { file: 'larry-cover', label: 'Sampul laporan' },
-      { file: 'larry-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
-      { file: 'larry-result', label: 'Kemampuan dan materi berikutnya' },
-    ],
   },
   {
     id: 'fillbert',
@@ -57,11 +41,6 @@ const REPORTS: Report[] = [
     project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Developing',
     tone: 'from-[#F3ECFF] to-[#E4D6FB]',
     total: 5,
-    pages: [
-      { file: 'fillbert-cover', label: 'Sampul laporan' },
-      { file: 'fillbert-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
-      { file: 'fillbert-result', label: 'Kemampuan dan materi berikutnya' },
-    ],
   },
 ];
 
@@ -71,15 +50,19 @@ const WHAT = [
   { t: 'Langkah berikutnya', d: 'Materi lanjutan yang siap diikuti anak.' },
 ];
 
-const src = (file: string) => asset(`assets/student-reports/${file}-sm.webp`);
-const fullPage = (id: string, n: number) => asset(`assets/student-reports/full/${id}-${String(n).padStart(2, '0')}.webp`);
+const pageFile = (id: string, n: number) => `assets/student-reports/full/${id}-${String(n).padStart(2, '0')}`;
+const fullPage = (id: string, n: number) => asset(`${pageFile(id, n)}.webp`);
+const thumbPage = (id: string, n: number) => asset(`${pageFile(id, n)}-sm.webp`);
 
 /** Home page: what parents receive at the end of each level, shown with sample report pages. */
 export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ onOpenTrial }) => {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<number | null>(null);
   const report = REPORTS[active];
-  const pages = report.pages;
+  const pages = Array.from({ length: report.total }, (_, i) => i + 1);
+  const stripRef = useRef<HTMLUListElement>(null);
+  const scrollStrip = (dir: number) => stripRef.current?.scrollBy({ left: dir * stripRef.current.clientWidth * 0.8, behavior: 'smooth' });
+  const pick = (i: number) => { setActive(i); stripRef.current?.scrollTo({ left: 0 }); };
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="student-report-title" data-track-section="Contoh student report">
@@ -101,7 +84,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
             role="tab"
             aria-selected={active === i}
             aria-controls="student-report-panel"
-            onClick={() => setActive(i)}
+            onClick={() => pick(i)}
             className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
               active === i ? 'bg-white text-[#041A5A] shadow dark:bg-[#1870FF] dark:text-white' : 'text-slate-600 hover:text-[#041A5A] dark:text-slate-300'
             }`}
@@ -112,28 +95,40 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
       </div>
 
       <div id="student-report-panel" role="tabpanel" className={`mt-6 overflow-hidden rounded-[28px] bg-gradient-to-br ${report.tone} p-5 sm:p-10 dark:from-[#0F1E3A] dark:to-[#0B1424]`}>
-        {/* fanned pages: a horizontal swipe row on phones, an overlapping spread from sm up */}
-        <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:justify-center sm:gap-0 sm:overflow-visible sm:px-0 [scrollbar-width:none]">
-          {pages.map((pg, i) => (
-            <li
-              key={pg.file}
-              className={`w-[68%] shrink-0 snap-center sm:w-[30%] lg:w-[25%] ${
-                i === 0 ? 'sm:[transform:rotate(-4deg)_translateY(10px)] sm:z-10' : i === 1 ? 'sm:z-20 sm:-mx-3' : 'sm:[transform:rotate(4deg)_translateY(10px)] sm:z-10'
-              } transition-transform duration-300 sm:hover:z-30 sm:hover:[transform:rotate(0deg)_translateY(-6px)]`}
-            >
-              <button
-                type="button"
-                onClick={() => setZoom(i)}
-                className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white shadow-[0_24px_44px_-22px_rgba(4,26,90,0.55)] ring-1 ring-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
-                aria-label={`Perbesar halaman: ${pg.label}`}
-              >
-                <img src={src(pg.file)} srcSet={`${src(pg.file)} 360w, ${fullPage(report.id, i + 1)} 900w`} sizes="(min-width: 640px) 300px, 68vw" alt={`Contoh student report SPI ${report.level}: ${pg.label}`} width={360} height={509} loading="lazy" decoding="async" className="aspect-[595/842] w-full object-cover" />
-                <span className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-[#041A5A]/80 text-white opacity-90 transition-opacity group-hover:opacity-100"><ZoomIn className="size-4" aria-hidden="true" /></span>
-              </button>
-              <p className="mt-3 text-center text-sm font-semibold text-[#041A5A] dark:text-slate-200">{pg.label}</p>
-            </li>
-          ))}
-        </ul>
+        {/* every page of the report, in order: a swipe row on phones, a scroll row with arrows on larger screens */}
+        <div className="relative">
+          <ul ref={stripRef} aria-label={`Semua ${report.total} halaman laporan`} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
+            {pages.map((n) => (
+              <li key={`${report.id}-${n}`} className="w-[62%] shrink-0 snap-start min-[480px]:w-[44%] sm:w-[30%] lg:w-[23%]">
+                <button
+                  type="button"
+                  onClick={() => setZoom(n - 1)}
+                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white shadow-[0_20px_40px_-22px_rgba(4,26,90,0.55)] ring-1 ring-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                  aria-label={`Buka halaman ${n} dari ${report.total}`}
+                >
+                  <img
+                    src={thumbPage(report.id, n)}
+                    srcSet={`${thumbPage(report.id, n)} 360w, ${fullPage(report.id, n)} 900w`}
+                    sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 62vw"
+                    alt={`Student report SPI ${report.level}, halaman ${n} dari ${report.total}`}
+                    width={360}
+                    height={509}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[595/842] w-full object-cover"
+                  />
+                  <span className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-[#041A5A]/80 text-white opacity-90 transition-opacity group-hover:opacity-100"><ZoomIn className="size-4" aria-hidden="true" /></span>
+                </button>
+                <p className="mt-2 text-center text-sm font-bold tabular-nums text-[#041A5A] dark:text-slate-200">Halaman {n}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 hidden items-center justify-center gap-3 sm:flex">
+            <button type="button" onClick={() => scrollStrip(-1)} aria-label="Halaman sebelumnya" className="grid size-10 cursor-pointer place-items-center rounded-full bg-white text-[#041A5A] shadow ring-1 ring-black/5 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"><ChevronLeft className="size-5" aria-hidden="true" /></button>
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">{report.total} halaman, geser untuk melihat semuanya</span>
+            <button type="button" onClick={() => scrollStrip(1)} aria-label="Halaman berikutnya" className="grid size-10 cursor-pointer place-items-center rounded-full bg-white text-[#041A5A] shadow ring-1 ring-black/5 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"><ChevronRight className="size-5" aria-hidden="true" /></button>
+          </div>
+        </div>
         <p className="mt-4 text-center text-sm font-bold text-[#041A5A] dark:text-white">{report.project}</p>
         <div className="mt-4 flex justify-center">
           <button
@@ -142,7 +137,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
             onClick={() => setZoom(0)}
             className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#041A5A] px-6 text-[15px] font-extrabold text-white shadow-[0_14px_28px_-16px_rgba(4,26,90,0.8)] transition-colors hover:bg-[#0B2A7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
           >
-            <BookOpen className="size-5" aria-hidden="true" /> Buka laporan lengkap ({report.total} halaman)
+            <BookOpen className="size-5" aria-hidden="true" /> Baca dari halaman 1 ({report.total} halaman)
           </button>
         </div>
         <p className="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">Laporan asli siswa SPI. Nama dan foto siswa disamarkan.</p>
