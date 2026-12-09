@@ -13,6 +13,8 @@ export interface Resource {
   pdf: string;
   filename: string;
   accent: string;
+  /** False while the guide is still a placeholder: the card says "Segera hadir" instead of offering the PDF. */
+  available: boolean;
 }
 
 export const RESOURCES: Resource[] = catalog.resources;

@@ -11,10 +11,9 @@ import { CURRICULUM, type CurriculumProduct } from '../data/curriculum';
 import { ProgramBanner } from './lab/ProgramBanner';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from '../features/growth/api';
 
-// The extra Free Resources item needs a little more room, so the full menu starts at a wider screen when it is shown.
-// (Full class names, so Tailwind can see them.)
-const SHOW_DESKTOP_FLEX = GROWTH_ENABLED ? 'hidden min-[1360px]:flex' : 'hidden min-[1240px]:flex';
-const HIDE_DESKTOP = GROWTH_ENABLED ? 'min-[1360px]:hidden' : 'min-[1240px]:hidden';
+// The full menu starts at this width; below it the compact menu is used. (Full class names, so Tailwind can see them.)
+const SHOW_DESKTOP_FLEX = 'hidden min-[1240px]:flex';
+const HIDE_DESKTOP = 'min-[1240px]:hidden';
 
 interface NavbarProps {
   currentPath: string;
@@ -132,7 +131,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       },
     },
     { key: 'projects', label: t('nav.projects'), path: '/projects', match: (p) => p === '/projects' },
-    ...(GROWTH_ENABLED ? [{ key: 'resources', label: t('nav.free_resources'), path: RESOURCES_PATH, match: (p: string) => p === RESOURCES_PATH }] : []),
     {
       key: 'about',
       label: t('nav.about'),
@@ -174,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       key: 'insights',
       label: t('nav.insights'),
-      match: (p) => ['/achievement', '/blog', '/journal', '/buletin', '/gerakan-ai-literacy', '/galeri', '/acara', '/ebook'].includes(p) || p.startsWith('/artikel'),
+      match: (p) => ['/achievement', '/blog', '/journal', '/buletin', '/gerakan-ai-literacy', '/galeri', '/acara', '/ebook', RESOURCES_PATH].includes(p) || p.startsWith('/artikel'),
       children: [
         { label: t('nav.achievement'), path: '/achievement' },
         { label: t('nav.blog'), path: '/blog' },
@@ -184,6 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         { label: t('gallery.nav'), path: '/galeri', desc: t('gallery.menu_desc') },
         { label: t('acara.nav'), path: '/acara', desc: t('acara.menu_desc') },
         { label: t('nav.ebook'), path: '/ebook' },
+        { label: t('nav.free_resources'), path: RESOURCES_PATH },
       ],
     },
     { key: 'register', label: t('nav.register'), action: 'register' },

@@ -13,7 +13,8 @@
       "cover": "resources/covers/scratch-cover.svg",
       "pdf": "resources/pdfs/scratch-guide.pdf",
       "filename": "scratch-guide.pdf",
-      "accent": "#FF8A1F"
+      "accent": "#FF8A1F",
+      "available": false
     },
     {
       "id": "robotics",
@@ -26,7 +27,8 @@
       "cover": "resources/covers/robotics-cover.svg",
       "pdf": "resources/pdfs/robotics-guide.pdf",
       "filename": "robotics-guide.pdf",
-      "accent": "#16A394"
+      "accent": "#16A394",
+      "available": false
     },
     {
       "id": "ai-automation",
@@ -39,7 +41,8 @@
       "cover": "resources/covers/ai-automation-cover.svg",
       "pdf": "resources/pdfs/ai-automation-guide.pdf",
       "filename": "ai-automation-guide.pdf",
-      "accent": "#7A4DFF"
+      "accent": "#7A4DFF",
+      "available": false
     },
     {
       "id": "ai-learning",
@@ -52,7 +55,8 @@
       "cover": "resources/covers/ai-learning-cover.svg",
       "pdf": "resources/pdfs/ai-learning-guide.pdf",
       "filename": "ai-learning-guide.pdf",
-      "accent": "#E0457B"
+      "accent": "#E0457B",
+      "available": false
     },
     {
       "id": "python",
@@ -65,7 +69,8 @@
       "cover": "resources/covers/python-cover.svg",
       "pdf": "resources/pdfs/python-guide.pdf",
       "filename": "python-guide.pdf",
-      "accent": "#2F7FD8"
+      "accent": "#2F7FD8",
+      "available": false
     },
     {
       "id": "web-development",
@@ -78,7 +83,8 @@
       "cover": "resources/covers/web-development-cover.svg",
       "pdf": "resources/pdfs/web-development-guide.pdf",
       "filename": "web-development-guide.pdf",
-      "accent": "#0F9D58"
+      "accent": "#0F9D58",
+      "available": false
     }
   ]
 }

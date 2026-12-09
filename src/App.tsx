@@ -375,7 +375,7 @@ function AppContent() {
 
         {currentPath === '/privacy-policy' && <PrivacyPolicyPage />}
 
-        {GROWTH_ENABLED && currentPath === RESOURCES_PATH && (
+        {currentPath === RESOURCES_PATH && (
           <FreeResourcesPage onNavigate={handleNavigate} />
         )}
 
