@@ -64,13 +64,18 @@ interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   t: (key: string) => string;
+  /** Translate into a fixed language, whatever the visitor chose (the home hero is always English). */
+  tIn: (lang: Language, key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
   lang: 'id',
   setLang: () => {},
   t: (key: string) => key,
+  tIn: (_lang: Language, key: string) => key,
 });
+
+const tIn = (lang: Language, key: string): string => TRANSLATIONS[lang][key] ?? TRANSLATIONS['id'][key] ?? key;
 
 const STORAGE_KEY = 'spi-language';
 
@@ -102,7 +107,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [lang]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, tIn }}>
       {children}
     </LanguageContext.Provider>
   );

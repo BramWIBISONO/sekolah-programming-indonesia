@@ -73,6 +73,7 @@ const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ 
 const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
 const WorkshopRegisterPage = lazy(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
 const EbookPage = lazy(() => import('./features/ebook/EbookPage').then(({ EbookPage }) => ({ default: EbookPage })));
+const StudentReportSection = lazy(() => import('./components/sections/StudentReportSection').then(({ StudentReportSection }) => ({ default: StudentReportSection })));
 const EbookCtaBand = lazy(() => import('./features/ebook/EbookCtaBand').then(({ EbookCtaBand }) => ({ default: EbookCtaBand })));
 const HolidayPage = lazy(() => import('./features/holiday/HolidayPage').then(({ HolidayPage }) => ({ default: HolidayPage })));
 const HolidaySuccessPage = lazy(() => import('./features/holiday/HolidaySuccessPage').then(({ HolidaySuccessPage }) => ({ default: HolidaySuccessPage })));
@@ -269,6 +270,9 @@ function AppContent() {
             </LazyMount>
             <LazyMount>
                 <EbookCtaBand onNavigate={handleNavigate} />
+            </LazyMount>
+            <LazyMount>
+                <StudentReportSection onOpenTrial={() => handleOpenTrial('SPI Core')} />
             </LazyMount>
             <LazyMount>
                 <MentorSection />

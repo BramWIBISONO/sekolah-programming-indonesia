@@ -55,7 +55,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExplorePrograms,
   onSelectProgram,
 }) => {
-  const { t } = useLanguage();
+  // The hero always reads in English, whichever language the visitor picked.
+  const { tIn } = useLanguage();
+  const t = (key: string) => tIn('en', key);
   const reduce = !!useReducedMotion();
   const sceneRef = useRef<HTMLElement>(null);
   useParallax(sceneRef);
@@ -70,6 +72,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sceneRef}
       id="hero-section"
+      lang="en"
       className="relative overflow-hidden bg-gradient-to-b from-[#1870FF] via-[#1466F4] to-[#0E55DB] text-white"
     >
       {/* sky: tech grid, slow light rays behind the photo, glows */}
