@@ -71,6 +71,8 @@ const AchievementPage = lazy(() => import('./components/pages/AchievementPage').
 const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
 const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
 const WorkshopRegisterPage = lazy(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
+const EbookPage = lazy(() => import('./features/ebook/EbookPage').then(({ EbookPage }) => ({ default: EbookPage })));
+const EbookCtaBand = lazy(() => import('./features/ebook/EbookCtaBand').then(({ EbookCtaBand }) => ({ default: EbookCtaBand })));
 const HolidayPage = lazy(() => import('./features/holiday/HolidayPage').then(({ HolidayPage }) => ({ default: HolidayPage })));
 const HolidaySuccessPage = lazy(() => import('./features/holiday/HolidaySuccessPage').then(({ HolidaySuccessPage }) => ({ default: HolidaySuccessPage })));
 const HourOfCodeRegisterPage = lazy(() => import('./components/pages/HourOfCodeRegisterPage').then(({ HourOfCodeRegisterPage }) => ({ default: HourOfCodeRegisterPage })));
@@ -102,7 +104,7 @@ const pathFromUrl = () => {
 };
 
 /** Pages where the opening pop-up stays away: registration forms, the free guides, the games and the admin area. */
-const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/privacy-policy', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar', '/holiday'];
+const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover', '/privacy-policy', '/ai-literacy/daftar', '/acara/workshop-series-2026/daftar', '/acara/hour-of-code-2026/daftar', '/holiday', '/ebook'];
 
 function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(pathFromUrl);
@@ -259,6 +261,9 @@ function AppContent() {
             {/* 07. Mentor & Kepercayaan: Nilai Orang Tua, Mentor, Prestasi, Suasana Kelas, Video & Mitra */}
             <LazyMount>
                 <ParentValueSection />
+            </LazyMount>
+            <LazyMount>
+                <EbookCtaBand onNavigate={handleNavigate} />
             </LazyMount>
             <LazyMount>
                 <MentorSection />
@@ -422,6 +427,8 @@ function AppContent() {
             onNavigate={handleNavigate}
           />
         )}
+
+        {currentPath === '/ebook' && <EbookPage onNavigate={handleNavigate} />}
 
         {currentPath === '/holiday/success' && (
           <HolidaySuccessPage onNavigate={handleNavigate} />

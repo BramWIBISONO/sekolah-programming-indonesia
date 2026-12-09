@@ -172,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       key: 'insights',
       label: t('nav.insights'),
-      match: (p) => ['/achievement', '/blog', '/journal', '/buletin', '/gerakan-ai-literacy', '/galeri', '/acara'].includes(p) || p.startsWith('/artikel'),
+      match: (p) => ['/achievement', '/blog', '/journal', '/buletin', '/gerakan-ai-literacy', '/galeri', '/acara', '/ebook'].includes(p) || p.startsWith('/artikel'),
       children: [
         { label: t('nav.achievement'), path: '/achievement' },
         { label: t('nav.blog'), path: '/blog' },
@@ -181,6 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         { label: t('ail.nav'), path: '/gerakan-ai-literacy', desc: t('ail.hero.lead') },
         { label: t('gallery.nav'), path: '/galeri', desc: t('gallery.menu_desc') },
         { label: t('acara.nav'), path: '/acara', desc: t('acara.menu_desc') },
+        { label: t('nav.ebook'), path: '/ebook' },
       ],
     },
     { key: 'register', label: t('nav.register'), action: 'register' },

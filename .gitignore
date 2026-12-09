@@ -30,3 +30,8 @@ data/hour_of_code_2026.json
 data/hour_of_code_2026.csv
 data/backups/
 data/*.tmp
+
+# PDF di folder utama: laporan siswa, ebook sumber, dan bahan mentah lain. Tidak ikut ke GitHub.
+# (Ebook "Berpikir Seperti Programmer" dikirim lewat Google Drive + Apps Script, bukan dari situs.)
+/*.pdf
+

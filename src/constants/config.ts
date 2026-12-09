@@ -48,6 +48,12 @@ export const SPI_CONFIG = {
    * separate from Hour of Code. VITE_HOLIDAY_API_URL overrides it; if it is empty, the form shows a WhatsApp button instead.
    * It is public by design (the browser calls it); the script validates, de-duplicates and only appends rows.
    */
+  /**
+   * Free ebook "Berpikir Seperti Programmer": address of its own Apps Script web app (apps-script/ebook-delivery.gs),
+   * which saves the request in the spreadsheet and emails the PDF. Until it is set, the page offers WhatsApp instead.
+   */
+  EBOOK_API_URL: import.meta.env.VITE_EBOOK_API_URL || '',
+
   HOLIDAY_API_URL:
     import.meta.env.VITE_HOLIDAY_API_URL ||
     'https://script.google.com/macros/s/AKfycbzeYUnHbgLuKvOojsW1GNl1qy2O7KkKb5w_Yo2rVDSNCE_9YfjQp7BS4ieUniGsCnBE/exec',
