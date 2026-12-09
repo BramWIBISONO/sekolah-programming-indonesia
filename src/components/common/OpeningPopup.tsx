@@ -7,12 +7,14 @@ import { PromoSlide } from './PromoPopup';
 import { AILiteracySlide } from './AILiteracyPopup';
 import { ResourcesSlide, TrialPosterSlide } from './InfoSlides';
 import { GROWTH_ENABLED } from '../../features/growth/api';
+import { EbookSlide } from '../../features/ebook/EbookSlide';
+import { SPI_CONFIG } from '../../constants/config';
 
 /** Remembers that the visitor closed the pop-up in this tab, so it does not return on every page. */
 const STORAGE_KEY = 'spi-opening-popup-dismissed';
 
 interface Slide {
-  key: 'promo' | 'trial' | 'ai' | 'resources';
+  key: 'ebook' | 'promo' | 'trial' | 'ai' | 'resources';
   /** Short name shown when the visitor moves to this slide. */
   label: string;
   /** Id of the slide heading, used as the dialog name. */
@@ -68,6 +70,17 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
   }, []);
 
   const slides: Slide[] = [
+    // The free ebook comes first, so it is the first thing a visitor sees. It appears only once its delivery is set up.
+    ...(SPI_CONFIG.EBOOK_API_URL
+      ? [
+          {
+            key: 'ebook' as const,
+            label: t('nav.ebook'),
+            titleId: 'ebook-popup-title',
+            render: (done: () => void) => <EbookSlide onClose={done} onNavigate={onNavigate} />,
+          },
+        ]
+      : []),
     ...(promoDaysLeft() !== null
       ? [
           {

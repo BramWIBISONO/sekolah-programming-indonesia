@@ -34,10 +34,12 @@ type Outcome = { kind: 'sent' | 'already' | 'mailFailed'; email: string };
 
 interface Props {
   onNavigate: (path: string) => void;
+  /** Short version for the opening pop-up: name, email and the one required consent. */
+  compact?: boolean;
 }
 
 /** The request form. Without a delivery address configured it offers WhatsApp instead, so nobody types data that goes nowhere. */
-export const EbookForm: React.FC<Props> = ({ onNavigate }) => {
+export const EbookForm: React.FC<Props> = ({ onNavigate, compact = false }) => {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -163,10 +165,10 @@ export const EbookForm: React.FC<Props> = ({ onNavigate }) => {
         <Field id="eb-name" label="Nama Anda" required error={errors.name}>
           {(p) => <input {...p} type="text" autoComplete="name" maxLength={100} className={inputClass(!!errors.name)} value={values.name} onChange={(e) => set('name', e.target.value)} />}
         </Field>
-        <Field id="eb-email" label="Email untuk menerima ebook" required error={errors.email} hint="Ebook dikirim ke email ini.">
+        <Field id="eb-email" label="Email untuk menerima ebook" required error={errors.email} hint={compact ? undefined : 'Ebook dikirim ke email ini.'}>
           {(p) => <input {...p} type="email" inputMode="email" autoComplete="email" maxLength={254} className={inputClass(!!errors.email)} value={values.email} onChange={(e) => set('email', e.target.value)} />}
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        {!compact && <div className="grid gap-4 sm:grid-cols-2">
           <Field id="eb-whatsapp" label="Nomor WhatsApp" error={errors.whatsapp}>
             {(p) => <input {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="08xxxxxxxxxx" className={inputClass(!!errors.whatsapp)} value={values.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} />}
           </Field>
@@ -177,13 +179,15 @@ export const EbookForm: React.FC<Props> = ({ onNavigate }) => {
               </select>
             )}
           </Field>
-        </div>
+        </div>}
         <CheckField id="eb-data" checked={values.data_consent} onChange={(v) => set('data_consent', v)} error={errors.data_consent}>
           Saya setuju data saya dipakai untuk mengirim ebook ini.
         </CheckField>
-        <CheckField id="eb-marketing" checked={values.marketing_consent} onChange={(v) => set('marketing_consent', v)}>
-          Saya bersedia menerima info program SPI lainnya. <span className="text-slate-500">(opsional)</span>
-        </CheckField>
+        {!compact && (
+          <CheckField id="eb-marketing" checked={values.marketing_consent} onChange={(v) => set('marketing_consent', v)}>
+            Saya bersedia menerima info program SPI lainnya. <span className="text-slate-500">(opsional)</span>
+          </CheckField>
+        )}
       </div>
 
       {formError && (
@@ -198,7 +202,7 @@ export const EbookForm: React.FC<Props> = ({ onNavigate }) => {
       <button type="submit" disabled={submitting} data-track="Kirim ebook ke email" className={`${primaryButtonClass} mt-5 w-full`}>
         {submitting ? (<><Loader2 className="size-4 animate-spin" aria-hidden="true" /> Mengirim...</>) : (<><CheckCircle2 className="size-4" aria-hidden="true" /> Kirim Ebook ke Email Saya</>)}
       </button>
-      <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">Gratis. Tanpa spam: info program lain hanya dikirim jika Anda mencentangnya.</p>
+      {!compact && <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">Gratis. Tanpa spam: info program lain hanya dikirim jika Anda mencentangnya.</p>}
     </form>
   );
 };
