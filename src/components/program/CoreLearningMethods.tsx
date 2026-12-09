@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { SpiIcon, type SpiIconName } from '../illustrations/SpiIcon';
 

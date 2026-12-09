@@ -1,6 +1,6 @@
 import React, { useId, useRef } from 'react';
 import { Code2 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { ASSETS } from '../../constants/assets';
 import { SPI_LOCATIONS } from '../../data/locations';
 import {

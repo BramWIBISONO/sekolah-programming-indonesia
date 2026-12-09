@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { m as motion, useInView, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { YouTubeEmbed } from '../common/YouTubeEmbed';
 

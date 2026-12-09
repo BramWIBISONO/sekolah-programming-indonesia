@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { promoDaysLeft } from '../../utils/promo';
 import { PromoSlide } from './PromoPopup';
@@ -50,7 +50,9 @@ export const OpeningPopup: React.FC<OpeningPopupProps> = ({ onNavigate, onRegist
       dismissed = false;
     }
     if (dismissed) return;
-    const id = window.setTimeout(() => setOpen(true), 1200);
+    // On a phone it waits longer, so a visitor who just arrived from a search or an ad can read the page first.
+    const delay = window.matchMedia('(max-width: 767px)').matches ? 8000 : 1200;
+    const id = window.setTimeout(() => setOpen(true), delay);
     return () => window.clearTimeout(id);
   }, []);
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, CheckCircle2, ArrowRight, Send, Loader2, RefreshCw } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { submitToGoogleSheets } from '../../utils/googleSheets';
 import { saveReferralEntry } from '../../utils/referralEntry';
 import { openSpiWhatsApp } from '../../utils/whatsapp';

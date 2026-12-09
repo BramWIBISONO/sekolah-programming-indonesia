@@ -184,6 +184,8 @@ export const ProgramSelectorSection: React.FC<ProgramSelectorSectionProps> = ({ 
             <img
               src={ASSETS.discover.heroBackground}
               alt=""
+              width={1600}
+              height={900}
               className="block h-auto w-full"
               loading="lazy"
               decoding="async"

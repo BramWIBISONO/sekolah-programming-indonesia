@@ -1,7 +1,7 @@
 import { useReducedMotion } from 'motion/react';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, ExternalLink, FileText, Search, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m as motion } from 'motion/react';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { ASSETS } from '../../constants/assets';
 import { SPI_ARTICLES } from '../../data/spiArticles';

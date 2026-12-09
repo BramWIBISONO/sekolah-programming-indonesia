@@ -210,7 +210,8 @@ function AppContent() {
 
       {/* Main Content Area */}
       <main className="flex-grow">
-        <Suspense fallback={<div className="py-24 text-center text-sm font-medium text-slate-500" role="status">{t('common.loading')}</div>}>
+        {/* Full-screen height while a page's code arrives: otherwise the footer sits high on the screen and jumps down (layout shift). */}
+        <Suspense fallback={<div className="min-h-[100svh] py-24 text-center text-sm font-medium text-slate-500" role="status">{t('common.loading')}</div>}>
         {currentPath === '/' && (
           <>
             {/* 01. Hero: Positioning & Free Trial */}

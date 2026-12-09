@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Search, FlaskConical, Download, Calendar, Cpu, Sparkles, Lightbulb, Rocket, MessageCircle } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
 import { openSpiWhatsApp } from '../../utils/whatsapp';

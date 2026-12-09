@@ -1,6 +1,6 @@
 import React from 'react';
 import { LayoutDashboard, Users, CheckCircle2, MessageSquare, ArrowRight, ShieldCheck, Laptop } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { openSpiWhatsApp } from '../../utils/whatsapp';
 
 interface SpiDigitalSystemSectionProps {

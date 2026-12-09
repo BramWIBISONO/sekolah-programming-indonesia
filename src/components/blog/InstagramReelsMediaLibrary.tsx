@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Play, ExternalLink, Video, Sparkles, Lightbulb } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { openSpiWhatsApp } from '../../utils/whatsapp';
 
 interface ReelItem {

@@ -15,7 +15,7 @@ import {
   TrendingUp,
   Award
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 import { BebrasChallenges } from './BebrasChallenges';
 
 type GameType = 'algorithm' | 'pattern' | 'decomposition' | 'debugging' | 'maze' | 'bebras';

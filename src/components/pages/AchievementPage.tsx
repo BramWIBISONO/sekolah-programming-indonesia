@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
 import { AchievementArt } from '../illustrations/AchievementArt';
 import { asset } from '../../constants/assets';
-import { motion } from 'framer-motion';
+import { m as motion } from 'motion/react';
 import { ArrowRight, Trophy, Medal, Star, ChevronRight, Award } from 'lucide-react';
 import { ASSETS } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';

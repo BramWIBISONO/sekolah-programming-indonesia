@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'motion/react';
 import { ArrowRight, BrainCircuit, Code2, Cog, Cpu, Rocket, Sparkles } from 'lucide-react';
 import { ASSETS } from '../../constants/assets';
 import { useLanguage } from '../../i18n';

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m as motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { ASSETS } from '../../constants/assets';
 import { useLanguage } from '../../i18n';

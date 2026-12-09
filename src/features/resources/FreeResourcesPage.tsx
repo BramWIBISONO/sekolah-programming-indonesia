@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Download, ZoomIn, ZoomOut } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { CATEGORIES, RESOURCES, coverUrl, type Resource } from './data';
 import { ResourceRegistrationModal } from './ResourceRegistrationModal';
 import { asset } from '../../constants/assets';

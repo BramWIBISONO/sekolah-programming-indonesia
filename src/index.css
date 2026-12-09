@@ -283,3 +283,31 @@ button:not(:disabled):not([aria-disabled='true']):active {
   .text-\[10px\],
   .text-\[11px\] { font-size: 0.75rem; line-height: 1rem; }
 }
+
+/*
+ * Phones: touch comfort.
+ * - Fields at 16px: iOS Safari zooms the whole page when a smaller field is focused.
+ * - No 300ms wait or double-tap zoom on buttons and links; a soft tap highlight in the brand blue.
+ * - Footer links get a finger-sized target.
+ */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  a,
+  button,
+  [role='button'],
+  summary,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(24, 112, 255, 0.14);
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+

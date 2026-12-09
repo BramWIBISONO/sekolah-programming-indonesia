@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, LazyMotion, domMax, m as motion, useReducedMotion } from 'motion/react';
 import { ASSETS, asset } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { SpiIcon } from '../illustrations/SpiIcon';
@@ -21,7 +21,7 @@ interface LabProgramPageProps {
 /** How many area names a category card lists before "+N more". */
 const PREVIEW_LIMIT = 6;
 
-export const LabProgramPage: React.FC<LabProgramPageProps> = ({ onBack, onOpenTrial, onNavigate }) => {
+const LabProgramPageInner: React.FC<LabProgramPageProps> = ({ onBack, onOpenTrial, onNavigate }) => {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [active, setActive] = useState<LabCategoryKey>('ai');
@@ -446,3 +446,10 @@ export const LabProgramPage: React.FC<LabProgramPageProps> = ({ onBack, onOpenTr
     </div>
   );
 };
+
+/** The sliding tab pill below is a layout animation, which the lightweight engine of the rest of the site does not include. */
+export const LabProgramPage: React.FC<LabProgramPageProps> = (props) => (
+  <LazyMotion features={domMax}>
+    <LabProgramPageInner {...props} />
+  </LazyMotion>
+);

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Wrench } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { openSpiWhatsApp } from '../../utils/whatsapp';
 import { IllustratedHero } from '../illustrations/IllustratedHero';
