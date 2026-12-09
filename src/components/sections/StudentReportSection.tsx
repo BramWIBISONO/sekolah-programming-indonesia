@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, FileText, ZoomIn } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, FileText, ZoomIn } from 'lucide-react';
 import { asset } from '../../constants/assets';
 import { Dialog } from '../../features/growth/Dialog';
 
 interface Page { file: string; label: string }
-interface Report { id: string; tab: string; level: string; project: string; tone: string; pages: Page[] }
+interface Report { id: string; tab: string; level: string; project: string; tone: string; total: number; pages: Page[] }
 
-/** Two real SPI student reports. Student names and the student's photo are blurred in the images. */
+/**
+ * Two real SPI student reports. Student names and the student's photo are blurred in every page image.
+ * `pages` are the three shown on the home page (pages 1 to 3); the full report is assets/student-reports/full/<id>-NN.webp.
+ */
 const REPORTS: Report[] = [
   {
     id: 'scratch',
@@ -14,6 +17,7 @@ const REPORTS: Report[] = [
     level: 'Foundation 1.0',
     project: 'Proyek akhir: game Virtual Pet dengan Scratch',
     tone: 'from-[#E8F3FF] to-[#D3E6FF]',
+    total: 17,
     pages: [
       { file: 'scratch-cover', label: 'Sampul laporan' },
       { file: 'scratch-assessment', label: 'Level proyek dan aspek penilaian' },
@@ -26,6 +30,7 @@ const REPORTS: Report[] = [
     level: 'Foundation 1.1',
     project: 'Proyek akhir: Box.dot, sensor dan rangkaian elektronik',
     tone: 'from-[#F3ECFF] to-[#E4D6FB]',
+    total: 5,
     pages: [
       { file: 'arduino-cover', label: 'Sampul laporan' },
       { file: 'arduino-assessment', label: 'Penilaian 7 aspek berpikir komputasional' },
@@ -40,7 +45,8 @@ const WHAT = [
   { t: 'Langkah berikutnya', d: 'Materi lanjutan yang siap diikuti anak.' },
 ];
 
-const src = (file: string, small = false) => asset(`assets/student-reports/${file}${small ? '-sm' : ''}.webp`);
+const src = (file: string) => asset(`assets/student-reports/${file}-sm.webp`);
+const fullPage = (id: string, n: number) => asset(`assets/student-reports/full/${id}-${String(n).padStart(2, '0')}.webp`);
 
 /** Home page: what parents receive at the end of each level, shown with sample report pages. */
 export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ onOpenTrial }) => {
@@ -95,7 +101,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
                 className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-white shadow-[0_24px_44px_-22px_rgba(4,26,90,0.55)] ring-1 ring-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
                 aria-label={`Perbesar halaman: ${pg.label}`}
               >
-                <img src={src(pg.file, true)} srcSet={`${src(pg.file, true)} 360w, ${src(pg.file)} 900w`} sizes="(min-width: 640px) 300px, 68vw" alt={`Contoh student report SPI ${report.level}: ${pg.label}`} width={360} height={509} loading="lazy" decoding="async" className="aspect-[595/842] w-full object-cover" />
+                <img src={src(pg.file)} srcSet={`${src(pg.file)} 360w, ${fullPage(report.id, i + 1)} 900w`} sizes="(min-width: 640px) 300px, 68vw" alt={`Contoh student report SPI ${report.level}: ${pg.label}`} width={360} height={509} loading="lazy" decoding="async" className="aspect-[595/842] w-full object-cover" />
                 <span className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-[#041A5A]/80 text-white opacity-90 transition-opacity group-hover:opacity-100"><ZoomIn className="size-4" aria-hidden="true" /></span>
               </button>
               <p className="mt-3 text-center text-sm font-semibold text-[#041A5A] dark:text-slate-200">{pg.label}</p>
@@ -103,6 +109,16 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
           ))}
         </ul>
         <p className="mt-4 text-center text-sm font-bold text-[#041A5A] dark:text-white">{report.project}</p>
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            data-track={`Student report: buka lengkap ${report.id}`}
+            onClick={() => setZoom(0)}
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#041A5A] px-6 text-[15px] font-extrabold text-white shadow-[0_14px_28px_-16px_rgba(4,26,90,0.8)] transition-colors hover:bg-[#0B2A7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+          >
+            <BookOpen className="size-5" aria-hidden="true" /> Buka laporan lengkap ({report.total} halaman)
+          </button>
+        </div>
         <p className="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">Laporan asli siswa SPI. Nama dan foto siswa disamarkan.</p>
       </div>
 
@@ -130,18 +146,34 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
 
       {zoom !== null && (
         <Dialog titleId="report-zoom-title" onClose={() => setZoom(null)} maxWidth="max-w-3xl">
-          <div className="p-4 sm:p-6">
+          <div
+            className="p-4 sm:p-6"
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight' && zoom < report.total - 1) setZoom(zoom + 1);
+              if (e.key === 'ArrowLeft' && zoom > 0) setZoom(zoom - 1);
+            }}
+          >
             <h3 id="report-zoom-title" className="pr-12 text-lg font-bold text-[#041A5A] dark:text-white">
-              {report.level}: {pages[zoom].label} <span className="text-sm font-semibold text-slate-500">({zoom + 1}/{pages.length})</span>
+              Student Report SPI · {report.level}
             </h3>
-            <div className="mt-3 max-h-[72dvh] overflow-y-auto rounded-xl bg-slate-100 p-2 dark:bg-slate-900" tabIndex={0} aria-label="Halaman laporan">
-              <img src={src(pages[zoom].file)} alt={`Contoh student report SPI ${report.level}: ${pages[zoom].label}`} width={900} height={1273} className="mx-auto w-full max-w-2xl rounded-lg" />
+            <p className="text-sm text-slate-500" aria-live="polite">Halaman {zoom + 1} dari {report.total} · nama dan foto siswa disamarkan</p>
+            <div className="mt-3 max-h-[68dvh] overflow-y-auto rounded-xl bg-slate-100 p-2 dark:bg-slate-900" tabIndex={0} aria-label="Halaman laporan">
+              <img
+                key={zoom}
+                src={fullPage(report.id, zoom + 1)}
+                alt={`Student report SPI ${report.level}, halaman ${zoom + 1} dari ${report.total}`}
+                width={900}
+                height={1273}
+                className="mx-auto w-full max-w-2xl rounded-lg bg-white"
+              />
+              {zoom < report.total - 1 && <link rel="prefetch" href={fullPage(report.id, zoom + 2)} />}
             </div>
-            <div className="mt-3 flex justify-between gap-2">
+            <div className="mt-3 flex items-center justify-between gap-2">
               <button type="button" disabled={zoom === 0} onClick={() => setZoom(zoom - 1)} className="inline-flex min-h-11 items-center gap-1 rounded-xl px-3 font-bold text-[#1870FF] disabled:opacity-30">
                 <ChevronLeft className="size-5" aria-hidden="true" /> Sebelumnya
               </button>
-              <button type="button" disabled={zoom === pages.length - 1} onClick={() => setZoom(zoom + 1)} className="inline-flex min-h-11 items-center gap-1 rounded-xl px-3 font-bold text-[#1870FF] disabled:opacity-30">
+              <span className="text-sm font-bold tabular-nums text-slate-500">{zoom + 1}/{report.total}</span>
+              <button type="button" disabled={zoom === report.total - 1} onClick={() => setZoom(zoom + 1)} className="inline-flex min-h-11 items-center gap-1 rounded-xl px-3 font-bold text-[#1870FF] disabled:opacity-30">
                 Berikutnya <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </div>
