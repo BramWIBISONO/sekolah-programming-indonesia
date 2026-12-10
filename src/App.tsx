@@ -4,6 +4,7 @@ import { PageLoader, flashRouteProgress } from './components/common/PageLoader';
 import { lazyPreload, preloadPagesWhenIdle } from './utils/lazyPreload';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { MobileHomeTop } from './components/sections/MobileHomeTop';
 import { LazyMount } from './components/common/LazyMount';
 
 const SpiDigitalSystemSection = lazyPreload(() => import('./components/sections/SpiDigitalSystemSection').then(({ SpiDigitalSystemSection }) => ({ default: SpiDigitalSystemSection })));
@@ -236,11 +237,14 @@ function AppContent() {
         <Suspense fallback={<PageLoader label={t('common.loading')} />}>
         {currentPath === '/' && (
           <>
-            {/* 01. Hero: Positioning & Free Trial */}
+            {/* 01. Phones and tablets: app-style top. Desktop: the hero. */}
+            <MobileHomeTop onOpenTrial={() => handleOpenTrial('SPI Core')} onNavigate={handleNavigate} />
+            <div className="max-lg:hidden">
             <HeroSection onOpenTrial={() => handleOpenTrial('SPI Core')} onSelectProgram={handleNavigate} onExplorePrograms={() => {
               const el = document.getElementById('programs-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }} />
+            </div>
 
             <Suspense fallback={null}>
             {/* 02. Mengapa coding & AI penting sekarang, lalu Mengapa SPI Berbeda */}

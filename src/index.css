@@ -325,14 +325,14 @@ button:not(:disabled):not([aria-disabled='true']):active {
 @media (max-width: 639px) {
   html { font-size: 15px; }
   body { font-size: 14px; }
-  .text-7xl { font-size: 30px; line-height: 1.08; }
-  .text-6xl { font-size: 28px; line-height: 1.1; }
-  .text-5xl { font-size: 26px; line-height: 1.14; }
-  .text-4xl { font-size: 24px; line-height: 1.18; }
-  .text-3xl { font-size: 21px; line-height: 1.22; }
-  .text-2xl { font-size: 18px; line-height: 1.3; }
-  .text-xl { font-size: 16.5px; line-height: 1.4; }
-  .text-lg { font-size: 15px; line-height: 1.55; }
+  .text-7xl { font-size: 27px; line-height: 1.1; }
+  .text-6xl { font-size: 25px; line-height: 1.12; }
+  .text-5xl { font-size: 23px; line-height: 1.16; }
+  .text-4xl { font-size: 21px; line-height: 1.2; }
+  .text-3xl { font-size: 19px; line-height: 1.25; }
+  .text-2xl { font-size: 17px; line-height: 1.3; }
+  .text-xl { font-size: 15.5px; line-height: 1.4; }
+  .text-lg { font-size: 14.5px; line-height: 1.55; }
   .text-base { font-size: 14px; line-height: 1.55; }
   .text-sm { font-size: 13px; line-height: 1.5; }
   .text-\[17px\], .text-\[16px\] { font-size: 15px; }
@@ -349,9 +349,9 @@ button:not(:disabled):not([aria-disabled='true']):active {
  * (Utilities with the sm: prefix start at 640px, so they are not affected.)
  */
 @media (max-width: 639px) {
-  .py-16 { padding-block: 2.25rem; }
-  .py-20 { padding-block: 2.5rem; }
-  .py-24 { padding-block: 2.75rem; }
+  .py-16 { padding-block: 2rem; }
+  .py-20 { padding-block: 2.25rem; }
+  .py-24 { padding-block: 2.5rem; }
   .py-28 { padding-block: 3rem; }
   .py-32 { padding-block: 3.25rem; }
   .mt-16 { margin-top: 2.5rem; }

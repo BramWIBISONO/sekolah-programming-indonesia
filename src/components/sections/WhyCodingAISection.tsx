@@ -19,35 +19,35 @@ export const WhyCodingAISection: React.FC = () => {
   return (
     <section id="why-coding-section" className="py-16 sm:py-24 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
+        <div className="max-w-3xl mx-auto mb-5 sm:mb-14 space-y-2 sm:space-y-3 sm:text-center">
           <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('whycode.eyebrow')}</p>
           <h2 className="text-3xl sm:text-4xl font-black text-[#041A5A] tracking-tight leading-tight text-balance">{t('whycode.title')}</h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-14 items-center">
           {/* Illustration: SPI classroom artwork framed with floating skill badges */}
-          <div className="lg:col-span-6 relative px-3 sm:px-6">
-            <div className="absolute -inset-2 sm:inset-0 rounded-[40px] bg-gradient-to-br from-[#DCEBFF] via-[#EEF4FF] to-white rotate-[-3deg]" aria-hidden="true" />
-            <div className="relative rounded-[28px] overflow-hidden shadow-[0_30px_60px_-36px_rgba(4,26,90,0.55)] border-4 border-white">
+          <div className="lg:col-span-6 relative sm:px-6">
+            <div className="absolute hidden sm:block sm:inset-0 rounded-[40px] bg-gradient-to-br from-[#DCEBFF] via-[#EEF4FF] to-white rotate-[-3deg]" aria-hidden="true" />
+            <div className="relative rounded-2xl sm:rounded-[28px] overflow-hidden sm:shadow-[0_30px_60px_-36px_rgba(4,26,90,0.55)] sm:border-4 border-white">
               <img
                 src={asset('assets/homepage/homepage-why-coding.webp')}
                 alt={t('whycode.image_alt')}
-                className="w-full h-auto aspect-[3/2] object-cover"
+                className="w-full h-auto aspect-[2/1] sm:aspect-[3/2] object-cover"
                 loading="lazy"
                 decoding="async"
                 width={1200}
                 height={799}
               />
             </div>
-            <div className="absolute -left-1 sm:-left-3 top-6 sm:top-10 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-[0_14px_30px_-16px_rgba(4,26,90,0.45)]" aria-hidden="true">
+            <div className="absolute hidden sm:flex -left-1 sm:-left-3 top-6 sm:top-10 items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-[0_14px_30px_-16px_rgba(4,26,90,0.45)]" aria-hidden="true">
               <SpiIcon name="terminal" size={30} animate="none" />
               <span className="text-xs font-black text-[#041A5A] font-mono">print("Hi!")</span>
             </div>
-            <div className="absolute -right-1 sm:-right-3 bottom-8 sm:bottom-12 flex items-center gap-2 rounded-2xl bg-[#1870FF] px-3 py-2 shadow-[0_14px_30px_-16px_rgba(4,26,90,0.6)]" aria-hidden="true">
+            <div className="absolute hidden sm:flex -right-1 sm:-right-3 bottom-8 sm:bottom-12 items-center gap-2 rounded-2xl bg-[#1870FF] px-3 py-2 shadow-[0_14px_30px_-16px_rgba(4,26,90,0.6)]" aria-hidden="true">
               <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center"><SpiIcon name="ai" size={22} animate="none" /></span>
               <span className="text-xs font-black text-white">AI-Native</span>
             </div>
-            <span className="absolute right-10 -top-3 w-10 h-10 rounded-full bg-[#FFC928]" aria-hidden="true" />
+            <span className="absolute hidden sm:block right-10 -top-3 w-10 h-10 rounded-full bg-[#FFC928]" aria-hidden="true" />
           </div>
 
           {/* Accordion */}

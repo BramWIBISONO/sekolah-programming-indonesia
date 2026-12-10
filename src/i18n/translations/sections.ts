@@ -187,6 +187,30 @@ export const sectionTranslations: Record<string, TriText> = {
     zh: '来自与 SPI 合作的教育工作者和学校领导的分享。',
   },
 
+  /* ---------- Phone home (app-style top) ---------- */
+  'mhome.title': { id: 'Belajar coding, robotik & AI untuk anak', en: 'Coding, robotics & AI for kids', zh: '少儿编程、机器人与 AI 学习' },
+  'mhome.sub': { id: 'Sekolah Programming Indonesia · 5 cabang & online', en: 'Sekolah Programming Indonesia · 5 branches & online', zh: '印尼编程学校 · 5 个分校及线上课程' },
+  'mhome.search': { id: 'Cari kelas yang cocok untuk anak', en: 'Find the right class for your child', zh: '为孩子找到合适的课程' },
+  'mhome.b1.eyebrow': { id: 'Kelas percobaan', en: 'Trial class', zh: '体验课' },
+  'mhome.b1.title': { id: 'Coba kelas gratis di SPI', en: 'Try a free class at SPI', zh: '免费体验 SPI 课程' },
+  'mhome.b1.cta': { id: 'Daftar gratis', en: 'Sign up free', zh: '免费报名' },
+  'mhome.b2.eyebrow': { id: 'Penasihat Program', en: 'Program Advisor', zh: '课程顾问' },
+  'mhome.b2.title': { id: 'Bingung mulai dari kelas mana?', en: 'Not sure which class to start with?', zh: '不知道从哪门课开始？' },
+  'mhome.b2.cta': { id: 'Cari tahu', en: 'Find out', zh: '立即了解' },
+  'mhome.b3.eyebrow': { id: 'Ebook gratis', en: 'Free ebook', zh: '免费电子书' },
+  'mhome.b3.title': { id: 'Berpikir Seperti Programmer', en: 'Think Like a Programmer', zh: '像程序员一样思考' },
+  'mhome.b3.cta': { id: 'Minta ebook', en: 'Get the ebook', zh: '获取电子书' },
+  'mhome.b4.eyebrow': { id: 'Karya siswa', en: 'Student work', zh: '学生作品' },
+  'mhome.b4.title': { id: 'Belajar lewat proyek nyata', en: 'Learning through real projects', zh: '通过真实项目学习' },
+  'mhome.b4.cta': { id: 'Lihat karya', en: 'See projects', zh: '查看作品' },
+  'mhome.menu.codeverse': { id: 'Game coding', en: 'Coding games', zh: '编程游戏' },
+  'mhome.menu.locations': { id: 'Lokasi', en: 'Locations', zh: '分校' },
+  'mhome.menu.events': { id: 'Acara', en: 'Events', zh: '活动' },
+  'mhome.menu.articles': { id: 'Artikel', en: 'Articles', zh: '文章' },
+  'mhome.trust.trial': { id: 'Kelas gratis', en: 'Free trial', zh: '免费体验' },
+  'mhome.trust.online': { id: 'Tatap muka & online', en: 'In person & online', zh: '线下及线上' },
+  'mhome.trust.report': { id: 'Laporan tiap level', en: 'Report every level', zh: '每级学习报告' },
+
   /* ---------- Find SPI near you ---------- */
   'find.heading': { id: 'Temukan SPI di Dekat Anda', en: 'Find SPI Near You', zh: '寻找您附近的 SPI' },
   'find.desc': {
