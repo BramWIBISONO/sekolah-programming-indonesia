@@ -10,7 +10,7 @@ import { SITE_URL } from './seo';
 import { SPI_LOCATIONS, locationName } from '../data/locations';
 import { FAQ_DATA } from '../data/faqData';
 import type { SpiArticle } from '../data/spiArticles';
-import { CITY_PAGES, CORE_CLASSES, HOW_TO_START, type CityPage } from '../data/cityPages';
+import { CITY_PAGES, CITY_PROGRAMS, HOW_TO_START, type CityPage } from '../data/cityPages';
 
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -82,8 +82,9 @@ ${a.sections.map((s) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${(s.pa
 /** A branch page: intro, what is taught, how to start, address and FAQ. */
 const cityBlock = (c: CityPage) => `
 <p>${esc(c.intro)}</p>
-<h2>Yang dipelajari anak di SPI ${esc(c.location.city)}</h2>
-<ol>${CORE_CLASSES.map((k) => `<li><strong>${esc(k.name)}</strong>${k.desc ? `: ${esc(k.desc)}` : ''}</li>`).join('')}</ol>
+<h2>Program SPI di ${esc(c.location.city)}</h2>
+${CITY_PROGRAMS.map((p) => `<h3>${link(p.path, p.name)} (${esc(p.audience)})</h3><p>${esc(p.text)}</p>${p.groups.map((g) => `${p.groups.length > 1 ? `<h4>${esc(g.label)}</h4>` : ''}${list(g.items.map((i) => `<strong>${esc(i.name)}</strong>${i.desc ? `: ${esc(i.desc)}` : ''}`))}`).join('')}`).join('')}
+${c.videoUrl ? `<p><a href="${c.videoUrl}">Video dari SPI ${esc(c.location.city)} di Instagram</a></p>` : ''}
 <h2>Cara mulai belajar</h2>
 <ol>${HOW_TO_START.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
 <h2>Alamat</h2>

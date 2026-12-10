@@ -388,3 +388,8 @@ button:not(:disabled):not([aria-disabled='true']):active {
   }
 }
 
+
+/* Tab panels (e.g. programs on the branch pages) slide in softly when switched. */
+@keyframes spi-panel-in { from { opacity: 0; transform: translateY(6px); } }
+.spi-panel-in { animation: spi-panel-in .28s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .spi-panel-in { animation: none; } }

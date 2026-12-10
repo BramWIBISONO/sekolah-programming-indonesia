@@ -263,7 +263,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTrial }) => {
             <ul className="flex flex-wrap gap-x-3 text-xs text-blue-100">
               {CITY_PAGES.map((c) => (
                 <li key={c.slug}>
-                  <a href={c.path} onClick={(e) => { e.preventDefault(); onNavigate(c.path); }} data-track={`Footer - Lokasi ${c.location.city}`} className="hover:text-white transition-colors">
+                  <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + c.path} onClick={(e) => { e.preventDefault(); onNavigate(c.path); }} data-track={`Footer - Lokasi ${c.location.city}`} className="hover:text-white transition-colors">
                     {c.location.city}
                   </a>
                 </li>
