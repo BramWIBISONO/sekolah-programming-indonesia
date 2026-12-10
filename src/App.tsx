@@ -18,6 +18,7 @@ import { PhoneCollapse } from './components/common/PhoneCollapse';
 import { startClickTracking, trackPageView } from './features/analytics/clickTracker';
 import { SPI_CONFIG } from './constants/config';
 import { getArticle } from './data/spiArticles';
+import { cityPageByPath } from './data/cityPages';
 import { applyPageSeo } from './utils/seo';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
 
@@ -44,6 +45,7 @@ const HomepagePartnerLogosSection = lazyPreload(() => import('./components/secti
 const FindSPINearYouSection = lazyPreload(() => import('./components/sections/FindSPINearYouSection').then(({ FindSPINearYouSection }) => ({ default: FindSPINearYouSection })));
 const CodeversePage = lazyPreload(() => import('./components/discover/CodeversePage').then(({ CodeversePage }) => ({ default: CodeversePage })));
 const CodeverseTeaser = lazyPreload(() => import('./components/discover/CodeversePage').then(({ CodeverseTeaser }) => ({ default: CodeverseTeaser })));
+const CityPage = lazyPreload(() => import('./components/pages/CityPage').then(({ CityPage }) => ({ default: CityPage })));
 const ProgramSelectorSection = lazyPreload(() => import('./components/sections/ProgramSelectorSection').then(({ ProgramSelectorSection }) => ({ default: ProgramSelectorSection })));
 const WhySPIVideoSection = lazyPreload(() => import('./components/sections/WhySPIVideoSection').then(({ WhySPIVideoSection }) => ({ default: WhySPIVideoSection })));
 const ClassSelectionSection = lazyPreload(() => import('./components/sections/ClassSelectionSection').then(({ ClassSelectionSection }) => ({ default: ClassSelectionSection })));
@@ -157,10 +159,11 @@ function AppContent() {
   useEffect(() => {
     const page = SEO_PAGES[currentPath];
     const article = currentPath.startsWith('/artikel/') ? getArticle(currentPath.slice('/artikel/'.length)) : undefined;
+    const city = cityPageByPath(currentPath);
     applyPageSeo({
       path: currentPath,
-      title: article ? `${article.title} | Sekolah Programming Indonesia` : page ? t(page.title) : t('seo.home.title'),
-      description: article ? article.excerpt : page ? t(page.desc) : t('seo.home.desc'),
+      title: city ? city.title : article ? `${article.title} | Sekolah Programming Indonesia` : page ? t(page.title) : t('seo.home.title'),
+      description: city ? city.description : article ? article.excerpt : page ? t(page.desc) : t('seo.home.desc'),
       noindex: NOINDEX_PREFIXES.some((prefix) => currentPath === prefix || currentPath.startsWith(prefix + '/')),
       canonicalPath: CANONICAL_OVERRIDES[currentPath],
     });
@@ -471,6 +474,10 @@ function AppContent() {
 
         {currentPath === '/galeri' && (
           <GalleryPage onBack={() => handleNavigate('/')} onOpenTrial={() => handleOpenTrial('SPI Core')} onNavigate={handleNavigate} />
+        )}
+
+        {cityPageByPath(currentPath) && (
+          <CityPage page={cityPageByPath(currentPath)!} onOpenTrial={() => handleOpenTrial('SPI Core')} onNavigate={handleNavigate} />
         )}
 
         {currentPath.startsWith('/artikel/') && (

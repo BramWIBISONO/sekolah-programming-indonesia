@@ -9,6 +9,8 @@
 import { SITE_URL } from './seo';
 import { SPI_LOCATIONS, locationName } from '../data/locations';
 import { FAQ_DATA } from '../data/faqData';
+import type { SpiArticle } from '../data/spiArticles';
+import { CITY_PAGES, CORE_CLASSES, HOW_TO_START, type CityPage } from '../data/cityPages';
 
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -68,18 +70,90 @@ ${list(CURRICULUM.map(esc))}
 ${FAQ_DATA.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}
 </section>`;
 
+const cityLinks = () => `<p>Lokasi SPI: ${CITY_PAGES.map((c) => link(c.path, 'Kursus coding anak ' + c.location.city)).join(' · ')}</p>`;
+
+/** The full text of an article, so search engines and AI assistants can read and quote it. */
+const articleBlock = (a: SpiArticle) => `
+<article>
+<p>${esc(a.category)}</p>
+${a.sections.map((s) => `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${(s.paragraphs ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.bullets ? list(s.bullets.map(esc)) : ''}`).join('\n')}
+</article>`;
+
+/** A branch page: intro, what is taught, how to start, address and FAQ. */
+const cityBlock = (c: CityPage) => `
+<p>${esc(c.intro)}</p>
+<h2>Yang dipelajari anak di SPI ${esc(c.location.city)}</h2>
+<ol>${CORE_CLASSES.map((k) => `<li><strong>${esc(k.name)}</strong>${k.desc ? `: ${esc(k.desc)}` : ''}</li>`).join('')}</ol>
+<h2>Cara mulai belajar</h2>
+<ol>${HOW_TO_START.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
+<h2>Alamat</h2>
+<p>${esc(locationName(c.location))}: ${esc(c.location.address)}</p>
+<h2>Pertanyaan orang tua di ${esc(c.location.city)}</h2>
+${c.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`;
+
 /** The HTML that goes inside <div id="root"> for one page. */
-export const staticBody = (route: string, title: string, description: string) => `
+export const staticBody = (route: string, title: string, description: string, extra?: { article?: SpiArticle; city?: CityPage }) => `
 <div class="spi-static">
 <nav aria-label="Menu">${NAV.map(([path, label]) => link(path, label)).join(' · ')}</nav>
 <main>
-<h1>${esc(title)}</h1>
+<h1>${esc(extra?.city ? extra.city.h1 : title)}</h1>
 <p>${esc(description)}</p>
 ${route === '/' ? homeBlock() : ''}
+${extra?.article ? articleBlock(extra.article) : ''}
+${extra?.city ? cityBlock(extra.city) : ''}
 ${aboutBlock()}
+${cityLinks()}
 <p>${link('/classes', 'Coba kelas gratis di SPI')}</p>
 </main>
 </div>`;
+
+const crumbs = (items: Array<[string, string]>) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path })),
+});
+
+/** BlogPosting + breadcrumb for an article page. */
+export const articleJsonLd = (a: SpiArticle) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: a.title,
+      description: a.excerpt,
+      articleSection: a.category,
+      inLanguage: 'id',
+      url: `${SITE_URL}/artikel/${a.slug}`,
+      mainEntityOfPage: `${SITE_URL}/artikel/${a.slug}`,
+      author: { '@type': 'Organization', name: 'Tim Sekolah Programming Indonesia', url: SITE_URL + '/' },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      image: `${SITE_URL}/assets/homepage/homepage-hero.webp`,
+    },
+    crumbs([['Beranda', '/'], ['Blog', '/blog'], [a.title, `/artikel/${a.slug}`]]),
+  ],
+});
+
+/** The branch as a local school, its FAQ, and a breadcrumb. */
+export const cityJsonLd = (c: CityPage) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${SITE_URL}${c.path}#branch`,
+      name: locationName(c.location),
+      description: c.description,
+      url: SITE_URL + c.path,
+      telephone: SPI_FACTS.whatsapp,
+      email: SPI_FACTS.email,
+      address: { '@type': 'PostalAddress', streetAddress: c.location.address, addressLocality: c.location.city, addressRegion: c.region, postalCode: c.postalCode, addressCountry: 'ID' },
+      areaServed: c.location.city,
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${locationName(c.location)}, ${c.location.address}`)}`,
+      makesOffer: PRODUCTS.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Course', name: p.name, url: SITE_URL + p.path } })),
+    },
+    { '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    crumbs([['Beranda', '/'], [`Kursus coding anak ${c.location.city}`, c.path]]),
+  ],
+});
 
 /** FAQPage structured data for the home page, from the same questions the page shows. */
 export const faqJsonLd = () => JSON.stringify({

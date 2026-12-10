@@ -24,6 +24,226 @@ export interface SpiArticle {
 
 export const SPI_ARTICLES: SpiArticle[] = [
   {
+    slug: 'usia-berapa-anak-mulai-belajar-coding',
+    category: 'Untuk Orang Tua',
+    icon: 'grad',
+    title: 'Usia berapa anak sebaiknya mulai belajar coding?',
+    excerpt: 'Tidak ada satu usia yang paling tepat. Yang menentukan adalah bentuk kegiatannya: logika tanpa layar untuk anak kecil, blok untuk SD, lalu kode teks untuk remaja.',
+    sections: [
+      {
+        heading: 'Jawaban singkat',
+        paragraphs: [
+          'Anak bisa mulai belajar dasar coding sejak usia prasekolah, asalkan bentuknya sesuai usia. Di usia dini, yang dilatih adalah cara berpikirnya (urutan, pola, sebab-akibat) lewat permainan dan benda nyata, bukan mengetik kode. Kode teks seperti Python biasanya lebih nyaman dipelajari setelah anak lancar membaca, mengetik, dan bisa fokus lebih lama.',
+        ],
+      },
+      {
+        heading: 'Tahapan yang umum dipakai',
+        bullets: [
+          'Usia dini (prasekolah): logika dan urutan lewat balok, kartu, dan robot mainan, tanpa layar. Di SPI, tahap ini disebut Preschool dan memakai Lego Feelo.',
+          'Awal SD: coding berbasis blok seperti Scratch dan mBlock. Anak menyusun perintah seperti puzzle, jadi tidak terhambat kemampuan mengetik.',
+          'Akhir SD: proyek yang lebih besar dengan blok, robotik (misalnya Arduino dengan mBlock), dan aplikasi HP dengan MIT App Inventor.',
+          'SMP dan SMA: kode teks seperti Python dan JavaScript, web development, Internet of Things, dan data science.',
+        ],
+      },
+      {
+        heading: 'Tanda anak siap naik ke kode teks',
+        bullets: [
+          'Sudah nyaman mengetik dan membaca instruksi sendiri.',
+          'Bisa membuat proyek blok sendiri, bukan hanya mengikuti tutorial.',
+          'Paham konsep perulangan dan kondisi (jika… maka…).',
+          'Tidak mudah menyerah saat programnya belum berjalan.',
+        ],
+      },
+      {
+        heading: 'Lebih penting dari usia: minat dan kebiasaan berpikir',
+        paragraphs: [
+          'Anak yang mulai di usia 12 tahun dengan minat yang kuat bisa berkembang lebih cepat daripada anak yang dipaksa mulai lebih awal. Karena itu, pilih kegiatan yang membuat anak ingin mencoba lagi: membuat game kecil, menggerakkan robot, atau membuat aplikasi untuk keluarganya.',
+          'Cara berpikir komputasional (memecah masalah, mengenali pola, menyederhanakan, menyusun langkah) bisa dilatih kapan saja, bahkan tanpa komputer.',
+        ],
+      },
+      {
+        heading: 'Langkah berikutnya',
+        paragraphs: [
+          'Belum yakin anak harus mulai dari kelas mana? Coba Penasihat Program di halaman Jelajahi SPI, atau ikuti kelas percobaan gratis supaya mentor bisa melihat minat dan kemampuan anak secara langsung.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'scratch-atau-python-dulu-untuk-anak',
+    category: 'Coding untuk Anak',
+    icon: 'build',
+    title: 'Scratch atau Python: mana yang lebih dulu untuk anak?',
+    excerpt: 'Untuk anak SD, Scratch hampir selalu lebih dulu. Untuk remaja yang sudah lancar mengetik, Python bisa langsung dipelajari. Ini cara memutuskannya.',
+    sections: [
+      {
+        heading: 'Jawaban singkat',
+        paragraphs: [
+          'Untuk anak usia SD, mulailah dari Scratch atau coding berbasis blok lain. Anak bisa fokus pada logika (urutan, perulangan, kondisi) tanpa terganggu salah ketik. Untuk remaja yang sudah lancar mengetik dan berpikir abstrak, Python bisa langsung menjadi bahasa pertama.',
+        ],
+      },
+      {
+        heading: 'Perbedaan utama',
+        bullets: [
+          'Scratch: perintah berupa blok yang disusun dengan drag and drop. Hasilnya langsung terlihat sebagai animasi atau game. Kesalahan penulisan hampir tidak mungkin terjadi.',
+          'Python: perintah ditulis sebagai teks. Lebih fleksibel dan dipakai di dunia kerja (data, AI, otomatisasi), tetapi menuntut ketelitian dalam penulisan dan membaca pesan error.',
+          'Konsepnya sama: variabel, perulangan, kondisi, dan fungsi ada di keduanya. Yang dipelajari di Scratch tidak terbuang saat pindah ke Python.',
+        ],
+      },
+      {
+        heading: 'Kapan langsung ke Python',
+        bullets: [
+          'Usia remaja dan sudah nyaman mengetik.',
+          'Tertarik pada data, AI, otomatisasi, atau soal logika dan kompetisi.',
+          'Sudah pernah membuat proyek sendiri dengan blok dan mulai merasa blok terlalu terbatas.',
+        ],
+      },
+      {
+        heading: 'Jembatan di antara keduanya',
+        paragraphs: [
+          'Ada langkah tengah yang membantu: membuat aplikasi HP dengan MIT App Inventor (masih berbasis blok, tetapi hasilnya aplikasi sungguhan) atau robotik dengan mBlock. Di kurikulum SPI Core, jalurnya berurutan: Block-Based Programming, Robotics, Mobile App Development, lalu AI with MIT App Inventor dan Python.',
+        ],
+      },
+      {
+        heading: 'Cara cepat memutuskan',
+        paragraphs: [
+          'Minta anak membuat satu proyek kecil di Scratch selama satu minggu. Jika ia cepat bosan karena blok terasa terlalu mudah, itu tanda siap mencoba Python. Jika ia masih asyik bereksperimen dengan blok, biarkan ia membangun fondasi di sana dulu.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cara-memilih-kursus-coding-anak',
+    category: 'Untuk Orang Tua',
+    icon: 'community',
+    title: 'Cara memilih kursus coding anak: 8 hal yang perlu dicek orang tua',
+    excerpt: 'Daftar periksa sebelum mendaftarkan anak ke kursus coding atau robotik, dari kurikulum dan proyek sampai laporan perkembangan.',
+    sections: [
+      {
+        heading: 'Ringkasan',
+        paragraphs: [
+          'Kursus coding yang baik tidak hanya mengajarkan cara memakai satu aplikasi. Ia punya kurikulum bertahap, membuat anak menghasilkan proyek nyata, melatih cara berpikir, dan memberi orang tua gambaran jelas tentang perkembangan anak. Delapan pertanyaan di bawah ini membantu membandingkan pilihan yang ada.',
+        ],
+      },
+      {
+        heading: 'Daftar periksa',
+        bullets: [
+          'Kurikulumnya bertahap? Harus jelas anak mulai dari mana dan naik ke mana (misalnya dari blok ke robotik, aplikasi, lalu kode teks).',
+          'Ada penempatan level? Anak yang sudah berpengalaman sebaiknya tidak mengulang dari nol, dan pemula tidak langsung dilempar ke materi sulit.',
+          'Anak membuat proyek nyata? Tanyakan contoh karya siswa: game, aplikasi, robot, atau website yang benar-benar berjalan.',
+          'Melatih cara berpikir, bukan menghafal? Cari pendekatan seperti computational thinking: memecah masalah, mengenali pola, dan memperbaiki kesalahan (debugging).',
+          'Ada kelas percobaan? Kelas percobaan memberi kesempatan anak merasakan suasana belajar dan mentor menilai titik mulainya.',
+          'Orang tua mendapat laporan? Laporan perkembangan tertulis membantu orang tua tahu apa yang sudah dikuasai dan apa langkah berikutnya.',
+          'Bisa tatap muka dan online? Pilihan keduanya memudahkan saat jadwal atau lokasi berubah.',
+          'Ada jalur lanjutan? Pastikan anak yang semakin mahir punya kelas berikutnya, misalnya AI, data, atau software engineering.',
+        ],
+      },
+      {
+        heading: 'Pertanyaan yang bisa diajukan saat kelas percobaan',
+        bullets: [
+          '"Anak saya sebaiknya mulai dari level mana, dan kenapa?"',
+          '"Proyek apa yang akan ia buat di akhir level ini?"',
+          '"Bagaimana mentor membantu saat anak menemui kesulitan?"',
+          '"Seperti apa laporan perkembangan yang saya terima?"',
+        ],
+      },
+      {
+        heading: 'Langkah berikutnya',
+        paragraphs: [
+          'Di SPI, kurikulum SPI Core berjalan bertahap dari Preschool sampai Data Science, anak mengerjakan proyek dengan metode Think → Build → Innovate, dan orang tua menerima student report di akhir setiap level. Kelas percobaan bisa dicoba gratis.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'belajar-robotik-untuk-anak-apa-yang-dipelajari',
+    category: 'Robotics & Engineering',
+    icon: 'engineering',
+    title: 'Belajar robotik untuk anak: apa yang dipelajari dan perlu persiapan apa?',
+    excerpt: 'Robotik menggabungkan logika coding dengan benda nyata: sensor, motor, dan rangkaian. Ini yang dipelajari anak dan yang perlu disiapkan orang tua.',
+    sections: [
+      {
+        heading: 'Apa itu belajar robotik?',
+        paragraphs: [
+          'Belajar robotik berarti membuat program yang menggerakkan benda nyata. Anak menulis perintah, robot menjalankannya, lalu anak melihat sendiri apakah hasilnya sesuai rencana. Umpan balik langsung ini membuat konsep seperti perulangan dan kondisi lebih mudah dipahami daripada di layar saja.',
+        ],
+      },
+      {
+        heading: 'Yang dipelajari anak',
+        bullets: [
+          'Input dan output: sensor (cahaya, jarak, suara) sebagai input, motor dan lampu sebagai output.',
+          'Logika kondisi: "jika ada halangan di depan, belok".',
+          'Rangkaian dasar: menghubungkan komponen ke papan seperti Arduino Uno dengan aman.',
+          'Debugging di dunia nyata: membedakan apakah masalahnya ada di program, kabel, atau posisi sensor.',
+          'Kerja proyek: merancang, membangun, menguji, lalu memperbaiki.',
+        ],
+      },
+      {
+        heading: 'Perlu beli kit robot sendiri?',
+        paragraphs: [
+          'Tidak harus di awal. Banyak kelas menyediakan perangkat saat belajar. Untuk latihan di rumah, simulator online seperti Wokwi bisa dipakai untuk mencoba rangkaian Arduino tanpa komponen fisik. Belilah perangkat setelah anak terlihat konsisten tertarik.',
+        ],
+      },
+      {
+        heading: 'Dari robotik ke Internet of Things',
+        paragraphs: [
+          'Setelah memahami sensor dan motor, langkah berikutnya adalah menghubungkan alat ke internet: lampu yang bisa dinyalakan dari HP, atau sensor yang mengirim data. Di kurikulum SPI Core, jalurnya dimulai dari Robotics (Arduino Uno dan mBlock) lalu berlanjut ke Internet of Things.',
+        ],
+      },
+      {
+        heading: 'Langkah berikutnya',
+        paragraphs: [
+          'Jika anak suka merakit dan penasaran cara kerja alat, robotik bisa menjadi pintu masuk yang menyenangkan ke dunia coding. Coba kelas percobaan gratis di SPI untuk melihat apakah anak menikmatinya.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kelas-coding-anak-online-atau-tatap-muka',
+    category: 'Untuk Orang Tua',
+    icon: 'projects',
+    title: 'Kelas coding anak: online atau tatap muka?',
+    excerpt: 'Keduanya bisa efektif. Pilihannya bergantung pada usia anak, jenis materi (misalnya robotik), jarak, dan kebiasaan belajar anak.',
+    sections: [
+      {
+        heading: 'Jawaban singkat',
+        paragraphs: [
+          'Kelas tatap muka biasanya lebih cocok untuk anak yang lebih kecil, materi yang memakai perangkat fisik seperti robotik, dan anak yang butuh pendampingan langsung. Kelas online cocok untuk anak yang sudah bisa mengikuti instruksi di layar, materi berbasis komputer seperti Scratch, Python, dan web, serta keluarga yang jauh dari cabang.',
+        ],
+      },
+      {
+        heading: 'Kelebihan kelas tatap muka',
+        bullets: [
+          'Mentor bisa melihat langsung layar dan cara kerja anak.',
+          'Perangkat robotik dan komponen tersedia di kelas.',
+          'Anak berinteraksi dengan teman sebaya dan belajar presentasi karya.',
+        ],
+      },
+      {
+        heading: 'Kelebihan kelas online',
+        bullets: [
+          'Tidak perlu waktu perjalanan.',
+          'Bisa diikuti dari kota mana pun.',
+          'Anak terbiasa belajar mandiri memakai alat digital.',
+        ],
+      },
+      {
+        heading: 'Persiapan kelas online di rumah',
+        bullets: [
+          'Laptop atau komputer (bukan hanya HP) dan koneksi internet yang stabil.',
+          'Tempat duduk yang tenang selama kelas berlangsung.',
+          'Orang tua mendampingi di beberapa pertemuan awal untuk membantu hal teknis.',
+        ],
+      },
+      {
+        heading: 'Di SPI',
+        paragraphs: [
+          'SPI membuka kelas tatap muka di cabang Jakarta Barat, Surabaya, Malang, Solo, dan Yogyakarta, serta kelas online dengan kurikulum yang sama. Kelas percobaan gratis bisa membantu menentukan format yang paling nyaman untuk anak.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'computational-thinking-lebih-dari-coding',
     category: 'Computational Thinking',
     icon: 'think',

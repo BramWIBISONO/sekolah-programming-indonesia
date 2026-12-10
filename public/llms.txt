@@ -54,3 +54,18 @@ Key facts:
 - [About SPI](https://www.sekolahprogrammingindonesia.com/about)
 - [Partnership](https://www.sekolahprogrammingindonesia.com/partnership)
 - [Blog](https://www.sekolahprogrammingindonesia.com/blog)
+
+## Branch pages (one per city)
+- [Kursus coding anak Jakarta Barat](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-jakarta-barat)
+- [Kursus coding anak Surabaya](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-surabaya)
+- [Kursus coding anak Malang](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-malang)
+- [Kursus coding anak Solo](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-solo)
+- [Kursus coding anak Yogyakarta](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-yogyakarta)
+
+## Guides for parents (Indonesian)
+- [Usia berapa anak sebaiknya mulai belajar coding?](https://www.sekolahprogrammingindonesia.com/artikel/usia-berapa-anak-mulai-belajar-coding)
+- [Scratch atau Python: mana yang lebih dulu untuk anak?](https://www.sekolahprogrammingindonesia.com/artikel/scratch-atau-python-dulu-untuk-anak)
+- [Cara memilih kursus coding anak: 8 hal yang perlu dicek](https://www.sekolahprogrammingindonesia.com/artikel/cara-memilih-kursus-coding-anak)
+- [Belajar robotik untuk anak](https://www.sekolahprogrammingindonesia.com/artikel/belajar-robotik-untuk-anak-apa-yang-dipelajari)
+- [Kelas coding anak: online atau tatap muka?](https://www.sekolahprogrammingindonesia.com/artikel/kelas-coding-anak-online-atau-tatap-muka)
+- [Program advisor (which class to start with)](https://www.sekolahprogrammingindonesia.com/discover): answers a few questions about age, interest and experience and names one SPI class to start with, with reasons.

@@ -3,6 +3,7 @@ import { ASSETS } from '../constants/assets';
 import { Phone, Mail, Globe, Instagram, Youtube, Linkedin } from 'lucide-react';
 import { useLanguage } from '../i18n';
 import { SPI_CONFIG } from '../constants/config';
+import { CITY_PAGES } from '../data/cityPages';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -257,6 +258,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTrial }) => {
                   sekolahprogrammingindonesia.com
                 </a>
               </li>
+            </ul>
+            <h4 className="pt-3 text-sm font-bold text-white">{t('footer.locations')}</h4>
+            <ul className="flex flex-wrap gap-x-3 text-xs text-blue-100">
+              {CITY_PAGES.map((c) => (
+                <li key={c.slug}>
+                  <a href={c.path} onClick={(e) => { e.preventDefault(); onNavigate(c.path); }} data-track={`Footer - Lokasi ${c.location.city}`} className="hover:text-white transition-colors">
+                    {c.location.city}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

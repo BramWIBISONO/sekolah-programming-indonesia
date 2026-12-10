@@ -81,7 +81,7 @@ Aturan: judul maks 30 karakter, deskripsi maks 90 karakter (Google & Microsoft).
 ### Bahasa Indonesia (utama)
 
 **Judul (pilih 10–15 untuk Responsive Search Ad)**
-1. Kursus Coding Anak 4–18 Tahun
+1. Kursus Coding Anak & Remaja
 2. Coba Kelas Gratis di SPI
 3. Sekolah Programming Indonesia
 4. Les Robotik & Coding Anak
@@ -89,7 +89,7 @@ Aturan: judul maks 30 karakter, deskripsi maks 90 karakter (Google & Microsoft).
 6. Kelas Online & Tatap Muka
 7. Cabang di 5 Kota
 8. Belajar Coding Lewat Proyek
-9. Mulai dari Usia 4 Tahun
+9. Mulai dari Usia Dini
 10. Bingung Pilih Kelas? Tes Dulu
 11. Ebook Gratis untuk Orang Tua
 12. Kurikulum Bertahap per Usia
@@ -105,7 +105,7 @@ Aturan: judul maks 30 karakter, deskripsi maks 90 karakter (Google & Microsoft).
 
 ### English
 
-**Headlines**: Coding Classes for Kids · Free Trial Class at SPI · Robotics & AI for Kids · Online or In-Person Classes · Scratch, Python & Robotics · Ages 4 to 18
+**Headlines**: Coding Classes for Kids · Free Trial Class at SPI · Robotics & AI for Kids · Online or In-Person Classes · Scratch, Python & Robotics · Kids & Teens
 **Descriptions**:
 1. Kids learn coding, robotics and AI through real projects. The first class is free.
 2. Classes in Jakarta Barat, Surabaya, Malang, Solo, Yogyakarta, or online from home.

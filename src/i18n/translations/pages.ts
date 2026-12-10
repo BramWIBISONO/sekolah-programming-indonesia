@@ -273,6 +273,7 @@ export const pageTranslations: Record<string, TriText> = {
   'footer.links': { id: 'Tautan', en: 'Quick Links', zh: '快速链接' },
   'footer.support': { id: 'Bantuan', en: 'Support', zh: '支持' },
   'footer.contact': { id: 'Kontak', en: 'Contact', zh: '联系我们' },
+  'footer.locations': { id: 'Lokasi SPI', en: 'SPI locations', zh: 'SPI 分校' },
   'footer.help': { id: 'Pusat Bantuan', en: 'Help Center', zh: '帮助中心' },
   'footer.privacy': { id: 'Kebijakan Privasi', en: 'Privacy Policy', zh: '隐私政策' },
   'footer.terms': { id: 'Syarat Layanan', en: 'Terms of Service', zh: '服务条款' },
