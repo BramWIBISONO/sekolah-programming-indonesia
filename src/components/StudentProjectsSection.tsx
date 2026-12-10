@@ -55,38 +55,38 @@ export const StudentProjectsSection: React.FC = () => {
     : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.28 } };
 
   return (
-    <section id="student-projects-section" className="py-16 sm:py-24 bg-white">
+    <section id="student-projects-section" className="py-8 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end mb-10 sm:mb-12">
-          <div className="lg:col-span-7 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 sm:gap-4 lg:gap-12 items-end mb-4 sm:mb-12">
+          <div className="lg:col-span-7 space-y-1.5 sm:space-y-4">
             <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('projects.eyebrow')}</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#041A5A] tracking-tight leading-[1.08] text-balance">
               {t('projects.title')}
             </h2>
           </div>
-          <p className="lg:col-span-5 text-base text-slate-600 leading-relaxed text-pretty">{t('projects.desc')}</p>
+          <p className="lg:col-span-5 text-[13px] sm:text-base text-slate-600 leading-relaxed text-pretty">{t('projects.desc')}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-4 sm:gap-y-8">
 
           {/* Featured video: nothing is layered over the player */}
-          <div className="lg:col-span-8 space-y-5">
-            <div className="rounded-[24px] overflow-hidden bg-slate-900 shadow-[0_30px_60px_-40px_rgba(4,26,90,0.6)]">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-5">
+            <div className="rounded-2xl sm:rounded-[24px] overflow-hidden bg-slate-900 sm:shadow-[0_30px_60px_-40px_rgba(4,26,90,0.6)]">
               {activeVideoId && (
                 <YouTubeEmbed key={activeVideoId} videoId={activeVideoId} title={titleOf(active.id)} autoplayWhenVisible />
               )}
             </div>
 
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={active.id} {...fade} className="space-y-2">
-                <p className="text-sm text-slate-500">
+              <motion.div key={active.id} {...fade} className="space-y-1 sm:space-y-2">
+                <p className="text-xs sm:text-sm text-slate-500">
                   <span className="font-bold text-[#1870FF]">{active.category}</span>
                   {active.studentName && <span> · {t('projects.by').replace('{name}', active.studentName)}</span>}
                 </p>
-                <h3 className="text-2xl sm:text-3xl font-black text-[#041A5A] tracking-tight leading-tight">{titleOf(active.id)}</h3>
-                {active.description && <p className="text-base text-slate-600 leading-relaxed max-w-3xl">{active.description}</p>}
+                <h3 className="text-[16px] sm:text-3xl font-black text-[#041A5A] tracking-tight leading-tight">{titleOf(active.id)}</h3>
+                {active.description && <p className="text-[13px] sm:text-base text-slate-600 leading-relaxed max-w-3xl line-clamp-2 sm:line-clamp-none">{active.description}</p>}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -119,7 +119,7 @@ export const StudentProjectsSection: React.FC = () => {
                     aria-controls="project-story-panel"
                     tabIndex={selected ? 0 : -1}
                     onClick={() => select(i)}
-                    className={`group relative w-[200px] sm:w-[220px] lg:w-full shrink-0 snap-start flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 lg:gap-3 p-2 lg:pr-3 rounded-2xl text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
+                    className={`group relative w-[148px] sm:w-[220px] lg:w-full shrink-0 snap-start flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 lg:gap-3 p-2 lg:pr-3 rounded-2xl text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
                       selected ? 'bg-[#EEF4FF]' : 'hover:bg-slate-50'
                     }`}
                   >
@@ -155,7 +155,7 @@ export const StudentProjectsSection: React.FC = () => {
             id="project-story-panel"
             role="tabpanel"
             aria-labelledby={`project-tab-${active.id}`}
-            className="lg:col-span-8"
+            className="hidden sm:block lg:col-span-8"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={active.id} {...fade}>

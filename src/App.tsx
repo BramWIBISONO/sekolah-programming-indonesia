@@ -257,10 +257,10 @@ function AppContent() {
 
             {/* 03. Think → Build → Innovate: Computational Thinking & Method Example */}
             <LazyMount>
-                <PhoneCollapse collapsedHeight={520}><ComputationalThinkingSection /></PhoneCollapse>
+                <ComputationalThinkingSection />
             </LazyMount>
             <LazyMount>
-                <PhoneCollapse collapsedHeight={480}><LearningExperienceSection /></PhoneCollapse>
+                <LearningExperienceSection />
             </LazyMount>
 
             {/* 04. Program SPI: 4 Core Offerings & Interactive Program Finder */}

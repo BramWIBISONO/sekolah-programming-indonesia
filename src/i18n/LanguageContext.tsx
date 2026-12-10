@@ -68,14 +68,16 @@ interface LanguageContextType {
   tIn: (lang: Language, key: string) => string;
 }
 
+const tIn = (lang: Language, key: string): string => TRANSLATIONS[lang][key] ?? TRANSLATIONS['id'][key] ?? key;
+
+// The default answers in Indonesian, so a component that ever renders outside the provider (or across a dev hot
+// reload of this module) shows text, never raw keys.
 const LanguageContext = createContext<LanguageContextType>({
   lang: 'id',
   setLang: () => {},
-  t: (key: string) => key,
-  tIn: (_lang: Language, key: string) => key,
+  t: (key: string) => tIn('id', key),
+  tIn,
 });
-
-const tIn = (lang: Language, key: string): string => TRANSLATIONS[lang][key] ?? TRANSLATIONS['id'][key] ?? key;
 
 const STORAGE_KEY = 'spi-language';
 

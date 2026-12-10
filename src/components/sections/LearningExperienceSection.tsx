@@ -141,31 +141,31 @@ export const LearningExperienceSection: React.FC = () => {
   };
 
   return (
-    <section id="method-section" className="py-16 sm:py-24 bg-[#F7F8FC]">
+    <section id="method-section" className="py-8 sm:py-24 bg-[#F7F8FC]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="max-w-3xl space-y-3 mb-10 sm:mb-12">
+        <div className="max-w-3xl space-y-1.5 sm:space-y-3 mb-4 sm:mb-12">
           <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('method.eyebrow')}</p>
           <h2 className="text-3xl sm:text-4xl font-black text-[#041A5A] tracking-tight leading-tight text-balance">{t('method.title')}</h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{t('method.desc')}</p>
+          <p className="text-[13px] sm:text-lg text-slate-600 leading-relaxed">{t('method.desc')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-start">
 
           {/* The real project video */}
           <figure className="md:col-span-7 space-y-3">
-            <div className="rounded-[24px] overflow-hidden bg-slate-900 shadow-[0_30px_60px_-40px_rgba(4,26,90,0.6)]">
+            <div className="rounded-2xl sm:rounded-[24px] overflow-hidden bg-slate-900 sm:shadow-[0_30px_60px_-40px_rgba(4,26,90,0.6)]">
               <YouTubeEmbed videoId={JULIUS_VIDEO_ID} title={t('method.example.video_title')} posterFirst />
             </div>
             <figcaption className="space-y-1">
-              <p className="text-base font-black text-[#041A5A]">{t('method.example.title')}</p>
-              <p className="text-sm text-slate-500">{t('method.example.credit')}</p>
+              <p className="text-[14px] sm:text-base font-black text-[#041A5A]">{t('method.example.title')}</p>
+              <p className="text-xs sm:text-sm text-slate-500">{t('method.example.credit')}</p>
             </figcaption>
           </figure>
 
           {/* How-it-works storyboard */}
-          <div className="md:col-span-5 space-y-5">
-            <div ref={sceneRef} className="rounded-[24px] bg-white border border-[#E3ECFA] p-3 sm:p-4">
+          <div className="md:col-span-5 space-y-3 sm:space-y-5">
+            <div ref={sceneRef} className="hidden sm:block rounded-[24px] bg-white border border-[#E3ECFA] p-3 sm:p-4">
               <div className="flex items-center justify-between gap-2 mb-2 px-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{t('method.example.badge')}</span>
                 {!reduce && (
@@ -183,30 +183,30 @@ export const LearningExperienceSection: React.FC = () => {
               <FeederScene phase={shownPhase} reduce={reduce} label={t('method.example.scene_alt')} />
             </div>
 
-            <ol className="space-y-1">
+            <ol className="space-y-1 max-sm:space-y-0 max-sm:divide-y max-sm:divide-slate-100 max-sm:rounded-2xl max-sm:bg-white max-sm:px-3.5 max-sm:ring-1 max-sm:ring-slate-100">
               {STAGES.map((s, i) => {
                 const reached = shownPhase >= i;
                 const current = shownPhase === i;
                 return (
                   <li
                     key={s}
-                    className={`relative pl-5 py-2.5 transition-opacity duration-500 ${reached ? 'opacity-100' : 'opacity-45'}`}
+                    className={`relative py-2.5 sm:pl-5 transition-opacity duration-500 ${reached ? 'opacity-100' : 'max-sm:opacity-100 opacity-45'}`}
                   >
                     <span
-                      className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full transition-colors duration-500 ${current ? 'bg-[#1870FF]' : reached ? 'bg-[#BFD5FF]' : 'bg-[#E3ECFA]'}`}
+                      className={`absolute left-0 top-2.5 bottom-2.5 hidden sm:block w-[3px] rounded-full transition-colors duration-500 ${current ? 'bg-[#1870FF]' : reached ? 'bg-[#BFD5FF]' : 'bg-[#E3ECFA]'}`}
                       aria-hidden="true"
                     />
-                    <p className="text-xs font-black uppercase tracking-widest text-[#1870FF]">
+                    <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#1870FF]">
                       <span className="text-slate-400 tabular-nums mr-2">{String(i + 1).padStart(2, '0')}</span>
                       {t(`method.${s}.title`)}
                     </p>
-                    <p className="mt-1 text-base sm:text-lg font-bold text-[#041A5A] leading-snug">{t(`method.example.${s}`)}</p>
+                    <p className="mt-0.5 sm:mt-1 text-[13.5px] sm:text-lg font-bold text-[#041A5A] leading-snug">{t(`method.example.${s}`)}</p>
                   </li>
                 );
               })}
             </ol>
 
-            <p className="text-sm text-slate-600 leading-relaxed border-t border-[#E3ECFA] pt-4">{t('method.example.fact')}</p>
+            <p className="hidden sm:block text-sm text-slate-600 leading-relaxed border-t border-[#E3ECFA] pt-4">{t('method.example.fact')}</p>
 
             <button
               type="button"

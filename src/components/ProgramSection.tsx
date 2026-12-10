@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Compass, Sparkles, Trophy, Users } from 'lucide-react';
+import { ArrowRight, ChevronRight, Compass, Sparkles, Trophy, Users } from 'lucide-react';
 import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../i18n';
 import { ASSETS } from '../constants/assets';
@@ -37,21 +37,45 @@ export const ProgramSection: React.FC<ProgramSectionProps> = ({ onSelectProgram,
   ];
 
   return (
-    <section id="programs-section" className="py-16 sm:py-24 bg-[#F7F8FC]">
+    <section id="programs-section" className="py-8 sm:py-24 bg-[#F7F8FC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end mb-10 sm:mb-14">
-          <div className="lg:col-span-7 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 sm:gap-4 lg:gap-12 items-end mb-4 sm:mb-14">
+          <div className="lg:col-span-7 space-y-1.5 sm:space-y-4">
             <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('products.eyebrow')}</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#041A5A] tracking-tight leading-[1.08]">
               {t('products.title')}
             </h2>
           </div>
-          <p className="lg:col-span-5 text-slate-600 text-base leading-relaxed">{t('products.desc')}</p>
+          <p className="lg:col-span-5 text-slate-600 text-[13px] sm:text-base leading-relaxed">{t('products.desc')}</p>
         </div>
 
-        {/* Mobile: horizontal snap carousel · sm+: grid. Each product has its own colour, so the four are easy to tell apart. */}
-        <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 hide-scrollbar sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        {/* Phones: a calm list, like a store's product rows, all in SPI blue */}
+        <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100 sm:hidden">
+          {programs.map((prog) => (
+            <li key={prog.id}>
+              <button
+                type="button"
+                data-track={`HP produk - ${prog.key}`}
+                onClick={() => onSelectProgram(prog.link)}
+                className="flex w-full cursor-pointer items-center gap-3 p-3 text-left active:bg-slate-50"
+              >
+                <span className="relative h-[68px] w-[84px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#DCEBFF] to-[#B9D5FF]">
+                  <img src={prog.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#1870FF]">{t(`products.tag.${prog.key}`)}</span>
+                  <span className="block text-[14.5px] font-black text-[#041A5A]">{t(`prog.${prog.key}.short`)}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-slate-500">{t(`prog.${prog.key}.audience`)}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {/* sm+: grid. Each product has its own colour, so the four are easy to tell apart. */}
+        <div className="hidden sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {programs.map((prog, i) => {
             const tone = TONES[prog.key];
             return (
@@ -127,7 +151,21 @@ export const ProgramSection: React.FC<ProgramSectionProps> = ({ onSelectProgram,
         </div>
 
         {/* Not sure yet: the free class is the way in */}
-        <div className="mt-8 sm:mt-10 flex flex-col gap-5 rounded-[28px] bg-[#041A5A] p-6 sm:p-8 text-white md:flex-row md:items-center md:justify-between relative overflow-hidden">
+        <div className="sm:hidden mt-3 flex items-center gap-3 rounded-2xl bg-[#EEF4FF] p-3.5">
+          <Compass className="h-5 w-5 shrink-0 text-[#1870FF]" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-[12.5px] font-semibold leading-snug text-[#041A5A]">{t('products.help_title')}</p>
+          {onOpenTrial && (
+            <button
+              type="button"
+              data-track="Produk HP: coba kelas gratis"
+              onClick={() => onOpenTrial('SPI Core')}
+              className="shrink-0 cursor-pointer rounded-full bg-[#1870FF] px-3.5 py-2 text-[12px] font-bold text-white"
+            >
+              {t('products.help_cta')}
+            </button>
+          )}
+        </div>
+        <div className="hidden sm:flex mt-8 sm:mt-10 flex-col gap-5 rounded-[28px] bg-[#041A5A] p-6 sm:p-8 text-white md:flex-row md:items-center md:justify-between relative overflow-hidden">
           <span className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#1870FF]/40 blur-3xl" aria-hidden="true" />
           <div className="relative flex items-start gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFC928] text-[#041A5A]" aria-hidden="true">

@@ -109,8 +109,27 @@ const badge = 'rounded-full px-2.5 py-1 text-xs font-bold';
 
 export function CodeverseTeaser({ onNavigate }: { onNavigate: (path: string) => void }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="codeverse-teaser-title">
-      <div className={`relative isolate overflow-hidden rounded-[32px] ${HERO_BG} text-white shadow-[0_44px_80px_-40px_rgba(24,112,255,0.8)]`}>
+    <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-16" aria-labelledby="codeverse-teaser-title">
+      {/* Phones: one small banner, like a promo tile in a shopping app */}
+      <button
+        type="button"
+        data-track="HP - Codeverse"
+        onClick={() => onNavigate('/discover')}
+        className="relative flex w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B3C95] to-[#1870FF] p-4 text-left text-white sm:hidden"
+      >
+        <span aria-hidden="true" className="absolute inset-0 opacity-20 [mask-image:linear-gradient(to_left,black,transparent_70%)]" style={DOTS} />
+        <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+          <Gamepad2 className="size-6 text-[#FFC928]" aria-hidden="true" />
+        </span>
+        <span className="relative min-w-0 flex-1">
+          <span className="block text-[10.5px] font-bold uppercase tracking-wider text-blue-200">Game belajar gratis</span>
+          <span className="block text-[15.5px] font-black leading-tight">SPI Codeverse</span>
+          <span className="mt-0.5 block text-[12px] leading-snug text-blue-100">10 misi RoboRush, tanpa akun.</span>
+        </span>
+        <span className="relative shrink-0 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-[#1870FF]">Main</span>
+      </button>
+
+      <div className={`relative isolate hidden overflow-hidden rounded-[32px] sm:block ${HERO_BG} text-white shadow-[0_44px_80px_-40px_rgba(24,112,255,0.8)]`}>
         <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-30 [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]" style={DOTS} />
         <div aria-hidden="true" className="absolute -right-16 -top-20 -z-10 size-80 rounded-full bg-[#1870FF]/30 blur-3xl" />
         <div aria-hidden="true" className="absolute -bottom-24 left-1/4 -z-10 size-72 rounded-full bg-[#FFC928]/20 blur-3xl" />
