@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 /**
  * On small screens, returns true while the visitor is scrolling down past the first screen,
  * so floating buttons get out of the way of the content and come back on scroll up.
- * Always false on wider screens (≥ 768px), where the buttons do not cover text.
+ * Always false on wider screens (≥ 1024px), where the buttons do not cover text.
  */
 export const useHideOnScroll = (threshold = 240): boolean => {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
+    const mq = window.matchMedia('(max-width: 1023px)');
     let lastY = window.scrollY;
     let ticking = false;
 

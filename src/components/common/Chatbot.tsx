@@ -266,7 +266,7 @@ export const Chatbot: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className={`fixed z-50 right-4 sm:right-6 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[90px] max-md:!bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#1870FF] to-[#0F56D1] ring-4 ring-white shadow-[0_18px_36px_-14px_rgba(24,112,255,0.9)] flex items-center justify-center text-white hover:scale-105 transition-[transform,opacity] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1870FF]/40 ${
+          className={`fixed z-50 right-4 sm:right-6 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[90px] max-lg:!bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#1870FF] to-[#0F56D1] ring-4 ring-white shadow-[0_18px_36px_-14px_rgba(24,112,255,0.9)] flex items-center justify-center text-white hover:scale-105 transition-[transform,opacity] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1870FF]/40 ${
             hideLauncher ? 'translate-y-36 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
           }`}
           aria-label={t('chat.open')}

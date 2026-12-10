@@ -101,7 +101,7 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+              className="flex flex-wrap justify-center gap-3 sm:gap-4"
             >
               {current.items.map((item, i) => {
                 const desc = item.desc?.[lang];
@@ -110,6 +110,7 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerSectionProps>
                 return (
                   <motion.li
                     key={item.name}
+                    className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)]"
                     initial={reduce ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: reduce ? 0 : Math.min(i, 8) * 0.03 }}

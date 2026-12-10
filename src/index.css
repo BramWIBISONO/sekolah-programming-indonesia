@@ -259,7 +259,7 @@ button:not(:disabled):not([aria-disabled='true']):active {
 @media (prefers-reduced-motion: reduce) { .spi-entry-mark { display: none; } }
 
 /* Phones: the bottom bar (see Navbar.tsx) sits over the last 4rem of the page, so the page makes room for it. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   body {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
@@ -290,7 +290,7 @@ button:not(:disabled):not([aria-disabled='true']):active {
  * - No 300ms wait or double-tap zoom on buttons and links; a soft tap highlight in the brand blue.
  * - Footer links get a finger-sized target.
  */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   input:not([type='checkbox']):not([type='radio']):not([type='range']),
   select,
   textarea {

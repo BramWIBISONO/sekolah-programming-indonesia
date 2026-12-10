@@ -576,7 +576,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onOpenTrial();
                 setMobileMenuOpen(false);
               }}
-              className="max-md:hidden h-10 px-3 text-xs font-bold text-white bg-[#1870FF] rounded-xl whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+              className="max-lg:hidden h-10 px-3 text-xs font-bold text-white bg-[#1870FF] rounded-xl whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
             >
               {t('cta.free_trial')}
             </button>
@@ -584,14 +584,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="http://203.83.43.95:8085/"
               target="_blank"
               rel="noopener noreferrer"
-              className="md:hidden inline-flex h-10 items-center rounded-lg px-3 text-sm font-bold text-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+              className="lg:hidden inline-flex h-10 items-center rounded-lg px-3 text-sm font-bold text-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
             >
               {t('nav.login')}
             </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="max-md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] cursor-pointer"
+              className="max-lg:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] cursor-pointer"
               aria-label={mobileMenuOpen ? t('nav.close_menu') : t('nav.open_menu')}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
@@ -604,7 +604,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100dvh-8.5rem)] md:max-h-[calc(100dvh-4.5rem)] bg-white dark:bg-[#070D18]`}>
+          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100dvh-8.5rem)] lg:max-h-[calc(100dvh-4.5rem)] bg-white dark:bg-[#070D18]`}>
             {/* Language + theme first, so they are easy to find */}
             <div className="pb-3 mb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 px-3">
               <div className="flex items-center gap-2 min-w-0">
@@ -709,12 +709,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
     </header>
 
-    {/* Phones: a bottom bar like an app. Home, Programs, the free trial in the middle, Events, and the full menu. */}
+    {/* Phones and tablets held upright (below 1024px): a bottom bar like an app. Home, Programs, the free trial in the middle, Events, and the full menu. */}
     <nav
       aria-label={t('tab.bar')}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-8px_24px_-12px_rgba(4,26,90,0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-[#070D18]/95 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-8px_24px_-12px_rgba(4,26,90,0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-[#070D18]/95 lg:hidden"
     >
-      <ul className="mx-auto flex max-w-md items-end justify-between gap-1 pt-1.5">
+      <ul className="mx-auto flex max-w-md items-end justify-between gap-1 pt-1.5 md:max-w-xl">
         <li className="flex flex-1">
           <button type="button" onClick={() => go('/')} aria-current={currentPath === '/' ? 'page' : undefined} className={tabClass(currentPath === '/')}>
             <House className="h-6 w-6" aria-hidden="true" />
@@ -771,17 +771,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     </nav>
 
     {programSheet && (
-      <div className="fixed inset-x-0 top-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-[65] md:hidden" role="presentation">
+      <div className="fixed inset-x-0 top-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-[65] lg:hidden" role="presentation">
         <button type="button" aria-label={t('nav.close_menu')} onClick={() => setProgramSheet(false)} className="absolute inset-0 cursor-pointer bg-[#041A5A]/40" />
         <div
           id="program-sheet"
           role="dialog"
           aria-label={t('nav.program')}
-          className="absolute inset-x-0 bottom-0 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-4 pt-3 shadow-[0_-20px_40px_-20px_rgba(4,26,90,0.5)] dark:bg-[#0B1424]"
+          className="absolute inset-x-0 bottom-0 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-4 pt-3 md:inset-x-auto md:left-1/2 md:bottom-3 md:w-[min(680px,94vw)] md:-translate-x-1/2 md:rounded-3xl md:px-6 md:pb-6 shadow-[0_-20px_40px_-20px_rgba(4,26,90,0.5)] dark:bg-[#0B1424]"
         >
           <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
           <p className="px-1 pb-2 text-xs font-black uppercase tracking-wider text-[#1870FF]">{t('nav.program')}</p>
-          <ul className="grid gap-2">
+          <ul className="grid gap-2 md:grid-cols-2">
             {programItems.map((item) => (
               <li key={item.path}>
                 <button

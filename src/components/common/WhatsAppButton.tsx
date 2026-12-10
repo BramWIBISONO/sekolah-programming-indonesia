@@ -76,7 +76,7 @@ export const WhatsAppButton: React.FC = () => {
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 16 }}
             transition={reduce ? { duration: 0.15 } : { type: 'spring', stiffness: 420, damping: 30 }}
             style={{ transformOrigin: 'bottom right' }}
-            className="fixed right-4 sm:right-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] max-md:!bottom-[calc(8.75rem+env(safe-area-inset-bottom,0px))] z-[60] w-[min(340px,calc(100vw-2rem))] rounded-[22px] bg-white shadow-[0_30px_70px_-20px_rgba(4,26,90,0.5)] border border-slate-100 overflow-hidden"
+            className="fixed right-4 sm:right-6 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] max-lg:!bottom-[calc(8.75rem+env(safe-area-inset-bottom,0px))] z-[60] w-[min(340px,calc(100vw-2rem))] rounded-[22px] bg-white shadow-[0_30px_70px_-20px_rgba(4,26,90,0.5)] border border-slate-100 overflow-hidden"
           >
             {/* header: SPI admin, online */}
             <div className="relative overflow-hidden bg-gradient-to-br from-[#25D366] to-[#12A150] px-5 pt-6 pb-5 text-center text-white">
@@ -172,7 +172,7 @@ export const WhatsAppButton: React.FC = () => {
         aria-controls="wa-popup"
         aria-label={t('wa.label')}
         title={t('wa.label')}
-        className={`fixed right-4 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] max-md:!bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] z-[60] flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#1EBE57] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150] focus-visible:ring-offset-2 ${
+        className={`fixed right-4 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] max-lg:!bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] z-[60] flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#1EBE57] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150] focus-visible:ring-offset-2 ${
           hidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 sm:hover:-translate-y-1'
         }`}
       >

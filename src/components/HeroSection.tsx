@@ -117,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
           {/* Left: message and actions */}
-          <div className="lg:col-span-5 space-y-6 text-left">
+          <div className="lg:col-span-6 xl:col-span-5 space-y-6 text-left">
             <motion.p {...rise(0)} className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white/12 border border-white/25 backdrop-blur px-3.5 py-1.5 text-xs sm:text-sm font-bold">
               <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full bg-[#FFE38A] spi-anim-ping" />
@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ))}
             </motion.p>
 
-            <motion.h1 {...rise(0.08)} className="text-[38px] sm:text-6xl lg:text-[46px] xl:text-[56px] font-black tracking-tight leading-[1.04] text-white text-balance">
+            <motion.h1 {...rise(0.08)} className="text-[38px] sm:text-6xl md:text-[64px] lg:text-[50px] xl:text-[56px] font-black tracking-tight leading-[1.04] text-white text-balance">
               <span className="block">{t('hero.h1_a')}</span>
               {/* hand-drawn underline under every line of the phrase, drawn once */}
               <motion.span
@@ -185,7 +185,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Right: the students step out of a glowing stage, with floating cards and the SPI robot */}
-          <div className="lg:col-span-7 relative mx-1 sm:mx-12 lg:mx-0 lg:ml-6 lg:mr-8 mt-6 lg:mt-0">
+          <div className="lg:col-span-6 xl:col-span-7 relative mx-1 sm:mx-12 md:mx-auto md:w-full md:max-w-[600px] lg:max-w-none lg:mx-0 lg:ml-2 xl:ml-6 lg:mr-4 xl:mr-8 mt-6 lg:mt-0">
             <span className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.28),rgba(255,255,255,0))]" aria-hidden="true" />
             {/* orbit: a circle as wide as the stage, turning slowly */}
             <svg className="absolute pointer-events-none spi-anim-orbit" style={{ left: '6%', top: '-20%', width: '96%', height: '144%' }} viewBox="0 0 100 100" aria-hidden="true">

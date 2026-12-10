@@ -22,11 +22,12 @@ export const ParentValueSection: React.FC = () => {
           <p className="text-slate-600 text-base sm:text-lg font-medium">{t('parent.subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {/* flex-wrap so a short last row sits in the middle instead of leaving a hole (5 cards: 2+2+1 on tablets, 3+2 on desktop) */}
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
           {cards.map((card, index) => {
             const Icon = card.icon;
             return (
-              <div key={card.key} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E3EAF8] shadow-sm flex items-start gap-4 group">
+              <div key={card.key} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)] bg-white rounded-3xl p-6 sm:p-8 border border-[#E3EAF8] shadow-sm flex items-start gap-4 group">
                 <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 rounded-2xl bg-[#EEF4FF] text-[#1870FF] flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Icon className="w-6 h-6 lg:w-7 lg:h-7" aria-hidden="true" />
                 </div>
