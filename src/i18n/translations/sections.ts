@@ -195,6 +195,15 @@ export const sectionTranslations: Record<string, TriText> = {
     zh: '查找您所在地区的印尼编程学校学习地点及合作机会。',
   },
   'find.open_maps': { id: 'Buka di Google Maps', en: 'Open in Google Maps', zh: '在 Google 地图中打开' },
+  'find.eyebrow': { id: 'Lokasi SPI', en: 'SPI locations', zh: 'SPI 分校' },
+  'find.directions': { id: 'Petunjuk arah', en: 'Directions', zh: '路线' },
+  'find.branch_page': { id: 'Lihat halaman cabang', en: 'View branch page', zh: '查看分校页面' },
+  'find.ask': { id: 'Tanya jadwal', en: 'Ask about schedules', zh: '咨询课程时间' },
+  'find.stat_branches': { id: 'cabang', en: 'branches', zh: '个分校' },
+  'find.stat_online': { id: 'Kelas online', en: 'Online classes', zh: '线上课程' },
+  'find.online_note': { id: 'Jauh dari cabang? Kelas online memakai kurikulum yang sama.', en: 'Far from a branch? Online classes follow the same curriculum.', zh: '离分校较远？线上课程采用相同的课程体系。' },
+  'find.tag_inperson': { id: 'Tatap muka', en: 'In person', zh: '线下' },
+  'find.tag_trial': { id: 'Kelas percobaan gratis', en: 'Free trial class', zh: '免费体验课' },
 
   /* ---------- Closing CTA ---------- */
   'cta.ready_title': { id: 'Siap Membangun Masa Depan?', en: 'Ready to Build Your Future?', zh: '准备好创造你的未来了吗？' },

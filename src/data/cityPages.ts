@@ -83,10 +83,10 @@ export interface CityProgram {
   audience: string;
   text: string;
   /** Core is shown as stages (Early Discovery, Foundation, Development); the rest as one group. */
-  groups: Array<{ label: string; tone: 'amber' | 'blue' | 'violet' | 'slate'; items: ProgramItem[] }>;
+  groups: Array<{ label: string; tone: 'sky' | 'blue' | 'navy' | 'slate'; items: ProgramItem[] }>;
 }
 
-const coreStage = (stage: string, label: string, tone: 'amber' | 'blue' | 'violet') => ({
+const coreStage = (stage: string, label: string, tone: 'sky' | 'blue' | 'navy') => ({
   label,
   tone,
   items: CURRICULUM.core.items.filter((i) => i.stage === stage).map((i) => ({
@@ -100,7 +100,7 @@ export const CITY_PROGRAMS: CityProgram[] = [
   {
     key: 'core', name: 'SPI Core', path: CURRICULUM.core.link, audience: 'Anak & remaja · mulai dari nol',
     text: 'Fondasi computational thinking dan programming. Hasilnya game, aplikasi, dan proyek robotik.',
-    groups: [coreStage('Early Discovery', 'Early Discovery', 'amber'), coreStage('Foundation', 'Foundation', 'blue'), coreStage('Development', 'Development', 'violet')],
+    groups: [coreStage('Early Discovery', 'Early Discovery', 'sky'), coreStage('Foundation', 'Foundation', 'blue'), coreStage('Development', 'Development', 'navy')],
   },
   {
     key: 'lab', name: 'SPI Lab', path: CURRICULUM.lab.link, audience: 'Siswa, orang tua, guru, profesional',

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { flushSync } from 'react-dom';
+import { PageLoader, flashRouteProgress } from './components/common/PageLoader';
 import { lazyPreload, preloadPagesWhenIdle } from './utils/lazyPreload';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -104,6 +105,7 @@ const BASE_PATH = import.meta.env.BASE_URL.slice(0, -1);
 /** The app path for the current URL, so a page opened directly or after a refresh shows the right screen. */
 /** Swaps the page inside a view transition (cross-fade, header and tab bar stay put), then starts at the top. */
 const swapPage = (update: () => void, toTop = true) => {
+  flashRouteProgress();
   const run = () => {
     flushSync(update);
     if (toTop) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -231,7 +233,7 @@ function AppContent() {
       {/* Main Content Area */}
       <main className="flex-grow">
         {/* Full-screen height while a page's code arrives: otherwise the footer sits high on the screen and jumps down (layout shift). */}
-        <Suspense fallback={<div className="min-h-[100svh]" role="status"><span className="sr-only">{t('common.loading')}</span></div>}>
+        <Suspense fallback={<PageLoader label={t('common.loading')} />}>
         {currentPath === '/' && (
           <>
             {/* 01. Hero: Positioning & Free Trial */}
@@ -324,7 +326,7 @@ function AppContent() {
                 <OnlineOfflineSection onOpenTrial={() => handleOpenTrial('SPI Core')} />
             </LazyMount>
             <LazyMount anchorId="find-spi-section">
-                <FindSPINearYouSection />
+                <FindSPINearYouSection onNavigate={handleNavigate} />
             </LazyMount>
             <LazyMount>
                 <PhoneCollapse collapsedHeight={600}><PartnershipSection onNavigate={handleNavigate} /></PhoneCollapse>

@@ -17,9 +17,9 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 type Tone = CityProgram['groups'][number]['tone'];
 const TONE: Record<Tone, { chip: string; dot: string; ring: string }> = {
-  amber: { chip: 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200', dot: 'bg-amber-500', ring: 'hover:ring-amber-300' },
+  sky: { chip: 'bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-200', dot: 'bg-sky-400', ring: 'hover:ring-sky-300' },
   blue: { chip: 'bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-200', dot: 'bg-[#1870FF]', ring: 'hover:ring-blue-300' },
-  violet: { chip: 'bg-violet-100 text-violet-800 dark:bg-violet-400/15 dark:text-violet-200', dot: 'bg-violet-500', ring: 'hover:ring-violet-300' },
+  navy: { chip: 'bg-[#041A5A] text-white dark:bg-white/15', dot: 'bg-[#041A5A] dark:bg-blue-200', ring: 'hover:ring-blue-400' },
   slate: { chip: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200', dot: 'bg-[#1870FF]', ring: 'hover:ring-blue-300' },
 };
 
@@ -59,14 +59,14 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
               <span className="text-white">{city}</span>
             </nav>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold ring-1 ring-white/20 backdrop-blur">
-              <MapPin className="h-3.5 w-3.5 text-[#FFC928]" aria-hidden="true" /> SPI {city} · {page.area}
+              <MapPin className="h-3.5 w-3.5 text-[#7DB8FF]" aria-hidden="true" /> SPI {city} · {page.area}
             </p>
             <h1 className="mt-4 text-balance text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px]">
-              Kursus Coding & Robotik Anak di <span className="text-[#FFC928]">{city}</span>
+              Kursus Coding & Robotik Anak di <span className="text-[#7DB8FF]">{city}</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-blue-50/85 sm:text-lg">{page.intro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <button type="button" data-track={`Coba Gratis (kota ${city})`} onClick={onOpenTrial} className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FFC928] px-6 font-black text-[#041A5A] shadow-[0_12px_30px_-10px_rgba(255,201,40,0.7)] transition hover:-translate-y-0.5 hover:bg-yellow-300">
+              <button type="button" data-track={`Coba Gratis (kota ${city})`} onClick={onOpenTrial} className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white px-6 font-black text-[#1870FF] shadow-[0_12px_30px_-12px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:bg-blue-50">
                 Coba Kelas Gratis <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button type="button" data-track={`WhatsApp (kota ${city})`} onClick={wa} className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-white/10 px-6 font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20">
@@ -75,7 +75,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-blue-50/90">
               {['Kelas percobaan gratis', 'Tatap muka & online', 'Laporan di setiap level'].map((t) => (
-                <li key={t} className="flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" /> {t}</li>
+                <li key={t} className="flex items-center gap-1.5"><BadgeCheck className="h-4 w-4 text-[#7DB8FF]" aria-hidden="true" /> {t}</li>
               ))}
             </ul>
           </div>
@@ -84,7 +84,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
           <div className="mx-auto w-full max-w-[340px] lg:max-w-[360px]">
             {page.videoUrl ? (
               <figure className="relative">
-                <div aria-hidden="true" className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-[#FFC928]/40 via-[#38BDF8]/30 to-transparent blur-2xl" />
+                <div aria-hidden="true" className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-[#38BDF8]/45 via-[#1870FF]/30 to-transparent blur-2xl" />
                 <div className="relative overflow-hidden rounded-[2rem] bg-black p-1.5 shadow-2xl ring-1 ring-white/20">
                   <div className="overflow-hidden rounded-[1.6rem] bg-white">
                     <iframe
@@ -106,7 +106,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
               </figure>
             ) : (
               <div className="rounded-[1.75rem] bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-md sm:p-6">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFC928]"><MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Cabang {city}</p>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7DB8FF]"><MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Cabang {city}</p>
                 <p className="mt-2 text-lg font-black leading-snug">{locationName(page.location)}</p>
                 <p className="mt-1 text-sm leading-relaxed text-blue-100/85">{page.placeNote}</p>
                 <ul className="mt-5 space-y-2.5">
@@ -198,7 +198,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
                       <p className="flex items-center gap-2 text-sm font-black text-[#041A5A] dark:text-white">
                         <span className={`h-2 w-2 shrink-0 rounded-full ${TONE[g.tone].dot}`} aria-hidden="true" />
                         {item.name}
-                        {item.soon && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Segera</span>}
+                        {item.soon && <span className="rounded-full bg-[#EAF1FF] px-2 py-0.5 text-[10px] font-bold text-[#1870FF]">Segera</span>}
                       </p>
                       {item.desc && <p className="mt-1 pl-4 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>}
                     </li>
@@ -248,7 +248,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
               <a href={mapsSearchUrl(page.location)} target="_blank" rel="noopener noreferrer" data-track={`Maps (kota ${city})`} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#041A5A] px-4 text-sm font-bold text-white hover:bg-[#0B3C95]">
                 <Navigation className="h-4 w-4" aria-hidden="true" /> Petunjuk arah
               </a>
-              <button type="button" onClick={wa} className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/30">
+              <button type="button" onClick={wa} className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EAF1FF] px-4 text-sm font-bold text-[#1870FF] ring-1 ring-blue-200 hover:bg-[#dbe8ff] dark:bg-white/10 dark:text-blue-200 dark:ring-white/10">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" /> Atur kunjungan
               </button>
             </div>
@@ -267,7 +267,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
           <h2 className="mt-2 text-3xl font-black tracking-tight text-[#041A5A] dark:text-white sm:text-4xl">Pertanyaan orang tua di {city}</h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Ada pertanyaan lain? Tim SPI {city} siap menjawab lewat WhatsApp.</p>
           <button type="button" onClick={wa} className="mt-5 inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#041A5A] ring-1 ring-slate-200 hover:ring-[#1870FF] dark:bg-slate-900 dark:text-white dark:ring-slate-700">
-            <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" /> Chat WhatsApp
+            <MessageCircle className="h-4 w-4 text-[#1870FF]" aria-hidden="true" /> Chat WhatsApp
           </button>
         </div>
         <div className="space-y-2.5">
@@ -318,7 +318,7 @@ export const CityPage: React.FC<CityPageProps> = ({ page, onOpenTrial, onNavigat
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Coba satu kelas di SPI {city}, gratis.</h2>
               <p className="mt-2 max-w-xl text-sm text-blue-100/85 sm:text-base">Mentor melihat minat dan kemampuan anak, lalu menyarankan level yang pas untuk mulai.</p>
             </div>
-            <button type="button" data-track={`Coba Gratis bawah (kota ${city})`} onClick={onOpenTrial} className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-2xl bg-[#FFC928] px-6 font-black text-[#041A5A] hover:bg-yellow-300">
+            <button type="button" data-track={`Coba Gratis bawah (kota ${city})`} onClick={onOpenTrial} className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-2xl bg-white px-6 font-black text-[#1870FF] hover:bg-blue-50">
               Daftar kelas gratis <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

@@ -1,22 +1,35 @@
-import React, { useEffect } from 'react';
-import { Database, FileCheck2, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Baby, Ban, Cookie, Database, FileCheck2, Globe2, HardDrive, Info, Lock, Mail, MessageCircle, RefreshCw, Share2, ShieldCheck,
+  UserCheck, Workflow,
+} from 'lucide-react';
 import { SPI_CONFIG } from '../../constants/config';
 
 const POLICY_ITEMS = [
-  { id: 'pendahuluan', label: 'Pendahuluan' },
-  { id: 'data-yang-dikumpulkan', label: 'Data yang dikumpulkan' },
-  { id: 'cara-pengumpulan', label: 'Cara pengumpulan' },
-  { id: 'penggunaan-data', label: 'Penggunaan data' },
-  { id: 'privasi-anak', label: 'Privasi anak' },
-  { id: 'pembagian-data', label: 'Pembagian data' },
-  { id: 'penyimpanan-retensi', label: 'Penyimpanan dan retensi' },
-  { id: 'penyimpanan-browser', label: 'Penyimpanan browser dan statistik' },
-  { id: 'keamanan', label: 'Keamanan data' },
-  { id: 'layanan-pihak-ketiga', label: 'Layanan pihak ketiga' },
-  { id: 'hak-pengguna', label: 'Hak pengguna' },
-  { id: 'perubahan-kebijakan', label: 'Perubahan kebijakan' },
-  { id: 'kontak', label: 'Kontak' },
+  { id: 'pendahuluan', label: 'Pendahuluan', icon: Info },
+  { id: 'data-yang-dikumpulkan', label: 'Data yang dikumpulkan', icon: Database },
+  { id: 'cara-pengumpulan', label: 'Cara pengumpulan', icon: Workflow },
+  { id: 'penggunaan-data', label: 'Penggunaan data', icon: FileCheck2 },
+  { id: 'privasi-anak', label: 'Privasi anak', icon: Baby },
+  { id: 'pembagian-data', label: 'Pembagian data', icon: Share2 },
+  { id: 'penyimpanan-retensi', label: 'Penyimpanan dan retensi', icon: HardDrive },
+  { id: 'penyimpanan-browser', label: 'Penyimpanan browser dan statistik', icon: Cookie },
+  { id: 'keamanan', label: 'Keamanan data', icon: Lock },
+  { id: 'layanan-pihak-ketiga', label: 'Layanan pihak ketiga', icon: Globe2 },
+  { id: 'hak-pengguna', label: 'Hak pengguna', icon: UserCheck },
+  { id: 'perubahan-kebijakan', label: 'Perubahan kebijakan', icon: RefreshCw },
+  { id: 'kontak', label: 'Kontak', icon: Mail },
 ] as const;
+
+/** The policy in four lines, each taken from the sections below. */
+const SUMMARY = [
+  { icon: Ban, title: 'Data tidak dijual', text: 'SPI tidak menjual data pribadi. Akses hanya untuk yang perlu menindaklanjuti.', href: '#pembagian-data' },
+  { icon: Baby, title: 'Data anak lewat orang tua', text: 'Data siswa sebaiknya diberikan oleh orang tua atau wali, atau dengan persetujuan mereka.', href: '#privasi-anak' },
+  { icon: Cookie, title: 'Tanpa ID pengunjung', text: 'Penghitung klik tidak mengirim isi formulir, cookie pengenal, atau ID pengunjung.', href: '#penyimpanan-browser' },
+  { icon: UserCheck, title: 'Anda tetap memegang kendali', text: 'Anda bisa meminta informasi, perbaikan, atau penghapusan data Anda.', href: '#hak-pengguna' },
+] as const;
+
+const ICON_OF: Record<string, React.ElementType> = Object.fromEntries(POLICY_ITEMS.map((i) => [i.id, i.icon]));
 
 const Section: React.FC<{
   id: string;
@@ -24,14 +37,17 @@ const Section: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ id, number, title, children }) => (
-  <section id={id} className="scroll-mt-28 border-t border-[#E3EAF8] py-9 first:border-t-0 first:pt-0 sm:py-11">
-    <div className="mb-5 flex items-start gap-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EAF2FF] text-sm font-black text-[#1870FF]">
-        {String(number).padStart(2, '0')}
+  <section id={id} data-policy-section className="scroll-mt-36 rounded-3xl bg-white p-6 ring-1 ring-[#E3EAF8] sm:p-8 lg:scroll-mt-28">
+    <div className="mb-4 flex items-center gap-3">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#EAF2FF] text-[#1870FF]">
+        {React.createElement(ICON_OF[id] ?? Info, { className: 'h-5 w-5', 'aria-hidden': true })}
       </span>
-      <h2 className="pt-1 text-xl font-black leading-tight text-[#041A5A] sm:text-2xl">{title}</h2>
+      <div>
+        <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#1870FF]">Bagian {String(number).padStart(2, '0')}</p>
+        <h2 className="text-lg font-black leading-tight text-[#041A5A] sm:text-xl">{title}</h2>
+      </div>
     </div>
-    <div className="space-y-4 text-base leading-8 text-slate-600">{children}</div>
+    <div className="space-y-4 text-[15px] leading-7 text-slate-600">{children}</div>
   </section>
 );
 
@@ -47,88 +63,111 @@ const PolicyItem: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 export const PrivacyPolicyPage: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const tocRef = useRef<HTMLOListElement>(null);
+
+  // On phones the contents are one scrolling row: keep the current section's chip in view.
+  useEffect(() => {
+    const list = tocRef.current;
+    const chip = list?.children[activeIndex] as HTMLElement | undefined;
+    if (!list || !chip || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({ left: chip.offsetLeft - list.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' });
+  }, [activeIndex]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Highlight the section being read in the table of contents.
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-policy-section]'));
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setActiveIndex(POLICY_ITEMS.findIndex((i) => i.id === visible.target.id));
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const whatsappUrl = `https://wa.me/${SPI_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo SPI, saya ingin bertanya mengenai Kebijakan Privasi dan pengelolaan data pribadi.')}`;
 
   return (
-    <div className="min-h-screen bg-white text-[#0B1220]" data-track-section="Kebijakan Privasi">
-      <header className="relative overflow-hidden border-b border-[#E3EAF8] bg-[#F4F8FF] pb-14 pt-28 sm:pb-20 sm:pt-32">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-55"
-          style={{
-            backgroundImage: 'linear-gradient(#D8E6FF 1px, transparent 1px), linear-gradient(90deg, #D8E6FF 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-            maskImage: 'linear-gradient(to bottom, black, transparent 88%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-[#FFC928]/25 blur-3xl" aria-hidden="true" />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
-          <div>
-            <p className="text-sm font-black uppercase tracking-[0.18em] text-[#1870FF]">Legal &amp; Privasi</p>
-            <h1 id="privacy-title" className="mt-4 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-[#041A5A] sm:text-5xl lg:text-6xl">
-              Kebijakan Privasi
-            </h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#0B1220]" data-track-section="Kebijakan Privasi">
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#041A5A] via-[#0B3C95] to-[#1870FF] pb-28 pt-24 text-white sm:pt-32">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:44px_44px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 -top-10 h-80 w-80 rounded-full bg-[#38BDF8]/30 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold ring-1 ring-white/20 backdrop-blur">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Legal &amp; Privasi
+            </p>
+            <h1 id="privacy-title" className="mt-4 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl">Kebijakan Privasi</h1>
+            <p className="mt-4 text-base leading-relaxed text-blue-50/85 sm:text-lg">
               Kebijakan ini menjelaskan cara Sekolah Programming Indonesia (SPI) mengumpulkan, menggunakan, menyimpan, dan melindungi data ketika Anda menggunakan website, mendaftar program, atau menghubungi tim SPI.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C9DAF7] bg-white px-4 py-2 text-sm font-bold text-[#041A5A] shadow-sm">
-              <FileCheck2 className="h-4 w-4 text-[#1870FF]" aria-hidden="true" />
-              Terakhir diperbarui: <time dateTime="2026-12-02">2 Desember 2026</time>
-            </p>
           </div>
-
-          <div className="mx-auto w-full max-w-[340px]" aria-hidden="true">
-            <div className="relative rounded-[28px] border border-[#C9DAF7] bg-white p-6 shadow-[0_24px_60px_-34px_rgba(4,26,90,0.45)] sm:p-8">
-              <div className="flex items-center justify-between">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1870FF] text-white shadow-[0_14px_28px_-14px_rgba(24,112,255,0.75)]">
-                  <ShieldCheck className="h-7 w-7" />
-                </span>
-                <span className="rounded-full bg-[#FFC928] px-3 py-1.5 text-sm font-black text-[#041A5A]">SPI</span>
-              </div>
-              <div className="mt-8 space-y-3">
-                <span className="block h-3 w-4/5 rounded-full bg-[#041A5A]" />
-                <span className="block h-2.5 w-full rounded-full bg-[#DCE8FA]" />
-                <span className="block h-2.5 w-11/12 rounded-full bg-[#DCE8FA]" />
-                <span className="block h-2.5 w-3/4 rounded-full bg-[#DCE8FA]" />
-              </div>
-              <div className="mt-8 grid grid-cols-3 gap-3">
-                {[ShieldCheck, Database, FileCheck2].map((Icon, index) => (
-                  <span key={index} className="flex h-14 items-center justify-center rounded-2xl bg-[#F4F8FF] text-[#1870FF]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="flex shrink-0 flex-wrap gap-2 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2 ring-1 ring-white/20 backdrop-blur">
+              <FileCheck2 className="h-4 w-4" aria-hidden="true" /> Diperbarui <time dateTime="2026-12-02">2 Des 2026</time>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2 ring-1 ring-white/20 backdrop-blur">
+              <Info className="h-4 w-4" aria-hidden="true" /> 13 bagian · ±8 menit baca
+            </span>
           </div>
         </div>
       </header>
 
-      <main aria-labelledby="privacy-title" className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:px-8">
-        <aside className="rounded-3xl border border-[#E3EAF8] bg-[#F4F8FF] p-5 lg:sticky lg:top-24" aria-label="Daftar isi kebijakan privasi">
-          <p className="px-3 text-sm font-black uppercase tracking-[0.14em] text-[#041A5A]">Isi Kebijakan</p>
-          <nav className="mt-4">
-            <ol className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
-              {POLICY_ITEMS.map((item, index) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold leading-5 text-slate-600 transition-colors hover:bg-white hover:text-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
-                  >
-                    <span className="text-[#1870FF]">{String(index + 1).padStart(2, '0')}</span>
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+      {/* The policy at a glance */}
+      <div className="relative z-10 mx-auto -mt-20 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p className="mb-3 text-xs font-black uppercase tracking-[0.16em] text-blue-100">Ringkasan singkat</p>
+        <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+          {SUMMARY.map(({ icon: Icon, title, text, href }) => (
+            <li key={title} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <a href={href} className="group flex h-full flex-col rounded-3xl bg-white p-5 shadow-[0_24px_50px_-34px_rgba(4,26,90,0.55)] ring-1 ring-[#E3EAF8] transition hover:-translate-y-0.5 hover:ring-[#1870FF]">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#1870FF] text-white"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className="mt-4 font-black text-[#041A5A]">{title}</span>
+                <span className="mt-1 text-sm leading-relaxed text-slate-600">{text}</span>
+                <span className="mt-auto pt-3 text-xs font-bold text-[#1870FF] group-hover:underline">Baca bagian ini →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <main aria-labelledby="privacy-title" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-4 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-8 lg:pt-12">
+        <aside className="sticky top-0 z-20 -mx-4 min-w-0 bg-[#F6F8FC]/95 shadow-[0_8px_16px_-14px_rgba(4,26,90,0.35)] lg:shadow-none px-4 py-2 backdrop-blur lg:top-24 lg:mx-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none" aria-label="Daftar isi kebijakan privasi">
+          <div className="lg:rounded-3xl lg:bg-white lg:p-3 lg:ring-1 lg:ring-[#E3EAF8]">
+            <div className="hidden items-center justify-between px-3 pb-2 pt-1 lg:flex">
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#041A5A]">Isi kebijakan</p>
+              <span className="text-xs font-bold text-[#1870FF]">{activeIndex + 1}/{POLICY_ITEMS.length}</span>
+            </div>
+            <div className="mx-3 mb-2 hidden h-1 overflow-hidden rounded-full bg-[#EAF2FF] lg:block" aria-hidden="true">
+              <div className="h-full rounded-full bg-[#1870FF] transition-[width] duration-300" style={{ width: `${((activeIndex + 1) / POLICY_ITEMS.length) * 100}%` }} />
+            </div>
+            <nav>
+              <ol ref={tocRef} className="relative flex gap-1.5 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:gap-0.5">
+                {POLICY_ITEMS.map((item, index) => {
+                  const active = index === activeIndex;
+                  return (
+                    <li key={item.id} className="shrink-0">
+                      <a
+                        href={`#${item.id}`}
+                        aria-current={active ? 'location' : undefined}
+                        className={`flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-bold transition-colors lg:whitespace-normal lg:rounded-xl lg:py-2 ${active ? 'bg-[#1870FF] text-white lg:bg-[#EAF2FF] lg:text-[#1870FF]' : 'bg-white text-slate-600 ring-1 ring-[#E3EAF8] hover:text-[#1870FF] lg:bg-transparent lg:ring-0 lg:hover:bg-[#F4F8FF]'}`}
+                      >
+                        <span className={`hidden text-[11px] lg:inline ${active ? 'text-[#1870FF]' : 'text-slate-400'}`}>{String(index + 1).padStart(2, '0')}</span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          </div>
         </aside>
 
-        <article className="min-w-0 rounded-3xl border border-[#E3EAF8] bg-white p-6 shadow-[0_24px_60px_-42px_rgba(4,26,90,0.32)] sm:p-10">
+        <article className="min-w-0 space-y-4">
           <Section id="pendahuluan" number={1} title="Pendahuluan">
             <p>
               Kebijakan Privasi ini berlaku bagi pengunjung website, orang tua atau wali, siswa, peserta acara, calon peserta, mitra, pelamar, serta pihak lain yang berinteraksi dengan layanan digital SPI.

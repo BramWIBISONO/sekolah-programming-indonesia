@@ -103,4 +103,46 @@ export const FAQ_DATA: FAQItem[] = [
     answer:
       'SPI Innovation Festival adalah ajang showcase inovasi teknologi siswa SPI — tempat siswa mempresentasikan project nyata, berkolaborasi, dan merayakan pencapaian. Festival akan hadir di Jakarta, Surabaya, Malang, Solo, dan Jogja. Status: Coming Soon.',
   },
+  {
+    id: 'faq-18',
+    question: 'Apakah SPI membuka kelas online?',
+    answer:
+      'Ya. Selain kelas tatap muka di cabang, SPI membuka kelas online dengan kurikulum yang sama. Siswa tetap naik level bertahap dan orang tua tetap menerima laporan perkembangan.',
+  },
+  {
+    id: 'faq-19',
+    question: 'Di mana saja lokasi SPI?',
+    answer:
+      'SPI memiliki cabang di Jakarta Barat, Surabaya, Malang, Solo, dan Yogyakarta. Alamat lengkap dan petunjuk arah ada di bagian "Temukan SPI di Dekat Anda" dan di halaman masing-masing cabang. Bagi yang jauh dari cabang, tersedia kelas online.',
+  },
+  {
+    id: 'faq-20',
+    question: 'Bagaimana orang tua memantau perkembangan anak?',
+    answer:
+      'Di akhir setiap level, orang tua menerima laporan perkembangan tertulis (student report) berisi kemampuan yang sudah dikuasai dan proyek yang dikerjakan anak, beserta saran langkah berikutnya.',
+  },
+  {
+    id: 'faq-21',
+    question: 'Bagaimana memilih program atau kelas yang tepat?',
+    answer:
+      'Gunakan Penasihat Program di halaman Jelajahi SPI: jawab beberapa pertanyaan singkat tentang minat, pengalaman, dan tujuan, lalu dapatkan rekomendasi kelas awal beserta alasannya. Setelah itu, ikuti kelas percobaan gratis agar mentor bisa memastikan level yang pas.',
+  },
+  {
+    id: 'faq-22',
+    question: 'Anak sudah pernah belajar coding. Apakah harus mulai dari awal?',
+    answer:
+      'Tidak harus. Di kelas percobaan, mentor melihat kemampuan anak, lalu anak memulai dari level yang sesuai. Penasihat Program juga memiliki soal singkat untuk membantu memperkirakan level awal.',
+  },
+  {
+    id: 'faq-23',
+    question: 'Berapa biaya belajar di SPI?',
+    answer:
+      'Biaya bergantung pada program, cabang, dan jadwal yang dipilih. Untuk rincian terbaru, hubungi tim SPI melalui WhatsApp. Kelas percobaannya gratis.',
+  },
+  {
+    id: 'faq-24',
+    question: 'Apakah ada materi belajar gratis dari SPI?',
+    answer:
+      'Ada. Ebook "Berpikir Seperti Programmer" bisa diminta gratis di halaman Free Resources, dan anak bisa mencoba game coding Codeverse di halaman Jelajahi SPI tanpa perlu membuat akun.',
+  },
 ];

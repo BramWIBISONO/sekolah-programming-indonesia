@@ -393,3 +393,34 @@ button:not(:disabled):not([aria-disabled='true']):active {
 @keyframes spi-panel-in { from { opacity: 0; transform: translateY(6px); } }
 .spi-panel-in { animation: spi-panel-in .28s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .spi-panel-in { animation: none; } }
+
+/* Loading: an SPI-blue bar at the top and shimmering skeleton blocks (see PageLoader.tsx). */
+@keyframes spi-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.spi-skeleton {
+  background: linear-gradient(90deg, #EAF1FB 25%, #F6F9FF 40%, #EAF1FB 60%);
+  background-size: 300% 100%;
+  animation: spi-shimmer 1.3s ease-in-out infinite;
+}
+.dark .spi-skeleton { background-image: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.11) 40%, rgba(255,255,255,.06) 60%); }
+@keyframes spi-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.spi-loading-bar, #spi-route-progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; pointer-events: none; overflow: hidden;
+}
+.spi-loading-bar::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 999px;
+  background: linear-gradient(90deg, #1870FF, #38BDF8); box-shadow: 0 0 10px rgba(24,112,255,.55);
+  animation: spi-indeterminate 1.1s cubic-bezier(.4,0,.2,1) infinite;
+}
+#spi-route-progress { opacity: 0; }
+#spi-route-progress::before {
+  content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, #1870FF, #38BDF8); box-shadow: 0 0 10px rgba(24,112,255,.55);
+}
+@keyframes spi-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spi-progress-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+#spi-route-progress.spi-progress-run { animation: spi-progress-fade .75s ease-out both; }
+#spi-route-progress.spi-progress-run::before { animation: spi-progress-grow .55s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .spi-skeleton, .spi-loading-bar::before { animation: none; }
+  #spi-route-progress { display: none; }
+}

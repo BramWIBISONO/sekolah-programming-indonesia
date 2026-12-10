@@ -1,129 +1,124 @@
 import React, { useState } from 'react';
-import { MapPin, Navigation, ExternalLink, Building } from 'lucide-react';
+import { ArrowUpRight, Check, MapPin, MessageCircle, Monitor, Navigation } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { m as motion, AnimatePresence } from 'motion/react';
 import { SPI_LOCATIONS, locationName, mapsSearchUrl } from '../../data/locations';
+import { CITY_PAGES } from '../../data/cityPages';
+import { openSpiWhatsApp } from '../../utils/whatsapp';
 
-const LOCATIONS = SPI_LOCATIONS.map((loc) => ({
-  id: loc.id,
-  name: locationName(loc),
-  address: loc.address,
-  mapsHref: mapsSearchUrl(loc),
-}));
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-export const FindSPINearYouSection: React.FC = () => {
+const LOCATIONS = SPI_LOCATIONS.map((loc) => {
+  const page = CITY_PAGES.find((c) => c.location.id === loc.id);
+  return {
+    id: loc.id,
+    city: loc.city,
+    name: locationName(loc),
+    address: loc.address,
+    area: page?.area ?? loc.city,
+    path: page?.path,
+    mapsHref: mapsSearchUrl(loc),
+    embed: `https://www.google.com/maps?q=${encodeURIComponent(loc.address)}&z=16&output=embed`,
+  };
+});
+
+interface Props {
+  onNavigate?: (path: string) => void;
+}
+
+/** Store-locator style: pick a city, see it on the map with directions, its branch page and WhatsApp. */
+export const FindSPINearYouSection: React.FC<Props> = ({ onNavigate }) => {
   const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>(LOCATIONS[0].id);
-
-  const selectedLoc = LOCATIONS.find(loc => loc.id === selectedId) || LOCATIONS[0];
+  const loc = LOCATIONS.find((l) => l.id === selectedId) ?? LOCATIONS[0];
 
   return (
-    <section id="find-spi-section" className="py-12 sm:py-24 bg-slate-50 border-y border-slate-100 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-        
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-100/50 text-[#1870FF] flex items-center justify-center mx-auto border border-blue-200/50 mb-4">
-            <Building className="w-6 h-6" aria-hidden="true" />
+    <section id="find-spi-section" className="scroll-mt-20 bg-white py-14 sm:py-20 dark:bg-[#0A1222]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-[#1870FF]">
+              <MapPin className="h-4 w-4" aria-hidden="true" /> {t('find.eyebrow')}
+            </p>
+            <h2 className="mt-2 text-3xl font-black leading-tight tracking-tight text-[#041A5A] sm:text-4xl dark:text-white">{t('find.heading')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500 sm:text-base dark:text-slate-400">{t('find.desc')}</p>
           </div>
-          <h2 className="text-3xl lg:text-4xl font-black text-[#041A5A] tracking-tight text-balance">{t('find.heading')}</h2>
-          <div className="w-20 h-1 bg-[#1870FF] mx-auto rounded-full" />
-          <p className="text-slate-600 text-sm sm:text-base font-medium">{t('find.desc')}</p>
+          <dl className="flex shrink-0 gap-2">
+            <div className="rounded-2xl bg-[#F1F6FF] px-4 py-2.5 dark:bg-white/5">
+              <dt className="sr-only">{t('find.stat_branches')}</dt>
+              <dd className="text-lg font-black leading-none text-[#1870FF]">{LOCATIONS.length} <span className="text-xs font-bold text-slate-500">{t('find.stat_branches')}</span></dd>
+            </div>
+            <div className="flex items-center gap-1.5 rounded-2xl bg-[#F1F6FF] px-4 py-2.5 text-xs font-bold text-[#041A5A] dark:bg-white/5 dark:text-slate-200">
+              <Monitor className="h-4 w-4 text-[#1870FF]" aria-hidden="true" /> {t('find.stat_online')}
+            </div>
+          </dl>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start max-w-6xl mx-auto">
-          
-          {/* Left: Location Selector */}
-          {/* Phones/tablets: an accordion (address + Maps inside the chosen city). Desktop: list + detail panel. */}
-          <ul className="lg:col-span-5 flex flex-col gap-3 lg:max-h-[540px] lg:overflow-y-auto lg:pr-2 custom-scrollbar">
-            {LOCATIONS.map((loc) => {
-              const isSelected = selectedId === loc.id;
+        <div className="mt-8 grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-6">
+          {/* City picker: chips on phones, a list on desktop */}
+          <div role="tablist" aria-label={t('find.heading')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:flex-col lg:gap-2 lg:overflow-visible">
+            {LOCATIONS.map((l) => {
+              const active = l.id === selectedId;
               return (
-                <li
-                  key={loc.id}
-                  className={`rounded-2xl transition-all duration-300 border ${
-                    isSelected
-                      ? 'bg-white border-[#1870FF] shadow-md ring-1 ring-[#1870FF]/10'
-                      : 'bg-white/60 border-slate-200 hover:bg-white hover:border-blue-200 hover:shadow-sm'
-                  }`}
+                <button
+                  key={l.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => setSelectedId(l.id)}
+                  className={`group flex shrink-0 cursor-pointer items-center gap-3 rounded-full px-4 py-2 text-left transition lg:rounded-2xl lg:p-4 ${active ? 'bg-[#1870FF] text-white shadow-[0_14px_30px_-18px_rgba(24,112,255,0.9)] lg:bg-[#F1F6FF] lg:text-[#041A5A] lg:shadow-none lg:ring-2 lg:ring-[#1870FF] dark:lg:bg-white/5 dark:lg:text-white' : 'bg-[#F6F8FC] text-[#041A5A] ring-1 ring-slate-200 hover:ring-[#1870FF] lg:bg-white dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700'}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(loc.id)}
-                    aria-expanded={isSelected}
-                    className="w-full text-left p-4 sm:p-5 rounded-2xl cursor-pointer flex gap-3 sm:gap-4 items-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
-                  >
-                    <span className={`mt-0.5 shrink-0 ${isSelected ? 'text-[#1870FF]' : 'text-slate-400'}`}>
-                      <MapPin className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className={`block font-bold text-[15px] sm:text-base leading-snug ${isSelected ? 'text-[#1870FF]' : 'text-[#041A5A]'}`}>
-                        {loc.name}
-                      </span>
-                      <span className={`text-sm mt-1 ${isSelected ? 'block text-slate-600' : 'text-slate-500 line-clamp-1'}`}>
-                        {loc.address}
-                      </span>
-                    </span>
-                  </button>
-                  {isSelected && (
-                    <div className="lg:hidden px-4 sm:px-5 pb-4 pl-12 sm:pl-14 -mt-1">
-                      <a
-                        href={loc.mapsHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 h-10 px-4 bg-[#1870FF] text-white text-sm font-bold rounded-xl hover:bg-[#1059D4] transition-colors"
-                      >
-                        <Navigation className="w-4 h-4" aria-hidden="true" />
-                        <span>{t('find.open_maps')}</span>
-                        <ExternalLink className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
-                      </a>
-                    </div>
-                  )}
-                </li>
+                  <span className={`hidden h-10 w-10 shrink-0 place-items-center rounded-xl lg:grid ${active ? 'bg-[#1870FF] text-white' : 'bg-[#F1F6FF] text-[#1870FF] dark:bg-white/10'}`}>
+                    <MapPin className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block whitespace-nowrap text-sm font-black lg:text-[15px]">SPI {l.city}</span>
+                    <span className={`hidden truncate text-xs lg:block ${active ? 'text-[#1870FF]' : 'text-slate-500'}`}>{l.area}</span>
+                  </span>
+                  <ArrowUpRight className={`ml-auto hidden h-4 w-4 shrink-0 transition lg:block ${active ? 'text-[#1870FF]' : 'text-slate-300 group-hover:text-[#1870FF]'}`} aria-hidden="true" />
+                </button>
               );
             })}
-          </ul>
-
-          {/* Right: Selected Detail */}
-          <div className="hidden lg:flex lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-xl relative overflow-hidden lg:min-h-[400px] flex-col justify-center">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-            
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedLoc.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
-                className="relative z-10 space-y-6"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1870FF] mb-2">
-                  <MapPin className="w-8 h-8" />
-                </div>
-                
-                <h3 className="text-2xl sm:text-3xl font-black text-[#0B1220]">
-                  {selectedLoc.name}
-                </h3>
-                
-                <p className="text-slate-600 text-lg leading-relaxed max-w-lg">
-                  {selectedLoc.address}
-                </p>
-
-                <div className="pt-6 border-t border-slate-100">
-                  <a
-                    href={selectedLoc.mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#1870FF] text-white font-bold rounded-xl shadow-lg hover:bg-[#1059D4] hover:shadow-xl hover:-translate-y-0.5 transition-all group"
-                  >
-                    <Navigation className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-                    <span>{t('find.open_maps')}</span>
-                    <ExternalLink className="w-4 h-4 ml-1 opacity-70" />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            <p className="hidden items-start gap-2 rounded-2xl p-3 text-xs leading-relaxed text-slate-500 lg:flex">
+              <Monitor className="mt-0.5 h-4 w-4 shrink-0 text-[#1870FF]" aria-hidden="true" /> {t('find.online_note')}
+            </p>
           </div>
 
+          {/* Selected branch */}
+          <div role="tabpanel" key={loc.id} className="spi-panel-in overflow-hidden rounded-3xl bg-white shadow-[0_30px_60px_-40px_rgba(4,26,90,0.45)] ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
+            <div className="relative bg-[#EAF1FF]">
+              <iframe src={loc.embed} title={`Peta ${loc.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-56 w-full border-0 sm:h-72" />
+            </div>
+            <div className="p-5 sm:p-7">
+              <div className="flex flex-wrap gap-1.5">
+                {[t('find.tag_inperson'), t('find.stat_online'), t('find.tag_trial')].map((tag) => (
+                  <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-[#F1F6FF] px-2.5 py-1 text-[11px] font-bold text-[#1870FF] dark:bg-white/10 dark:text-blue-200">
+                    <Check className="h-3 w-3" aria-hidden="true" /> {tag}
+                  </span>
+                ))}
+              </div>
+              <h3 className="mt-3 text-xl font-black leading-snug text-[#041A5A] sm:text-2xl dark:text-white">{loc.name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{loc.address}</p>
+              <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                <a href={loc.mapsHref} target="_blank" rel="noopener noreferrer" data-track={`Lokasi - Maps ${loc.city}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-4 text-sm font-bold text-white transition hover:bg-[#1059D4]">
+                  <Navigation className="h-4 w-4" aria-hidden="true" /> {t('find.directions')}
+                </a>
+                {loc.path && (
+                  <a
+                    href={BASE + loc.path}
+                    onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate(loc.path!); } }}
+                    data-track={`Lokasi - Halaman ${loc.city}`}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#F1F6FF] px-4 text-sm font-bold text-[#1870FF] ring-1 ring-blue-100 transition hover:ring-[#1870FF] dark:bg-white/10 dark:text-blue-200 dark:ring-white/10"
+                  >
+                    {t('find.branch_page')} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
+                <button type="button" data-track={`Lokasi - WhatsApp ${loc.city}`} onClick={() => openSpiWhatsApp(`Halo SPI ${loc.city}, saya ingin tahu jadwal kelas dan mencoba kelas gratis.`)} className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#041A5A] ring-1 ring-slate-200 transition hover:ring-[#1870FF] dark:bg-transparent dark:text-white dark:ring-slate-700">
+                  <MessageCircle className="h-4 w-4 text-[#1870FF]" aria-hidden="true" /> {t('find.ask')}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
