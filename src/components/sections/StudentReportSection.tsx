@@ -27,7 +27,7 @@ const REPORTS: Report[] = [
     total: 5,
   },
   {
-    id: 'larry',
+    id: 'dustbin-master',
     tab: 'Dustbin · Master',
     level: 'Foundation 1.1',
     project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Master',
@@ -35,7 +35,7 @@ const REPORTS: Report[] = [
     total: 5,
   },
   {
-    id: 'fillbert',
+    id: 'dustbin-developing',
     tab: 'Dustbin · Developing',
     level: 'Foundation 1.1',
     project: 'Proyek akhir: Mini Smart Dustbin · hasil penilaian Developing',
