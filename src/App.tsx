@@ -4,7 +4,7 @@ import { PageLoader, flashRouteProgress } from './components/common/PageLoader';
 import { lazyPreload, preloadPagesWhenIdle } from './utils/lazyPreload';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { MobileHomeTop } from './components/sections/MobileHomeTop';
+import { MobileHomeTop, MobileMoreLinks } from './components/sections/MobileHomeTop';
 import { LazyMount } from './components/common/LazyMount';
 
 const SpiDigitalSystemSection = lazyPreload(() => import('./components/sections/SpiDigitalSystemSection').then(({ SpiDigitalSystemSection }) => ({ default: SpiDigitalSystemSection })));
@@ -252,24 +252,27 @@ function AppContent() {
                 <WhyCodingAISection />
             </LazyMount>
             <LazyMount>
-                <PhoneCollapse collapsedHeight={720}><WhySPISection /></PhoneCollapse>
+                <PhoneCollapse collapsedHeight={460}><WhySPISection /></PhoneCollapse>
             </LazyMount>
 
             {/* 03. Think → Build → Innovate: Computational Thinking & Method Example */}
             <LazyMount>
-                <PhoneCollapse collapsedHeight={760}><ComputationalThinkingSection /></PhoneCollapse>
+                <PhoneCollapse collapsedHeight={520}><ComputationalThinkingSection /></PhoneCollapse>
             </LazyMount>
             <LazyMount>
-                <PhoneCollapse collapsedHeight={640}><LearningExperienceSection /></PhoneCollapse>
+                <PhoneCollapse collapsedHeight={480}><LearningExperienceSection /></PhoneCollapse>
             </LazyMount>
 
             {/* 04. Program SPI: 4 Core Offerings & Interactive Program Finder */}
             <LazyMount anchorId="programs-section">
                 <ProgramSection onSelectProgram={handleNavigate} onOpenTrial={handleOpenTrial} />
             </LazyMount>
-            <LazyMount>
-                <PhoneCollapse collapsedHeight={820}><CurriculumExplorerSection onNavigate={handleNavigate} /></PhoneCollapse>
-            </LazyMount>
+            {/* Phones: the curriculum lives on the program pages (linked from the icon menu and "Lainnya"). */}
+            <div className="max-lg:hidden">
+              <LazyMount>
+                <CurriculumExplorerSection onNavigate={handleNavigate} />
+              </LazyMount>
+            </div>
             <LazyMount>
                 <CodeverseTeaser onNavigate={handleNavigate} />
             </LazyMount>
@@ -288,9 +291,11 @@ function AppContent() {
             </LazyMount>
 
             {/* 07. Mentor & Kepercayaan: Nilai Orang Tua, Mentor, Prestasi, Suasana Kelas, Video & Mitra */}
-            <LazyMount>
+            <div className="max-lg:hidden">
+              <LazyMount>
                 <ParentValueSection />
-            </LazyMount>
+              </LazyMount>
+            </div>
             <LazyMount>
                 <EbookCtaBand onNavigate={handleNavigate} />
             </LazyMount>
@@ -300,9 +305,11 @@ function AppContent() {
             <LazyMount>
                 <MentorSection />
             </LazyMount>
-            <LazyMount>
+            <div className="max-lg:hidden">
+              <LazyMount>
                 <ResourcesCtaBand onNavigate={handleNavigate} />
-            </LazyMount>
+              </LazyMount>
+            </div>
             <LazyMount>
                 <StudentAchievementSection onNavigate={handleNavigate} />
             </LazyMount>
@@ -316,33 +323,41 @@ function AppContent() {
                 <HomepagePartnerLogosSection onNavigate={handleNavigate} />
             </LazyMount>
 
-            <AlumniUniversitySection />
-
-            {/* SPI Digital System (LMS) Section (HOME-03) */}
-            <LazyMount>
+            {/* Phones keep the home short: alumni and the LMS stay on desktop; "Lainnya" links to the pages. */}
+            <div className="max-lg:hidden">
+              <AlumniUniversitySection />
+              <LazyMount>
                 <SpiDigitalSystemSection onNavigate={handleNavigate} />
-            </LazyMount>
+              </LazyMount>
+            </div>
 
 
 
             {/* 08. Lokasi & FAQ: Format Belajar Fleksibel, Peta Lokasi Resmi, Kemitraan & FAQ */}
-            <LazyMount>
+            <div className="max-lg:hidden">
+              <LazyMount>
                 <OnlineOfflineSection onOpenTrial={() => handleOpenTrial('SPI Core')} />
-            </LazyMount>
+              </LazyMount>
+            </div>
             <LazyMount anchorId="find-spi-section">
                 <FindSPINearYouSection onNavigate={handleNavigate} />
             </LazyMount>
-            <LazyMount>
-                <PhoneCollapse collapsedHeight={600}><PartnershipSection onNavigate={handleNavigate} /></PhoneCollapse>
-            </LazyMount>
+            <div className="max-lg:hidden">
+              <LazyMount>
+                <PartnershipSection onNavigate={handleNavigate} />
+              </LazyMount>
+            </div>
+            <MobileMoreLinks onNavigate={handleNavigate} />
             <LazyMount anchorId="faq-section">
                 <FAQSection />
             </LazyMount>
 
             {/* 09. Closing CTA: 4 Langkah Free Trial & Split Parents/Schools Action */}
-            <LazyMount>
+            <div className="max-lg:hidden">
+              <LazyMount>
                 <ExperienceSection onOpenTrial={() => handleOpenTrial('SPI Core')} />
-            </LazyMount>
+              </LazyMount>
+            </div>
             <LazyMount>
                 <CTASection
                   onOpenRegistration={() => handleOpenTrial('SPI Core')}

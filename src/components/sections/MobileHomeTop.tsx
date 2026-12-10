@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  BadgeCheck, Briefcase, CalendarDays, ChevronRight, Code2, Cpu, Gamepad2, MapPin, Newspaper, School, Search,
+  BadgeCheck, BookOpen, Briefcase, Gift, Handshake, Info, Trophy, CalendarDays, ChevronRight, Code2, Cpu, Gamepad2, MapPin, Newspaper, School, Search,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { ASSETS } from '../../constants/assets';
@@ -138,6 +138,34 @@ export const MobileHomeTop: React.FC<Props> = ({ onOpenTrial, onNavigate }) => {
       <ul className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-[#F6F8FC] px-3 py-2.5 text-[11px] font-semibold text-slate-600 dark:bg-white/5 dark:text-slate-300">
         {[t('mhome.trust.trial'), t('mhome.trust.online'), t('mhome.trust.report')].map((x) => (
           <li key={x} className="flex items-center gap-1"><BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#1870FF]" aria-hidden="true" />{x}</li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+/** Phones: a short list of links to the pages whose long home sections are hidden on phones. */
+export const MobileMoreLinks: React.FC<{ onNavigate: (path: string) => void }> = ({ onNavigate }) => {
+  const { t } = useLanguage();
+  const rows = [
+    { icon: BookOpen, label: t('mhome.more.curriculum'), path: '/program/spi-core' },
+    { icon: Trophy, label: t('mhome.more.projects'), path: '/projects' },
+    { icon: Gift, label: t('mhome.more.resources'), path: '/free-resources' },
+    { icon: Info, label: t('mhome.more.about'), path: '/about' },
+    { icon: Handshake, label: t('mhome.more.partner'), path: '/partnership' },
+  ];
+  return (
+    <section aria-labelledby="mhome-more" className="bg-white px-4 py-6 lg:hidden dark:bg-[#070D18]">
+      <h2 id="mhome-more" className="text-[15px] font-black text-[#041A5A] dark:text-white">{t('mhome.more.title')}</h2>
+      <ul className="mt-3 divide-y divide-slate-100 overflow-hidden rounded-2xl ring-1 ring-slate-100 dark:divide-slate-800 dark:ring-slate-800">
+        {rows.map(({ icon: Icon, label, path }) => (
+          <li key={path}>
+            <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + path} onClick={(e) => { e.preventDefault(); onNavigate(path); }} className="flex items-center gap-3 px-4 py-3 text-[13px] font-semibold text-slate-700 active:bg-slate-50 dark:text-slate-200">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#EEF4FF] text-[#1870FF] dark:bg-white/10"><Icon className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="flex-1">{label}</span>
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </a>
+          </li>
         ))}
       </ul>
     </section>
