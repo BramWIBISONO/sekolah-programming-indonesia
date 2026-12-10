@@ -255,7 +255,7 @@ function AppContent() {
             {/* The same story as the "Dari Rasa Ingin Tahu" flow above, so phones skip it. */}
             <div className="hidden md:block">
               <LazyMount>
-                <GlobalCodingSection />
+                <GlobalCodingSection onOpenTrial={handleOpenTrial} />
               </LazyMount>
             </div>
 

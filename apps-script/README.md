@@ -165,7 +165,9 @@ File: `apps-script/ebook-delivery.gs`
 4. Pilih fungsi `setupEbook`, klik **Run**, dan setujui izin (spreadsheet, Drive, kirim email).
 5. **Deploy > New deployment > Web app**. *Execute as*: **Me**. *Who has access*: **Anyone**. Salin alamat `/exec`.
 6. Buka alamat `/exec` di browser. Harus muncul `{"ok":true,"service":"spi-ebook-delivery","configured":true}`.
-7. Pasang alamat itu di `src/constants/config.ts` (`EBOOK_API_URL`) atau `VITE_EBOOK_API_URL`, lalu deploy situs. Tanpa alamat, `/ebook` hanya menawarkan WhatsApp, dan slide ebook di popup pembuka tidak ditampilkan.
+7. Pasang alamat itu di `src/constants/config.ts` (`EBOOK_API_URL`) atau `VITE_EBOOK_API_URL`, lalu deploy situs. Tanpa alamat, formulir tetap tampil tetapi tidak bisa mengirim (pengunjung diberi pilihan WhatsApp), dan slide ebook di popup pembuka tidak ditampilkan.
+
+Email dikirim dalam bahasa pengunjung: Indonesia, Inggris, atau Mandarin (kolom `lang` dari formulir; bahasa lain memakai Inggris, Melayu memakai Indonesia). Untuk melihat tampilannya, jalankan `previewEbookEmails` dari editor: tiga contoh email masuk ke inbox akun Anda (tanpa lampiran).
 8. Opsional: **Triggers (ikon jam) > Add trigger** untuk fungsi `retryFailedEbookEmails`, setiap jam. Fungsi ini mengirim ulang ebook yang gagal terkirim.
 
 Aturan yang dijaga script: satu alamat email menerima ebook paling banyak sekali per jam dan 5 kali total (formulir tidak bisa dipakai untuk membanjiri inbox orang lain); persetujuan data wajib, persetujuan info program lain terpisah dan opsional; honeypot dan batas waktu isi; tidak ada data yang dikembalikan ke pengunjung.

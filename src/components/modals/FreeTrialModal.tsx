@@ -89,6 +89,16 @@ const WaveEdge: React.FC = () => (
   </svg>
 );
 
+/** Numbered heading that splits the form into two short parts. */
+const SectionHead: React.FC<{ n: number; title: string; note?: string }> = ({ n, title, note }) => (
+  <div className="sm:col-span-2 flex items-center gap-3 pt-1">
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1870FF] text-xs font-black text-white" aria-hidden="true">{n}</span>
+    <p className="text-sm font-black text-[#041A5A]">{title}</p>
+    <span className="h-px flex-1 bg-[#E3EAF8]" aria-hidden="true" />
+    {note && <span className="text-[11px] font-medium text-slate-500">{note}</span>}
+  </div>
+);
+
 const Field: React.FC<{
   label: string;
   htmlFor: string;
@@ -97,7 +107,7 @@ const Field: React.FC<{
   children: React.ReactNode;
 }> = ({ label, htmlFor, error, helper, children }) => (
   <div className="min-w-0">
-    <label htmlFor={htmlFor} className="block text-[13px] font-semibold text-[#041A5A] mb-1.5">
+    <label htmlFor={htmlFor} className="block text-[13px] font-bold text-[#041A5A] mb-1.5">
       {label}
     </label>
     {children}
@@ -388,7 +398,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
   const steps = ['s1', 's2', 's3', 's4'];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#1870FF]/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#041A5A]/65 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-6">
       <motion.div
         ref={dialogRef}
         initial={reduce ? false : { opacity: 0, y: 16, scale: 0.98 }}
@@ -435,6 +445,17 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
               </div>
             )}
           </div>
+
+          <ul className="relative mt-6 grid gap-2">
+            {(['free', 'mentor', 'project'] as const).map((k) => (
+              <li key={k} className="flex items-center gap-2.5 text-sm font-semibold text-white/95">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFC928] text-[#041A5A]" aria-hidden="true">
+                  <CheckCircle2 className="h-4 w-4" />
+                </span>
+                {t(`reg.perk.${k}`)}
+              </li>
+            ))}
+          </ul>
 
           {/* Mascot on a soft spotlight, rising in once */}
           <div className="relative h-40 mt-6" aria-hidden="true">
@@ -507,9 +528,8 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                 </div>
                 <fieldset disabled={isSubmitting} className="min-w-0 space-y-5">
                   <legend className="sr-only">{t(isRegistration ? 'reg.title_register' : 'reg.title_trial')}</legend>
-                  <p className="text-xs text-slate-500">{t('reg.all_required')}</p>
-
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
+                    <SectionHead n={1} title={t('reg.sec.family')} note={t('reg.all_required')} />
                     <Field label={t('reg.f.parent')} htmlFor="parent_name" error={errors.parentName && t(errors.parentName)}>
                       <input
                         id="parent_name"
@@ -562,6 +582,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                         className={inputClass(!!errors.birthDate)}
                       />
                     </Field>
+                    <SectionHead n={2} title={t('reg.sec.class')} />
                     <Field
                       label={t('reg.f.experience')}
                       htmlFor="programming_experience"
@@ -735,7 +756,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
                       || programLoadError
                       || programs.length === 0
                     }
-                    className="w-full h-[52px] px-4 bg-[#1870FF] hover:bg-[#1059D4] text-white font-bold text-[15px] rounded-xl shadow-[0_12px_24px_-12px_rgba(24,112,255,0.8)] transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full h-14 px-4 bg-gradient-to-r from-[#1870FF] to-[#3B8BFF] hover:from-[#1059D4] hover:to-[#1870FF] text-white font-extrabold text-base rounded-2xl shadow-[0_16px_30px_-14px_rgba(24,112,255,0.9)] transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                     <span>

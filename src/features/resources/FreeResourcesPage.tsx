@@ -7,7 +7,7 @@ import { asset } from '../../constants/assets';
 import { Dialog } from '../growth/Dialog';
 import { GROWTH_ENABLED, PARTNER_PATH } from '../growth/api';
 import { primaryButtonClass } from '../growth/ui';
-import { EbookForm } from '../ebook/EbookForm';
+import { EbookRequestPanel } from '../ebook/EbookRequestPanel';
 import { EBOOK, FACTS } from '../ebook/content';
 
 interface Props {
@@ -45,14 +45,83 @@ export const FreeResourcesPage: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <div className="bg-[#F7F8FC] dark:bg-[#070D18]">
-      <section className="relative overflow-hidden bg-[#041A5A] text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#1870FF]/40 blur-2xl" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-12 sm:pt-36 sm:pb-20">
-          <span className="inline-block rounded-full bg-[#FFC928] text-[#041A5A] text-xs font-black uppercase tracking-[0.14em] px-3 py-1.5">SPI Free Resources</span>
-          <h1 className="mt-5 text-4xl sm:text-6xl font-extrabold tracking-tight">Explore. Learn. Create.</h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-blue-100 leading-relaxed">
-            Panduan belajar gratis dari SPI untuk orang tua dan anak: pemrograman, robotika, kecerdasan buatan, dan kreativitas digital.
-          </p>
+      {/* Cover: the library at a glance, with the books themselves on the right */}
+      <section className="relative isolate overflow-hidden bg-[#041A5A] text-white">
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.14] [mask-image:radial-gradient(ellipse_at_70%_40%,black_10%,transparent_70%)]"
+          style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}
+          aria-hidden="true"
+        />
+        <div className="absolute -right-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#1870FF]/50 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-40 left-[-10%] -z-10 h-80 w-80 rounded-full bg-[#7C5CFF]/30 blur-3xl" aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-14 sm:pt-32 sm:pb-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#FFC928] text-[#041A5A] text-xs font-black uppercase tracking-[0.14em] px-3 py-1.5">
+              <BookOpen className="w-4 h-4" aria-hidden="true" /> SPI Free Resources
+            </span>
+            <h1 className="mt-5 text-[44px] leading-[1.02] sm:text-6xl lg:text-7xl font-black tracking-tight">
+              Explore.<br />Learn. <span className="bg-gradient-to-r from-[#FFE38A] to-[#FFC928] bg-clip-text text-transparent">Create.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base sm:text-lg text-blue-100 leading-relaxed">
+              Panduan belajar gratis dari SPI untuk orang tua dan anak: pemrograman, robotika, kecerdasan buatan, dan kreativitas digital.
+            </p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                data-track="Free resources (cover): dapatkan ebook"
+                onClick={() => setEbookOpen(true)}
+                className="h-13 min-h-12 px-6 rounded-2xl bg-[#FFC928] text-[#041A5A] font-black text-[15px] inline-flex items-center justify-center gap-2 shadow-[0_16px_32px_-14px_rgba(255,201,40,0.9)] hover:bg-[#FFD54F] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" /> Dapatkan Ebook Gratis
+              </button>
+              <button
+                type="button"
+                onClick={() => document.getElementById('library-title')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })}
+                className="cursor-pointer min-h-12 px-6 rounded-2xl border border-white/40 text-white font-bold text-[15px] inline-flex items-center justify-center gap-2 hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Lihat semua panduan <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <dl className="mt-8 grid max-w-md grid-cols-3 gap-3">
+              {[
+                ['1', 'ebook siap diunduh'],
+                [String(RESOURCES.length), 'panduan segera hadir'],
+                ['100%', 'gratis'],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl bg-white/10 px-3 py-3 ring-1 ring-white/15 backdrop-blur">
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="text-2xl font-black">{value}<span className="mt-0.5 block text-[11px] font-semibold leading-tight text-blue-100">{label}</span></dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* A fan of covers: the ebook in front, upcoming guides behind */}
+          <div className="relative mx-auto hidden h-[400px] w-full max-w-[460px] sm:block" aria-hidden="true">
+            {RESOURCES.slice(0, 3).map((r, i) => (
+              <img
+                key={r.id}
+                src={coverUrl(r)}
+                alt=""
+                className="absolute top-8 w-[190px] rounded-2xl shadow-[0_24px_44px_-18px_rgba(0,0,0,0.6)] ring-1 ring-white/20"
+                style={{ left: `${[2, 58, 46][i]}%`, transform: `translateX(-${[0, 50, 0][i]}%) rotate(${[-14, 0, 13][i]}deg)`, top: [70, 10, 76][i], opacity: 0.9 }}
+              />
+            ))}
+            <motion.img
+              src={asset(EBOOK.coverSmall)}
+              alt=""
+              width={480}
+              height={681}
+              initial={reduce ? false : { y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute left-1/2 top-[64px] w-[210px] -translate-x-1/2 rounded-lg shadow-[0_34px_60px_-20px_rgba(0,0,0,0.75)] ring-1 ring-white/40"
+            />
+            <span className="absolute left-[54%] top-[44px] rotate-6 rounded-full bg-[#FFC928] px-3 py-1 text-xs font-black text-[#041A5A] shadow-lg">GRATIS</span>
+            <span className="absolute bottom-6 left-2 inline-flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-[#041A5A] shadow-xl">
+              <Check className="w-4 h-4 text-[#16A34A]" /> Dikirim ke email dalam bentuk PDF
+            </span>
+          </div>
         </div>
       </section>
 
@@ -109,7 +178,7 @@ export const FreeResourcesPage: React.FC<Props> = ({ onNavigate }) => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14" aria-labelledby="library-title" data-track-section="Free resources: panduan">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="library-title" className="text-2xl sm:text-3xl font-extrabold text-[#041A5A] dark:text-white">Panduan belajar berikutnya</h2>
+            <h2 id="library-title" className="scroll-mt-24 text-2xl sm:text-3xl font-extrabold text-[#041A5A] dark:text-white">Panduan belajar berikutnya</h2>
             <p className="mt-1 text-slate-600 dark:text-slate-300">Sedang kami siapkan. Tekan "Kabari saya" agar Anda dihubungi saat panduannya terbit.</p>
           </div>
         </div>
@@ -210,17 +279,8 @@ export const FreeResourcesPage: React.FC<Props> = ({ onNavigate }) => {
 
       {ebookOpen && (
         <Dialog titleId="ebook-request-title" onClose={() => setEbookOpen(false)} maxWidth="max-w-lg">
-          <div className="p-5 sm:p-7" data-track-section="Free resources: form ebook">
-            <div className="flex items-center gap-4 pr-10">
-              <img src={asset(EBOOK.coverSmall)} alt="" width={480} height={681} className="w-16 shrink-0 rounded-lg shadow-md" />
-              <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-[#1870FF]">Ebook gratis</p>
-                <h2 id="ebook-request-title" className="text-xl font-black leading-tight text-[#041A5A] dark:text-white">{EBOOK.title}</h2>
-              </div>
-            </div>
-            <div className="mt-5">
-              <EbookForm onNavigate={goFromDialog} />
-            </div>
+          <div data-track-section="Free resources: form ebook">
+            <EbookRequestPanel titleId="ebook-request-title" onNavigate={goFromDialog} />
           </div>
         </Dialog>
       )}

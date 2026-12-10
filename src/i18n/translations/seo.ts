@@ -34,9 +34,9 @@ export const seoTranslations: Record<string, TriText> = {
     zh: '免费学习指南：儿童编程、机器人与 AI | SPI',
   },
   'seo.free_resources.desc': {
-    id: 'Unduh panduan PDF gratis dari SPI untuk mengenalkan anak pada Scratch, robotika, kecerdasan buatan, Python, dan pembuatan website.',
-    en: 'Download free PDF guides from SPI that introduce children to Scratch, robotics, artificial intelligence, Python and web development.',
-    zh: '免费下载 SPI 的 PDF 指南，带孩子认识 Scratch、机器人、人工智能、Python 与网页开发。',
+    id: 'Ebook gratis "Berpikir Seperti Programmer" untuk orang tua (PDF dikirim ke email), plus panduan Scratch, robotika, AI, Python, dan web development dari SPI yang segera hadir.',
+    en: 'Free ebook "Berpikir Seperti Programmer" for parents (PDF sent by email), plus upcoming SPI guides to Scratch, robotics, AI, Python and web development.',
+    zh: '送给家长的免费电子书《Berpikir Seperti Programmer》（PDF 发送到邮箱），以及即将推出的 SPI Scratch、机器人、AI、Python 和网页开发指南。',
   },
   'seo.partner.title': {
     id: 'SPI Freelance Marketing Partner: Bergabung & Dapatkan Komisi | SPI',

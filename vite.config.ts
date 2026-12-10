@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 import { SEO_PAGES, NOINDEX_PREFIXES, SITE_URL } from './src/constants/seo';
 import { seoTranslations } from './src/i18n/translations/seo';
 import { SPI_ARTICLES } from './src/data/spiArticles';
+import { STATIC_STYLE, faqJsonLd, programsJsonLd, staticBody } from './src/constants/staticContent';
 
 function staticPageMetadata() {
   const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -14,9 +15,18 @@ function staticPageMetadata() {
     apply: 'build' as const,
     async closeBundle() {
       const output = path.resolve(__dirname, 'dist');
-      const shell = await readFile(path.join(output, 'index.html'), 'utf8');
+      const raw = await readFile(path.join(output, 'index.html'), 'utf8');
+      // Readable text for crawlers and AI assistants that do not run JavaScript (see src/constants/staticContent.ts).
+      const shell = raw.replace('</head>', `${STATIC_STYLE}
+  </head>`);
+      const home = shell
+        .replace('</head>', `<script type="application/ld+json">${faqJsonLd()}</script>
+    <script type="application/ld+json">${programsJsonLd()}</script>
+  </head>`)
+        .replace('<div id="root"></div>', `<div id="root">${staticBody('/', seoTranslations['seo.home.title'].id, seoTranslations['seo.home.desc'].id)}</div>`);
+      await writeFile(path.join(output, 'index.html'), home);
       const pages = Object.entries(SEO_PAGES)
-        .filter(([route]) => route !== '/' && route !== '/free-resources' && route !== '/careers/freelance-marketing-partner')
+        .filter(([route]) => route !== '/' && route !== '/careers/freelance-marketing-partner')
         .map(([route, entry]) => ({ route, title: seoTranslations[entry.title].id, description: seoTranslations[entry.desc].id }));
       for (const article of SPI_ARTICLES) pages.push({
         route: '/artikel/' + article.slug,
@@ -34,7 +44,8 @@ function staticPageMetadata() {
           .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow'}" />`)
           .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`)
           .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${title}" />`)
-          .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`);
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${description}" />`)
+          .replace('<div id="root"></div>', noindex ? '<div id="root"></div>' : `<div id="root">${staticBody(page.route, page.title, page.description)}</div>`);
         const file = path.join(output, page.route.slice(1) + '.html');
         const folder = path.dirname(file);
         await mkdir(folder, { recursive: true });

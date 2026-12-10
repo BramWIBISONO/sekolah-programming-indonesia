@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowDown, ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { m as motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n';
 import { SpiIcon, type SpiIconName } from '../illustrations/SpiIcon';
@@ -19,7 +19,36 @@ interface Node {
   method?: boolean;
 }
 
-export const GlobalCodingSection: React.FC = () => {
+/** Arrow between the steps: right on wide screens, down on phones. */
+const Connector: React.FC = () => (
+  <div className="flex items-center justify-center text-[#1870FF]" aria-hidden="true">
+    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF4FF] ring-4 ring-white">
+      <ArrowDown className="h-4 w-4 lg:-rotate-90" />
+    </span>
+  </div>
+);
+
+const EndCard: React.FC<{ node: Node; reduce: boolean; delay: number; highlight?: boolean }> = ({ node, reduce, delay, highlight }) => (
+  <motion.div
+    initial={reduce ? false : { opacity: 0, y: 16 }}
+    whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-80px' }}
+    transition={{ duration: 0.5, delay: reduce ? 0 : delay }}
+    className={`group flex lg:flex-col items-start lg:items-center gap-4 rounded-[28px] p-5 lg:py-8 lg:text-center border ${
+      highlight ? 'bg-[#FFF8DD] border-[#FFE38A]' : 'bg-[#F4F8FF] border-[#DCE7FB]'
+    }`}
+  >
+    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+      <SpiIcon name={node.icon} size={44} animate="hover" />
+    </span>
+    <div className="min-w-0 space-y-1">
+      <h3 className="text-lg font-black text-[#041A5A]">{node.title}</h3>
+      <p className="text-sm leading-relaxed text-slate-600">{node.desc}</p>
+    </div>
+  </motion.div>
+);
+
+export const GlobalCodingSection: React.FC<{ onOpenTrial?: (program: string) => void }> = ({ onOpenTrial }) => {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
 
@@ -46,71 +75,46 @@ export const GlobalCodingSection: React.FC = () => {
           <p className="lg:col-span-5 text-base sm:text-lg text-slate-600 leading-relaxed">{t('phil.desc')}</p>
         </div>
 
-        <div className="relative">
-          {/* Desktop: the framework band behind Think, Build and Innovate */}
-          <div className="hidden lg:block absolute left-[19%] right-[19%] -top-7 -bottom-16 rounded-[28px] bg-[#F4F8FF] border border-[#DCE7FB]" aria-hidden="true">
-            <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white border border-[#DCE7FB] px-3 py-0.5 text-[11px] font-black uppercase tracking-widest text-[#1870FF]">
-              Think → Build → Innovate
-            </span>
-            {/* Innovate feeds the next question: the method repeats */}
-            <span className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-2 text-xs font-bold text-slate-500">
-              <RotateCcw className="w-3.5 h-3.5 text-[#1870FF]" />
-              {t('phil.loop')}
-            </span>
-          </div>
+        {/* Curiosity → [Think → Build → Innovate] → Real creations. The method sits in its own panel, because it repeats. */}
+        <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,3.3fr)_auto_minmax(0,1fr)] lg:items-stretch">
+          <EndCard node={nodes[0]} reduce={!!reduce} delay={0} />
+          <Connector />
 
-          {/* Desktop: one line drawn on scroll through the method */}
-          <div className="hidden lg:block absolute left-0 right-0 top-0 h-[96px] pointer-events-none" aria-hidden="true">
-            <svg className="w-full h-full" viewBox="0 0 1000 96" preserveAspectRatio="none">
-              <path d="M100 48 C150 6,250 6,300 48 S450 90,500 48 S650 6,700 48 S850 90,900 48" stroke="#DCE6F7" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" strokeDasharray="2 9" strokeLinecap="round" />
-              <motion.path
-                d="M100 48 C150 6,250 6,300 48 S450 90,500 48 S650 6,700 48 S850 90,900 48"
-                stroke="#1870FF" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" strokeLinecap="round"
-                initial={{ pathLength: reduce ? 1 : 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-120px' }}
-                transition={{ duration: 2.2, ease: 'easeInOut' }}
-              />
-            </svg>
-          </div>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5, delay: reduce ? 0 : 0.15 }}
+            className="relative rounded-[28px] bg-gradient-to-br from-[#1870FF] to-[#0F4FBF] p-3 sm:p-4 text-white shadow-[0_30px_60px_-34px_rgba(24,112,255,0.9)]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-3 pt-1">
+              <span className="text-[11px] font-black uppercase tracking-[0.18em] text-[#FFE38A]">Think → Build → Innovate</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> {t('phil.loop')}
+              </span>
+            </div>
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {nodes.slice(1, 4).map((node, i) => (
+                <li key={node.key} className="group relative flex sm:flex-col items-start gap-4 rounded-[22px] bg-white p-4 sm:p-5 text-[#041A5A]">
+                  <span className="absolute right-4 top-4 font-mono text-xs font-bold text-[#1870FF]/50" aria-hidden="true">0{i + 1}</span>
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#EEF4FF] transition-transform duration-300 group-hover:-translate-y-1">
+                    <SpiIcon name={node.icon} size={44} animate="hover" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <h3 className="text-lg font-black text-[#1870FF]">{node.title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{node.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
 
-          {/* Mobile: vertical line */}
-          <div className="lg:hidden absolute left-[43px] top-6 bottom-6 w-[3px] rounded-full bg-gradient-to-b from-[#C9DAF7] via-[#1870FF] to-[#C9DAF7] opacity-40" aria-hidden="true" />
-
-          <ol className="relative grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-4">
-            {nodes.map((node, i) => (
-              <motion.li
-                key={node.key}
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: reduce ? 0 : 0.25 + i * 0.35 }}
-                className="group flex lg:flex-col items-start lg:items-center gap-5 lg:gap-4 lg:text-center"
-              >
-                <div
-                  className={`relative z-10 shrink-0 w-[88px] h-[88px] lg:w-[96px] lg:h-[96px] rounded-[28px] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 ${
-                    node.method ? 'bg-white border border-[#DCE7FB] ring-8 ring-white lg:ring-[#F4F8FF]' : 'bg-[#EEF4FF] ring-8 ring-white'
-                  }`}
-                >
-                  <SpiIcon name={node.icon} size={58} animate="hover" />
-                </div>
-                <div className="pt-1 lg:pt-0 space-y-1 min-w-0">
-                  <h3 className={`text-lg font-black leading-snug ${node.method ? 'text-[#1870FF]' : 'text-[#041A5A]'}`}>{node.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{node.desc}</p>
-                  {node.key === 'innovate' && (
-                    <p className="lg:hidden pt-2 flex items-center gap-2 text-xs font-bold text-slate-500">
-                      <RotateCcw className="w-3.5 h-3.5 text-[#1870FF] shrink-0" aria-hidden="true" />
-                      {t('phil.loop')}
-                    </p>
-                  )}
-                </div>
-              </motion.li>
-            ))}
-          </ol>
+          <Connector />
+          <EndCard node={nodes[4]} reduce={!!reduce} delay={0.3} highlight />
         </div>
 
         {/* closing quote: a large blue panel, so the words are the focal point of the section */}
-        <div className="relative mt-16 lg:mt-24 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#1870FF] via-[#1565E6] to-[#0F4FBF] px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 text-white shadow-[0_34px_70px_-40px_rgba(24,112,255,0.8)]">
+        <div className="relative mt-12 lg:mt-16 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#1870FF] via-[#1565E6] to-[#0F4FBF] px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 text-white shadow-[0_34px_70px_-40px_rgba(24,112,255,0.8)]">
           <div
             className="absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_75%)]"
             style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '36px 36px' }}
@@ -133,14 +137,26 @@ export const GlobalCodingSection: React.FC = () => {
 
             <div className="space-y-4 lg:col-span-4 lg:text-right">
               <p className="text-sm text-blue-100">{t('phil.products_note')}</p>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+              {onOpenTrial && (
+                <button
+                  type="button"
+                  data-track="Filosofi: coba kelas gratis"
+                  onClick={() => onOpenTrial('SPI Core')}
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FFC928] px-5 py-3 text-sm font-black text-[#041A5A] shadow-lg transition-colors hover:bg-[#FFD54F] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Sparkles className="w-4 h-4" aria-hidden="true" /> {t('products.help_cta')}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={scrollToProducts}
-                className="group inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#1870FF] shadow-lg transition-colors hover:bg-blue-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
+                className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#1870FF] shadow-lg transition-colors hover:bg-blue-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
               >
                 <span>{t('products.title')}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
+              </div>
             </div>
           </div>
         </div>

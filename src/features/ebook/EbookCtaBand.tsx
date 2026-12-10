@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Check, Download } from 'lucide-react';
 import { Dialog } from '../growth/Dialog';
 import { asset } from '../../constants/assets';
 import { Book3D } from './Book3D';
-import { EbookForm } from './EbookForm';
+import { EbookRequestPanel } from './EbookRequestPanel';
 import { EBOOK } from './content';
 
 const POINTS = ['30 halaman, bisa dibaca dalam satu sore', '6 aktivitas tanpa komputer untuk anak 6–12 tahun', 'Gratis, dikirim ke email dalam bentuk PDF'];
@@ -63,15 +63,8 @@ export const EbookCtaBand: React.FC<{ onNavigate: (path: string) => void }> = ({
 
       {open && (
         <Dialog titleId="ebook-band-dialog-title" onClose={() => setOpen(false)} maxWidth="max-w-lg">
-          <div className="p-5 sm:p-7" data-track-section="Ebook gratis (beranda): form">
-            <div className="flex items-center gap-4 pr-10">
-              <img src={asset(EBOOK.coverSmall)} alt="" width={480} height={681} className="w-16 shrink-0 rounded-lg shadow-md" />
-              <div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-[#1870FF]">Ebook gratis</p>
-                <h2 id="ebook-band-dialog-title" className="text-xl font-black leading-tight text-[#041A5A] dark:text-white">{EBOOK.title}</h2>
-              </div>
-            </div>
-            <div className="mt-5"><EbookForm onNavigate={go} /></div>
+          <div data-track-section="Ebook gratis (beranda): form">
+            <EbookRequestPanel titleId="ebook-band-dialog-title" onNavigate={go} />
           </div>
         </Dialog>
       )}

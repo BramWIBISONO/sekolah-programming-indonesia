@@ -415,6 +415,18 @@ export const sectionTranslations: Record<string, TriText> = {
     zh: '每个产品都有不同的定位和对象。按需选择即可，无需按顺序学习。',
   },
   'products.explore': { id: 'Jelajahi {name}', en: 'Explore {name}', zh: '了解 {name}' },
+  'products.tag.core': { id: 'Fondasi', en: 'Foundation', zh: '基础' },
+  'products.tag.lab': { id: 'Keterampilan digital', en: 'Digital skills', zh: '数字技能' },
+  'products.tag.engineering': { id: 'Tingkat lanjut', en: 'Advanced', zh: '进阶' },
+  'products.tag.inschool': { id: 'Untuk sekolah', en: 'For schools', zh: '面向学校' },
+  'products.help_title': { id: 'Belum yakin mana yang cocok?', en: 'Not sure which one fits?', zh: '不确定哪个适合？' },
+  'products.help_desc': {
+    id: 'Mulai dari kelas gratis. Mentor SPI membantu memilih jalur sesuai minat dan usia anak.',
+    en: 'Start with a free class. An SPI mentor helps you pick the path that fits your child’s interests and age.',
+    zh: '先上一节免费体验课。SPI 导师会根据孩子的兴趣和年龄，帮您选择合适的方向。',
+  },
+  'products.help_cta': { id: 'Coba Kelas Gratis', en: 'Try a Free Class', zh: '预约免费体验课' },
+  'products.help_all': { id: 'Lihat semua kelas', en: 'See all classes', zh: '查看所有课程' },
   'phil.eyebrow': { id: 'Filosofi belajar', en: 'Learning philosophy', zh: '学习理念' },
   'phil.desc': {
     id: 'Di setiap produk SPI, belajar bergerak dari pertanyaan menjadi karya melalui Think → Build → Innovate.',

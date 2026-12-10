@@ -14,16 +14,18 @@ interface FieldProps {
   required?: boolean;
   error?: string;
   hint?: string;
+  /** Word shown after an optional field's label. */
+  optionalLabel?: string;
   children: (props: { id: string; 'aria-invalid': boolean; 'aria-describedby'?: string }) => React.ReactNode;
 }
 
-export const Field: React.FC<FieldProps> = ({ id, label, required, error, hint, children }) => {
+export const Field: React.FC<FieldProps> = ({ id, label, required, error, hint, optionalLabel = 'opsional', children }) => {
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
     <div>
       <label htmlFor={id} className="block text-[13px] font-bold text-[#0B1220] dark:text-slate-100 mb-1.5">
         {label}
-        {required ? <span className="text-red-500" aria-hidden="true"> *</span> : <span className="font-medium text-slate-500"> (opsional)</span>}
+        {required ? <span className="text-red-500" aria-hidden="true"> *</span> : <span className="font-medium text-slate-500"> ({optionalLabel})</span>}
       </label>
       {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy })}
       {error ? (

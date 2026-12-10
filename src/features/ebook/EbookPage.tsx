@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Check, ChevronDown, Clock, FileText } from 'lucide-react';
 import { asset } from '../../constants/assets';
-import { EbookForm } from './EbookForm';
+import { EbookRequestPanel } from './EbookRequestPanel';
 import { CONTENTS, EBOOK, FACTS, FAQ, HOW_TO_USE, PILLARS } from './content';
 
 interface Props {
@@ -96,10 +96,8 @@ export const EbookPage: React.FC<Props> = ({ onNavigate }) => (
         </div>
 
         {/* Form card */}
-        <div id="ebook-form" className="scroll-mt-20 rounded-3xl border border-[#DCE7FB] bg-white p-5 shadow-[0_18px_40px_-28px_rgba(4,26,90,0.45)] sm:p-8 lg:sticky lg:top-24">
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#041A5A]">Kirim ebook ke email Anda</h2>
-          <p className="mt-1.5 mb-5 text-sm leading-relaxed text-slate-600">Gratis. Isi tiga data di bawah, lalu ebook PDF dikirim sebagai lampiran email.</p>
-          <EbookForm onNavigate={onNavigate} />
+        <div id="ebook-form" className="scroll-mt-20 overflow-hidden rounded-3xl border border-[#DCE7FB] bg-white shadow-[0_30px_60px_-30px_rgba(4,26,90,0.55)] lg:sticky lg:top-24">
+          <EbookRequestPanel titleId="ebook-form-title" onNavigate={onNavigate} />
         </div>
       </div>
     </section>

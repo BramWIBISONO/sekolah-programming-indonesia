@@ -562,6 +562,11 @@ export const pageTranslations: Record<string, TriText> = {
     zh: '请填写以下简短信息。SPI 团队会与您联系，继续完成报名。',
   },
   'reg.all_required': { id: 'Semua kolom wajib diisi.', en: 'All fields are required.', zh: '所有字段均为必填。' },
+  'reg.sec.family': { id: 'Data orang tua dan anak', en: 'Parent and child details', zh: '家长和孩子信息' },
+  'reg.sec.class': { id: 'Kelas yang diminati', en: 'Class of interest', zh: '感兴趣的课程' },
+  'reg.perk.free': { id: 'Kelas percobaan gratis', en: 'Free trial class', zh: '免费体验课' },
+  'reg.perk.mentor': { id: 'Didampingi mentor SPI', en: 'Guided by an SPI mentor', zh: 'SPI 导师全程陪伴' },
+  'reg.perk.project': { id: 'Anak membuat proyek pertamanya', en: 'Your child builds a first project', zh: '孩子完成第一个作品' },
 
   // SPI Lab page: "Mengapa SPI Lab?" and program series
   'lab.why.title': { id: 'Mengapa SPI Lab?', en: 'Why SPI Lab?', zh: '为什么选择 SPI Lab？' },
