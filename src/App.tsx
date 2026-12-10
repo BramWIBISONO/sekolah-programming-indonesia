@@ -237,14 +237,12 @@ function AppContent() {
         <Suspense fallback={<PageLoader label={t('common.loading')} />}>
         {currentPath === '/' && (
           <>
-            {/* 01. Phones and tablets: app-style top. Desktop: the hero. */}
-            <MobileHomeTop onOpenTrial={() => handleOpenTrial('SPI Core')} onNavigate={handleNavigate} />
-            <div className="max-lg:hidden">
+            {/* 01. Hero on every screen; phones and tablets get the app-style shortcuts right under it. */}
             <HeroSection onOpenTrial={() => handleOpenTrial('SPI Core')} onSelectProgram={handleNavigate} onExplorePrograms={() => {
               const el = document.getElementById('programs-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }} />
-            </div>
+            <MobileHomeTop onOpenTrial={() => handleOpenTrial('SPI Core')} onNavigate={handleNavigate} />
 
             <Suspense fallback={null}>
             {/* 02. Mengapa coding & AI penting sekarang, lalu Mengapa SPI Berbeda */}

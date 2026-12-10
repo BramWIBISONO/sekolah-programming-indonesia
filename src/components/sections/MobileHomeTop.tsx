@@ -63,16 +63,16 @@ export const MobileHomeTop: React.FC<Props> = ({ onOpenTrial, onNavigate }) => {
   }, [banners.length]);
 
   return (
-    <section aria-labelledby="mhome-title" className="bg-white px-4 pb-5 pt-3 lg:hidden dark:bg-[#070D18]">
-      <h1 id="mhome-title" className="text-[17px] font-black leading-snug text-[#041A5A] dark:text-white">{t('mhome.title')}</h1>
-      <p className="mt-0.5 text-[12px] font-medium text-slate-500">{t('mhome.sub')}</p>
+    <section aria-labelledby="mhome-title" className="bg-white px-4 pb-5 pt-4 lg:hidden dark:bg-[#070D18]">
+      {/* The hero above carries the page's h1. */}
+      <h2 id="mhome-title" className="sr-only">{t('mhome.title')}</h2>
 
       {/* Search-style entry into the program advisor */}
       <button
         type="button"
         data-track="HP - Cari kelas"
         onClick={() => onNavigate('/discover')}
-        className="mt-3 flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F6F8FC] px-3.5 text-left text-[13px] text-slate-500 dark:border-slate-700 dark:bg-white/5"
+        className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F6F8FC] px-3.5 text-left text-[13px] text-slate-500 dark:border-slate-700 dark:bg-white/5"
       >
         <Search className="h-4 w-4 shrink-0 text-[#1870FF]" aria-hidden="true" />
         <span className="flex-1 truncate">{t('mhome.search')}</span>
