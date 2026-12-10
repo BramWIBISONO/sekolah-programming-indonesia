@@ -1,9 +1,11 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
+import { flushSync } from 'react-dom';
+import { lazyPreload, preloadPagesWhenIdle } from './utils/lazyPreload';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { LazyMount } from './components/common/LazyMount';
 
-const SpiDigitalSystemSection = lazy(() => import('./components/sections/SpiDigitalSystemSection').then(({ SpiDigitalSystemSection }) => ({ default: SpiDigitalSystemSection })));
+const SpiDigitalSystemSection = lazyPreload(() => import('./components/sections/SpiDigitalSystemSection').then(({ SpiDigitalSystemSection }) => ({ default: SpiDigitalSystemSection })));
 import { AlumniUniversitySection } from './components/sections/AlumniUniversitySection';
 
 import { labCategoryByPath } from './data/labCategories';
@@ -20,76 +22,76 @@ import { applyPageSeo } from './utils/seo';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from './features/growth/api';
 
 // Below-the-fold homepage sections, footer and chatbot load after the hero, so the first screen is not held back.
-const ExperienceSection = lazy(() => import('./components/ExperienceSection').then(({ ExperienceSection }) => ({ default: ExperienceSection })));
-const LearningJourneySection = lazy(() => import('./components/LearningJourneySection').then(({ LearningJourneySection }) => ({ default: LearningJourneySection })));
-const ProgramSection = lazy(() => import('./components/ProgramSection').then(({ ProgramSection }) => ({ default: ProgramSection })));
-const StudentProjectsSection = lazy(() => import('./components/StudentProjectsSection').then(({ StudentProjectsSection }) => ({ default: StudentProjectsSection })));
-const StatisticSection = lazy(() => import('./components/StatisticSection').then(({ StatisticSection }) => ({ default: StatisticSection })));
-const CTASection = lazy(() => import('./components/CTASection').then(({ CTASection }) => ({ default: CTASection })));
-const Footer = lazy(() => import('./components/Footer').then(({ Footer }) => ({ default: Footer })));
-const WhySPISection = lazy(() => import('./components/sections/WhySPISection').then(({ WhySPISection }) => ({ default: WhySPISection })));
-const FAQSection = lazy(() => import('./components/sections/FAQSection').then(({ FAQSection }) => ({ default: FAQSection })));
-const PartnershipSection = lazy(() => import('./components/sections/PartnershipSection').then(({ PartnershipSection }) => ({ default: PartnershipSection })));
-const ComputationalThinkingSection = lazy(() => import('./components/sections/ComputationalThinkingSection').then(({ ComputationalThinkingSection }) => ({ default: ComputationalThinkingSection })));
-const GlobalCodingSection = lazy(() => import('./components/sections/GlobalCodingSection').then(({ GlobalCodingSection }) => ({ default: GlobalCodingSection })));
-const OnlineOfflineSection = lazy(() => import('./components/sections/OnlineOfflineSection').then(({ OnlineOfflineSection }) => ({ default: OnlineOfflineSection })));
-const LearningExperienceSection = lazy(() => import('./components/sections/LearningExperienceSection').then(({ LearningExperienceSection }) => ({ default: LearningExperienceSection })));
-const ParentValueSection = lazy(() => import('./components/sections/ParentValueSection').then(({ ParentValueSection }) => ({ default: ParentValueSection })));
-const MentorSection = lazy(() => import('./components/sections/MentorSection').then(({ MentorSection }) => ({ default: MentorSection })));
-const ClassroomExperienceSection = lazy(() => import('./components/sections/ClassroomExperienceSection').then(({ ClassroomExperienceSection }) => ({ default: ClassroomExperienceSection })));
-const StudentAchievementSection = lazy(() => import('./components/sections/StudentAchievementSection').then(({ StudentAchievementSection }) => ({ default: StudentAchievementSection })));
-const HomepagePartnerLogosSection = lazy(() => import('./components/sections/HomepagePartnerLogosSection').then(({ HomepagePartnerLogosSection }) => ({ default: HomepagePartnerLogosSection })));
-const FindSPINearYouSection = lazy(() => import('./components/sections/FindSPINearYouSection').then(({ FindSPINearYouSection }) => ({ default: FindSPINearYouSection })));
-const CodeversePage = lazy(() => import('./components/discover/CodeversePage').then(({ CodeversePage }) => ({ default: CodeversePage })));
-const CodeverseTeaser = lazy(() => import('./components/discover/CodeversePage').then(({ CodeverseTeaser }) => ({ default: CodeverseTeaser })));
-const ProgramSelectorSection = lazy(() => import('./components/sections/ProgramSelectorSection').then(({ ProgramSelectorSection }) => ({ default: ProgramSelectorSection })));
-const WhySPIVideoSection = lazy(() => import('./components/sections/WhySPIVideoSection').then(({ WhySPIVideoSection }) => ({ default: WhySPIVideoSection })));
-const ClassSelectionSection = lazy(() => import('./components/sections/ClassSelectionSection').then(({ ClassSelectionSection }) => ({ default: ClassSelectionSection })));
-const ClassRegistrationSection = lazy(() => import('./components/sections/ClassRegistrationSection').then(({ ClassRegistrationSection }) => ({ default: ClassRegistrationSection })));
-const WhyCodingAISection = lazy(() => import('./components/sections/WhyCodingAISection').then(({ WhyCodingAISection }) => ({ default: WhyCodingAISection })));
-const CurriculumExplorerSection = lazy(() => import('./components/sections/CurriculumExplorerSection').then(({ CurriculumExplorerSection }) => ({ default: CurriculumExplorerSection })));
-const Chatbot = lazy(() => import('./components/common/Chatbot').then(({ Chatbot }) => ({ default: Chatbot })));
+const ExperienceSection = lazyPreload(() => import('./components/ExperienceSection').then(({ ExperienceSection }) => ({ default: ExperienceSection })));
+const LearningJourneySection = lazyPreload(() => import('./components/LearningJourneySection').then(({ LearningJourneySection }) => ({ default: LearningJourneySection })));
+const ProgramSection = lazyPreload(() => import('./components/ProgramSection').then(({ ProgramSection }) => ({ default: ProgramSection })));
+const StudentProjectsSection = lazyPreload(() => import('./components/StudentProjectsSection').then(({ StudentProjectsSection }) => ({ default: StudentProjectsSection })));
+const StatisticSection = lazyPreload(() => import('./components/StatisticSection').then(({ StatisticSection }) => ({ default: StatisticSection })));
+const CTASection = lazyPreload(() => import('./components/CTASection').then(({ CTASection }) => ({ default: CTASection })));
+const Footer = lazyPreload(() => import('./components/Footer').then(({ Footer }) => ({ default: Footer })));
+const WhySPISection = lazyPreload(() => import('./components/sections/WhySPISection').then(({ WhySPISection }) => ({ default: WhySPISection })));
+const FAQSection = lazyPreload(() => import('./components/sections/FAQSection').then(({ FAQSection }) => ({ default: FAQSection })));
+const PartnershipSection = lazyPreload(() => import('./components/sections/PartnershipSection').then(({ PartnershipSection }) => ({ default: PartnershipSection })));
+const ComputationalThinkingSection = lazyPreload(() => import('./components/sections/ComputationalThinkingSection').then(({ ComputationalThinkingSection }) => ({ default: ComputationalThinkingSection })));
+const GlobalCodingSection = lazyPreload(() => import('./components/sections/GlobalCodingSection').then(({ GlobalCodingSection }) => ({ default: GlobalCodingSection })));
+const OnlineOfflineSection = lazyPreload(() => import('./components/sections/OnlineOfflineSection').then(({ OnlineOfflineSection }) => ({ default: OnlineOfflineSection })));
+const LearningExperienceSection = lazyPreload(() => import('./components/sections/LearningExperienceSection').then(({ LearningExperienceSection }) => ({ default: LearningExperienceSection })));
+const ParentValueSection = lazyPreload(() => import('./components/sections/ParentValueSection').then(({ ParentValueSection }) => ({ default: ParentValueSection })));
+const MentorSection = lazyPreload(() => import('./components/sections/MentorSection').then(({ MentorSection }) => ({ default: MentorSection })));
+const ClassroomExperienceSection = lazyPreload(() => import('./components/sections/ClassroomExperienceSection').then(({ ClassroomExperienceSection }) => ({ default: ClassroomExperienceSection })));
+const StudentAchievementSection = lazyPreload(() => import('./components/sections/StudentAchievementSection').then(({ StudentAchievementSection }) => ({ default: StudentAchievementSection })));
+const HomepagePartnerLogosSection = lazyPreload(() => import('./components/sections/HomepagePartnerLogosSection').then(({ HomepagePartnerLogosSection }) => ({ default: HomepagePartnerLogosSection })));
+const FindSPINearYouSection = lazyPreload(() => import('./components/sections/FindSPINearYouSection').then(({ FindSPINearYouSection }) => ({ default: FindSPINearYouSection })));
+const CodeversePage = lazyPreload(() => import('./components/discover/CodeversePage').then(({ CodeversePage }) => ({ default: CodeversePage })));
+const CodeverseTeaser = lazyPreload(() => import('./components/discover/CodeversePage').then(({ CodeverseTeaser }) => ({ default: CodeverseTeaser })));
+const ProgramSelectorSection = lazyPreload(() => import('./components/sections/ProgramSelectorSection').then(({ ProgramSelectorSection }) => ({ default: ProgramSelectorSection })));
+const WhySPIVideoSection = lazyPreload(() => import('./components/sections/WhySPIVideoSection').then(({ WhySPIVideoSection }) => ({ default: WhySPIVideoSection })));
+const ClassSelectionSection = lazyPreload(() => import('./components/sections/ClassSelectionSection').then(({ ClassSelectionSection }) => ({ default: ClassSelectionSection })));
+const ClassRegistrationSection = lazyPreload(() => import('./components/sections/ClassRegistrationSection').then(({ ClassRegistrationSection }) => ({ default: ClassRegistrationSection })));
+const WhyCodingAISection = lazyPreload(() => import('./components/sections/WhyCodingAISection').then(({ WhyCodingAISection }) => ({ default: WhyCodingAISection })));
+const CurriculumExplorerSection = lazyPreload(() => import('./components/sections/CurriculumExplorerSection').then(({ CurriculumExplorerSection }) => ({ default: CurriculumExplorerSection })));
+const Chatbot = lazyPreload(() => import('./components/common/Chatbot').then(({ Chatbot }) => ({ default: Chatbot })));
 
 // Pages load only when visitors navigate to them, keeping the home page bundle small.
-const CoreProgramPage = lazy(() => import('./components/pages/CoreProgramPage').then(({ CoreProgramPage }) => ({ default: CoreProgramPage })));
-const LabProgramPage = lazy(() => import('./components/pages/LabProgramPage').then(({ LabProgramPage }) => ({ default: LabProgramPage })));
-const LabCategoryPage = lazy(() => import('./components/pages/LabCategoryPage').then(({ LabCategoryPage }) => ({ default: LabCategoryPage })));
-const CorporateTrainingPage = lazy(() => import('./components/pages/CorporateTrainingPage').then(({ CorporateTrainingPage }) => ({ default: CorporateTrainingPage })));
-const EngineeringProgramPage = lazy(() => import('./components/pages/EngineeringProgramPage').then(({ EngineeringProgramPage }) => ({ default: EngineeringProgramPage })));
-const InSchoolProgramPage = lazy(() => import('./components/pages/InSchoolProgramPage').then(({ InSchoolProgramPage }) => ({ default: InSchoolProgramPage })));
-const AboutPage = lazy(() => import('./components/pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
-const CareerPage = lazy(() => import('./components/pages/CareerPage').then(({ CareerPage }) => ({ default: CareerPage })));
-const AILiteracyPage = lazy(() => import('./components/pages/AILiteracyPage').then(({ AILiteracyPage }) => ({ default: AILiteracyPage })));
-const OpeningPopup = lazy(() => import('./components/common/OpeningPopup').then(({ OpeningPopup }) => ({ default: OpeningPopup })));
-const ProjectsPage = lazy(() => import('./components/pages/ProjectsPage').then(({ ProjectsPage }) => ({ default: ProjectsPage })));
-const LearningJourneyPage = lazy(() => import('./components/pages/LearningJourneyPage').then(({ LearningJourneyPage }) => ({ default: LearningJourneyPage })));
-const PartnershipPage = lazy(() => import('./components/pages/PartnershipPage').then(({ PartnershipPage }) => ({ default: PartnershipPage })));
-const BlogPage = lazy(() => import('./components/pages/BlogPage').then(({ BlogPage }) => ({ default: BlogPage })));
-const SpiArticlePage = lazy(() => import('./components/pages/SpiArticlePage').then(({ SpiArticlePage }) => ({ default: SpiArticlePage })));
-const JournalPage = lazy(() => import('./components/pages/JournalPage').then(({ JournalPage }) => ({ default: JournalPage })));
-const BulletinPage = lazy(() => import('./components/pages/BulletinPage').then(({ BulletinPage }) => ({ default: BulletinPage })));
-const AchievementPage = lazy(() => import('./components/pages/AchievementPage').then(({ AchievementPage }) => ({ default: AchievementPage })));
-const GalleryPage = lazy(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
-const EventsPage = lazy(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
-const WorkshopRegisterPage = lazy(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
-const EbookPage = lazy(() => import('./features/ebook/EbookPage').then(({ EbookPage }) => ({ default: EbookPage })));
-const StudentReportSection = lazy(() => import('./components/sections/StudentReportSection').then(({ StudentReportSection }) => ({ default: StudentReportSection })));
-const EbookCtaBand = lazy(() => import('./features/ebook/EbookCtaBand').then(({ EbookCtaBand }) => ({ default: EbookCtaBand })));
-const HolidayPage = lazy(() => import('./features/holiday/HolidayPage').then(({ HolidayPage }) => ({ default: HolidayPage })));
-const HolidaySuccessPage = lazy(() => import('./features/holiday/HolidaySuccessPage').then(({ HolidaySuccessPage }) => ({ default: HolidaySuccessPage })));
-const HourOfCodeRegisterPage = lazy(() => import('./components/pages/HourOfCodeRegisterPage').then(({ HourOfCodeRegisterPage }) => ({ default: HourOfCodeRegisterPage })));
-const AILiteracyRegisterPage = lazy(() => import('./components/pages/AILiteracyRegisterPage').then(({ AILiteracyRegisterPage }) => ({ default: AILiteracyRegisterPage })));
-const CsrPage = lazy(() => import('./components/pages/CsrPage').then(({ CsrPage }) => ({ default: CsrPage })));
-const AdminPage = lazy(() => import('./components/pages/AdminPage').then(({ AdminPage }) => ({ default: AdminPage })));
-const ResourcesCtaBand = lazy(() => import('./features/resources/ResourcesCtaBand').then(({ ResourcesCtaBand }) => ({ default: ResourcesCtaBand })));
-const FreeResourcesPage = lazy(() => import('./features/resources/FreeResourcesPage').then(({ FreeResourcesPage }) => ({ default: FreeResourcesPage })));
-const PartnerPage = lazy(() => import('./features/partner/PartnerPage').then(({ PartnerPage }) => ({ default: PartnerPage })));
-const DiscoveryReportPage = lazy(() => import('./components/pages/DiscoveryReportPage').then(({ DiscoveryReportPage }) => ({ default: DiscoveryReportPage })));
-const PrivacyPolicyPage = lazy(() => import('./components/pages/PrivacyPolicyPage').then(({ PrivacyPolicyPage }) => ({ default: PrivacyPolicyPage })));
+const CoreProgramPage = lazyPreload(() => import('./components/pages/CoreProgramPage').then(({ CoreProgramPage }) => ({ default: CoreProgramPage })));
+const LabProgramPage = lazyPreload(() => import('./components/pages/LabProgramPage').then(({ LabProgramPage }) => ({ default: LabProgramPage })));
+const LabCategoryPage = lazyPreload(() => import('./components/pages/LabCategoryPage').then(({ LabCategoryPage }) => ({ default: LabCategoryPage })));
+const CorporateTrainingPage = lazyPreload(() => import('./components/pages/CorporateTrainingPage').then(({ CorporateTrainingPage }) => ({ default: CorporateTrainingPage })));
+const EngineeringProgramPage = lazyPreload(() => import('./components/pages/EngineeringProgramPage').then(({ EngineeringProgramPage }) => ({ default: EngineeringProgramPage })));
+const InSchoolProgramPage = lazyPreload(() => import('./components/pages/InSchoolProgramPage').then(({ InSchoolProgramPage }) => ({ default: InSchoolProgramPage })));
+const AboutPage = lazyPreload(() => import('./components/pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })));
+const CareerPage = lazyPreload(() => import('./components/pages/CareerPage').then(({ CareerPage }) => ({ default: CareerPage })));
+const AILiteracyPage = lazyPreload(() => import('./components/pages/AILiteracyPage').then(({ AILiteracyPage }) => ({ default: AILiteracyPage })));
+const OpeningPopup = lazyPreload(() => import('./components/common/OpeningPopup').then(({ OpeningPopup }) => ({ default: OpeningPopup })));
+const ProjectsPage = lazyPreload(() => import('./components/pages/ProjectsPage').then(({ ProjectsPage }) => ({ default: ProjectsPage })));
+const LearningJourneyPage = lazyPreload(() => import('./components/pages/LearningJourneyPage').then(({ LearningJourneyPage }) => ({ default: LearningJourneyPage })));
+const PartnershipPage = lazyPreload(() => import('./components/pages/PartnershipPage').then(({ PartnershipPage }) => ({ default: PartnershipPage })));
+const BlogPage = lazyPreload(() => import('./components/pages/BlogPage').then(({ BlogPage }) => ({ default: BlogPage })));
+const SpiArticlePage = lazyPreload(() => import('./components/pages/SpiArticlePage').then(({ SpiArticlePage }) => ({ default: SpiArticlePage })));
+const JournalPage = lazyPreload(() => import('./components/pages/JournalPage').then(({ JournalPage }) => ({ default: JournalPage })));
+const BulletinPage = lazyPreload(() => import('./components/pages/BulletinPage').then(({ BulletinPage }) => ({ default: BulletinPage })));
+const AchievementPage = lazyPreload(() => import('./components/pages/AchievementPage').then(({ AchievementPage }) => ({ default: AchievementPage })));
+const GalleryPage = lazyPreload(() => import('./components/pages/GalleryPage').then(({ GalleryPage }) => ({ default: GalleryPage })));
+const EventsPage = lazyPreload(() => import('./components/pages/EventsPage').then(({ EventsPage }) => ({ default: EventsPage })));
+const WorkshopRegisterPage = lazyPreload(() => import('./components/pages/WorkshopRegisterPage').then(({ WorkshopRegisterPage }) => ({ default: WorkshopRegisterPage })));
+const EbookPage = lazyPreload(() => import('./features/ebook/EbookPage').then(({ EbookPage }) => ({ default: EbookPage })));
+const StudentReportSection = lazyPreload(() => import('./components/sections/StudentReportSection').then(({ StudentReportSection }) => ({ default: StudentReportSection })));
+const EbookCtaBand = lazyPreload(() => import('./features/ebook/EbookCtaBand').then(({ EbookCtaBand }) => ({ default: EbookCtaBand })));
+const HolidayPage = lazyPreload(() => import('./features/holiday/HolidayPage').then(({ HolidayPage }) => ({ default: HolidayPage })));
+const HolidaySuccessPage = lazyPreload(() => import('./features/holiday/HolidaySuccessPage').then(({ HolidaySuccessPage }) => ({ default: HolidaySuccessPage })));
+const HourOfCodeRegisterPage = lazyPreload(() => import('./components/pages/HourOfCodeRegisterPage').then(({ HourOfCodeRegisterPage }) => ({ default: HourOfCodeRegisterPage })));
+const AILiteracyRegisterPage = lazyPreload(() => import('./components/pages/AILiteracyRegisterPage').then(({ AILiteracyRegisterPage }) => ({ default: AILiteracyRegisterPage })));
+const CsrPage = lazyPreload(() => import('./components/pages/CsrPage').then(({ CsrPage }) => ({ default: CsrPage })));
+const AdminPage = lazyPreload(() => import('./components/pages/AdminPage').then(({ AdminPage }) => ({ default: AdminPage })), { preload: false });
+const ResourcesCtaBand = lazyPreload(() => import('./features/resources/ResourcesCtaBand').then(({ ResourcesCtaBand }) => ({ default: ResourcesCtaBand })));
+const FreeResourcesPage = lazyPreload(() => import('./features/resources/FreeResourcesPage').then(({ FreeResourcesPage }) => ({ default: FreeResourcesPage })));
+const PartnerPage = lazyPreload(() => import('./features/partner/PartnerPage').then(({ PartnerPage }) => ({ default: PartnerPage })));
+const DiscoveryReportPage = lazyPreload(() => import('./components/pages/DiscoveryReportPage').then(({ DiscoveryReportPage }) => ({ default: DiscoveryReportPage })));
+const PrivacyPolicyPage = lazyPreload(() => import('./components/pages/PrivacyPolicyPage').then(({ PrivacyPolicyPage }) => ({ default: PrivacyPolicyPage })));
 
 // Modals are requested only after a visitor opens one.
-const FreeTrialModal = lazy(() => import('./components/modals/FreeTrialModal').then(({ FreeTrialModal }) => ({ default: FreeTrialModal })));
-const ProjectVideoModal = lazy(() => import('./components/modals/ProjectVideoModal').then(({ ProjectVideoModal }) => ({ default: ProjectVideoModal })));
+const FreeTrialModal = lazyPreload(() => import('./components/modals/FreeTrialModal').then(({ FreeTrialModal }) => ({ default: FreeTrialModal })));
+const ProjectVideoModal = lazyPreload(() => import('./components/modals/ProjectVideoModal').then(({ ProjectVideoModal }) => ({ default: ProjectVideoModal })));
 
 import { StudentProject } from './types';
 import { ArrowUp } from 'lucide-react';
@@ -98,6 +100,17 @@ import { ArrowUp } from 'lucide-react';
 const BASE_PATH = import.meta.env.BASE_URL.slice(0, -1);
 
 /** The app path for the current URL, so a page opened directly or after a refresh shows the right screen. */
+/** Swaps the page inside a view transition (cross-fade, header and tab bar stay put), then starts at the top. */
+const swapPage = (update: () => void, toTop = true) => {
+  const run = () => {
+    flushSync(update);
+    if (toTop) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(run);
+  else run();
+};
+
 const pathFromUrl = () => {
   const { pathname } = window.location;
   const rel = BASE_PATH && pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : pathname;
@@ -111,7 +124,7 @@ const POPUP_QUIET_PREFIXES = [RESOURCES_PATH, PARTNER_PATH, '/admin', '/discover
 function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(pathFromUrl);
   useEffect(() => {
-    const onPop = () => setCurrentPath(pathFromUrl());
+    const onPop = () => swapPage(() => setCurrentPath(pathFromUrl()), false);
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -133,6 +146,7 @@ function AppContent() {
   // Counts clicks and page visits per day (counts only, nothing personal). See src/features/analytics/clickTracker.ts.
   useEffect(() => {
     startClickTracking(SPI_CONFIG.CLICK_TRACKER_URL, import.meta.env.VITE_CLICK_TRACKER_DEV === 'true');
+    preloadPagesWhenIdle();
   }, []);
   useEffect(() => {
     trackPageView(currentPath);
@@ -168,10 +182,10 @@ function AppContent() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Page changes cross-fade like an app (View Transitions API where the browser has it; a plain swap elsewhere).
   const handleNavigate = (path: string) => {
     if (path !== currentPath) window.history.pushState(null, '', `${BASE_PATH}${path}`);
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    swapPage(() => setCurrentPath(path));
   };
 
   const handleOpenTrial = (trackName: string = 'SPI Core') => {
@@ -214,7 +228,7 @@ function AppContent() {
       {/* Main Content Area */}
       <main className="flex-grow">
         {/* Full-screen height while a page's code arrives: otherwise the footer sits high on the screen and jumps down (layout shift). */}
-        <Suspense fallback={<div className="min-h-[100svh] py-24 text-center text-sm font-medium text-slate-500" role="status">{t('common.loading')}</div>}>
+        <Suspense fallback={<div className="min-h-[100svh]" role="status"><span className="sr-only">{t('common.loading')}</span></div>}>
         {currentPath === '/' && (
           <>
             {/* 01. Hero: Positioning & Free Trial */}

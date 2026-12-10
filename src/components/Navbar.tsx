@@ -10,6 +10,7 @@ import { CORPORATE_OVERVIEW_PATH, CORPORATE_TRACKS, isCorporatePath } from '../d
 import { CURRICULUM, type CurriculumProduct } from '../data/curriculum';
 import { ProgramBanner } from './lab/ProgramBanner';
 import { GROWTH_ENABLED, PARTNER_PATH, RESOURCES_PATH } from '../features/growth/api';
+import { useHideOnScroll } from '../utils/useHideOnScroll';
 
 // The full menu starts at this width; below it the compact menu is used. (Full class names, so Tailwind can see them.)
 const SHOW_DESKTOP_FLEX = 'hidden min-[1240px]:flex';
@@ -280,9 +281,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   );
 
   const programItems = navItems.find((n) => n.key === 'program')?.mega?.items ?? [];
+  // Phones: the top bar slides away while reading down and returns on the way up, like an app.
+  const scrolledAway = useHideOnScroll(120);
+  const hideHeader = scrolledAway && !mobileMenuOpen && !programSheet;
+
   const tabClass = (active: boolean) =>
-    `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
-      active ? 'text-[#1870FF]' : 'text-slate-500 dark:text-slate-400'
+    `spi-tab flex h-[3.25rem] flex-1 flex-col items-center justify-center gap-[3px] rounded-[20px] text-[10.5px] font-bold tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
+      active ? 'text-[#1870FF] bg-[#1870FF]/[0.09] dark:bg-white/10 dark:text-white' : 'text-slate-600 dark:text-slate-300'
     }`;
 
   return (
@@ -290,10 +295,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       ref={headerRef}
       id="main-navbar"
-      className="sticky top-0 z-50 bg-white/95 dark:bg-[#070D18]/95 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(4,26,90,0.06)] transition-colors"
+      className={`spi-header sticky top-0 z-50 bg-white/95 dark:bg-[#070D18]/95 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-[0_4px_20px_rgba(4,26,90,0.06)] transition-[background-color,translate] duration-300 ease-out max-lg:spi-glass-bar max-lg:shadow-none ${hideHeader ? 'max-lg:-translate-y-full' : ''}`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 h-14 md:h-[72px]">
+        <div className="flex items-center justify-between gap-3 h-[3.25rem] md:h-[72px]">
 
           {/* Official Brand Logo */}
           <div className="flex items-center shrink-0">
@@ -306,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src={ASSETS.brand.logoHeader}
                 alt="Sekolah Programming Indonesia"
-                className="h-9 sm:h-10 2xl:h-11 w-auto object-contain dark:bg-white dark:rounded-lg dark:px-1.5 dark:py-0.5"
+                className="h-8 sm:h-10 2xl:h-11 w-auto object-contain dark:bg-white dark:rounded-lg dark:px-1.5 dark:py-0.5"
                 width="167"
                 height="48"
                 decoding="async"
@@ -604,7 +609,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} py-4 border-t border-slate-100 dark:border-slate-800 space-y-1 overflow-y-auto max-h-[calc(100dvh-8.5rem)] lg:max-h-[calc(100dvh-4.5rem)] bg-white dark:bg-[#070D18]`}>
+          <div id="mobile-nav-drawer" className={`${HIDE_DESKTOP} spi-sheet py-4 border-t border-black/5 dark:border-white/10 space-y-1 overflow-y-auto max-h-[calc(100dvh-8.5rem)] lg:max-h-[calc(100dvh-4.5rem)] bg-transparent`}>
             {/* Language + theme first, so they are easy to find */}
             <div className="pb-3 mb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 px-3">
               <div className="flex items-center gap-2 min-w-0">
@@ -712,12 +717,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     {/* Phones and tablets held upright (below 1024px): a bottom bar like an app. Home, Programs, the free trial in the middle, Events, and the full menu. */}
     <nav
       aria-label={t('tab.bar')}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-8px_24px_-12px_rgba(4,26,90,0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-[#070D18]/95 lg:hidden"
+      className="spi-tabbar fixed inset-x-3 bottom-[calc(0.5rem+env(safe-area-inset-bottom,0px))] z-[70] lg:hidden md:inset-x-auto md:left-1/2 md:w-[min(560px,90vw)] md:-translate-x-1/2"
     >
-      <ul className="mx-auto flex max-w-md items-end justify-between gap-1 pt-1.5 md:max-w-xl">
+      <ul className="spi-glass flex items-center justify-between gap-0.5 rounded-[26px] p-1.5">
         <li className="flex flex-1">
           <button type="button" onClick={() => go('/')} aria-current={currentPath === '/' ? 'page' : undefined} className={tabClass(currentPath === '/')}>
-            <House className="h-6 w-6" aria-hidden="true" />
+            <House className="h-[22px] w-[22px]" strokeWidth={currentPath === '/' ? 2.4 : 1.9} aria-hidden="true" />
             {t('nav.home')}
           </button>
         </li>
@@ -729,7 +734,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-controls="program-sheet"
             className={tabClass(programSheet || currentPath.startsWith('/program'))}
           >
-            <LayoutGrid className="h-6 w-6" aria-hidden="true" />
+            <LayoutGrid className="h-[22px] w-[22px]" strokeWidth={1.9} aria-hidden="true" />
             {t('nav.program')}
           </button>
         </li>
@@ -738,9 +743,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             data-track="Coba Gratis (tab)"
             onClick={() => { setProgramSheet(false); setMobileMenuOpen(false); onOpenTrial(); }}
-            className="-mt-5 flex min-h-14 w-[4.75rem] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-2xl bg-[#1870FF] text-[11px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(24,112,255,0.9)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+            className="spi-tab flex h-[3.25rem] w-[4.6rem] flex-col items-center justify-center gap-[3px] whitespace-nowrap rounded-[20px] bg-gradient-to-br from-[#3D8BFF] to-[#1059D4] text-[10.5px] font-bold tracking-tight text-white shadow-[0_10px_22px_-10px_rgba(24,112,255,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
           >
-            <Sparkles className="h-6 w-6" aria-hidden="true" />
+            <Sparkles className="h-[22px] w-[22px]" strokeWidth={2.1} aria-hidden="true" />
             {t('tab.trial')}
           </button>
         </li>
@@ -751,7 +756,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-current={currentPath === '/acara' || currentPath.startsWith('/holiday') ? 'page' : undefined}
             className={tabClass(currentPath === '/acara' || currentPath.startsWith('/holiday'))}
           >
-            <CalendarDays className="h-6 w-6" aria-hidden="true" />
+            <CalendarDays className="h-[22px] w-[22px]" strokeWidth={1.9} aria-hidden="true" />
             {t('acara.nav')}
           </button>
         </li>
@@ -763,7 +768,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-controls="mobile-nav-drawer"
             className={tabClass(mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            {mobileMenuOpen ? <X className="h-[22px] w-[22px]" strokeWidth={1.9} aria-hidden="true" /> : <Menu className="h-[22px] w-[22px]" strokeWidth={1.9} aria-hidden="true" />}
             {t('tab.menu')}
           </button>
         </li>
@@ -771,13 +776,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     </nav>
 
     {programSheet && (
-      <div className="fixed inset-x-0 top-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-[65] lg:hidden" role="presentation">
-        <button type="button" aria-label={t('nav.close_menu')} onClick={() => setProgramSheet(false)} className="absolute inset-0 cursor-pointer bg-[#041A5A]/40" />
+      <div className="fixed inset-0 z-[65] lg:hidden" role="presentation">
+        <button type="button" aria-label={t('nav.close_menu')} onClick={() => setProgramSheet(false)} className="spi-scrim absolute inset-0 cursor-pointer bg-[#041A5A]/25 backdrop-blur-[2px]" />
         <div
           id="program-sheet"
           role="dialog"
           aria-label={t('nav.program')}
-          className="absolute inset-x-0 bottom-0 max-h-[70dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-4 pt-3 md:inset-x-auto md:left-1/2 md:bottom-3 md:w-[min(680px,94vw)] md:-translate-x-1/2 md:rounded-3xl md:px-6 md:pb-6 shadow-[0_-20px_40px_-20px_rgba(4,26,90,0.5)] dark:bg-[#0B1424]"
+          className="spi-sheet spi-glass-strong absolute inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] max-h-[68dvh] overflow-y-auto rounded-[28px] px-3 pb-3 pt-2.5 md:inset-x-auto md:left-1/2 md:w-[min(680px,94vw)] md:-translate-x-1/2 md:px-6 md:pb-6"
         >
           <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
           <p className="px-1 pb-2 text-xs font-black uppercase tracking-wider text-[#1870FF]">{t('nav.program')}</p>
@@ -788,14 +793,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => go(item.path)}
                   aria-current={currentPath === item.path ? 'page' : undefined}
-                  className="flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-2xl border border-[#E3EAF8] bg-white p-3 text-left transition-colors hover:border-[#1870FF] dark:border-slate-700 dark:bg-slate-900"
+                  className="flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-2xl bg-white/70 p-3 text-left ring-1 ring-black/[0.04] transition-colors hover:ring-[#1870FF] dark:bg-white/5 dark:ring-white/10"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF]">
                     <SpiIcon name={item.icon} size={26} animate="none" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base font-extrabold text-[#041A5A] dark:text-slate-100">{item.label}</span>
-                    <span className="block text-sm leading-snug text-slate-500 dark:text-slate-400">{item.desc}</span>
+                    <span className="block text-[15px] font-extrabold text-[#041A5A] dark:text-slate-100">{item.label}</span>
+                    <span className="block text-[13px] leading-snug text-slate-500 dark:text-slate-400">{item.desc}</span>
                   </span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-[#1870FF]" aria-hidden="true" />
                 </button>

@@ -23,7 +23,7 @@ export const ProjectVideoModal: React.FC<ProjectVideoModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="relative bg-slate-900 border border-slate-700/60 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200 text-white">
         
         {/* Modal Top Header */}

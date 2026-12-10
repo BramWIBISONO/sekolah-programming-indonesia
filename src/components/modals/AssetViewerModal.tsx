@@ -68,7 +68,7 @@ export const AssetViewerModal: React.FC<AssetViewerModalProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#031336]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#031336]/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="relative bg-white rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-200">
         
         {/* Header */}

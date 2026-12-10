@@ -448,7 +448,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onNavigate }) => {
       {/* Article modal for posts from the admin area */}
       <AnimatePresence>
         {selectedArticle && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 px-4 sm:px-6">
+          <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

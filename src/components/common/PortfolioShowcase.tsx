@@ -124,7 +124,7 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ items, onW
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#1870FF]/55 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[80] bg-[#1870FF]/55 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? undefined : { opacity: 0 }}

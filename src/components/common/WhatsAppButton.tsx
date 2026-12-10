@@ -172,7 +172,7 @@ export const WhatsAppButton: React.FC = () => {
         aria-controls="wa-popup"
         aria-label={t('wa.label')}
         title={t('wa.label')}
-        className={`fixed right-4 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] max-lg:!bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] z-[60] flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#1EBE57] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150] focus-visible:ring-offset-2 ${
+        className={`fixed right-4 sm:right-6 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] max-lg:!bottom-[calc(5.4rem+env(safe-area-inset-bottom,0px))] z-[60] flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#1EBE57] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A150] focus-visible:ring-offset-2 ${
           hidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 sm:hover:-translate-y-1'
         }`}
       >

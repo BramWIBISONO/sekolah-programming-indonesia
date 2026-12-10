@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ))}
             </motion.p>
 
-            <motion.h1 {...rise(0.08)} className="text-[38px] sm:text-6xl md:text-[64px] lg:text-[50px] xl:text-[56px] font-black tracking-tight leading-[1.04] text-white text-balance">
+            <motion.h1 {...rise(0.08)} className="text-[32px] sm:text-6xl md:text-[64px] lg:text-[50px] xl:text-[56px] font-black tracking-tight leading-[1.04] text-white text-balance">
               <span className="block">{t('hero.h1_a')}</span>
               {/* hand-drawn underline under every line of the phrase, drawn once */}
               <motion.span

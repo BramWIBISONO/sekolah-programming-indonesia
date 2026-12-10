@@ -398,7 +398,7 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
   const steps = ['s1', 's2', 's3', 's4'];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#041A5A]/65 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-6">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#041A5A]/65 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-6">
       <motion.div
         ref={dialogRef}
         initial={reduce ? false : { opacity: 0, y: 16, scale: 0.98 }}

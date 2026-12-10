@@ -140,7 +140,7 @@ export const Chatbot: React.FC = () => {
     <>
       {isOpen && (
         <div
-          className="fixed z-50 bottom-0 right-0 sm:bottom-28 sm:right-6 w-full sm:w-[400px] h-[min(78vh,600px)] sm:h-[min(74vh,640px)] bg-white rounded-t-[28px] sm:rounded-[28px] border border-[#E3ECFA] shadow-[0_40px_90px_-30px_rgba(2,18,70,0.6)] flex flex-col overflow-hidden"
+          className="fixed z-[75] bottom-0 right-0 sm:bottom-28 sm:right-6 w-full sm:w-[400px] h-[min(78vh,600px)] sm:h-[min(74vh,640px)] bg-white rounded-t-[28px] sm:rounded-[28px] border border-[#E3ECFA] shadow-[0_40px_90px_-30px_rgba(2,18,70,0.6)] flex flex-col overflow-hidden"
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
           {/* header */}
@@ -266,14 +266,14 @@ export const Chatbot: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className={`fixed z-50 right-4 sm:right-6 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[90px] max-lg:!bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#1870FF] to-[#0F56D1] ring-4 ring-white shadow-[0_18px_36px_-14px_rgba(24,112,255,0.9)] flex items-center justify-center text-white hover:scale-105 transition-[transform,opacity] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1870FF]/40 ${
+          className={`fixed z-50 right-4 sm:right-6 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-[90px] max-lg:!bottom-[calc(8.6rem+env(safe-area-inset-bottom,0px))] w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#1870FF] to-[#0F56D1] ring-[3px] ring-white/90 shadow-[0_18px_36px_-14px_rgba(24,112,255,0.9)] flex items-center justify-center text-white hover:scale-105 transition-[transform,opacity] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1870FF]/40 ${
             hideLauncher ? 'translate-y-36 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
           }`}
           aria-label={t('chat.open')}
           title={t('chat.open')}
         >
-          <span className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center overflow-hidden">
-            <img src={ASSETS.brand.pandaMascot} alt="" className="w-8 h-8 sm:w-9 sm:h-9 object-contain" loading="lazy" decoding="async" />
+          <span className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center overflow-hidden">
+            <img src={ASSETS.brand.pandaMascot} alt="" className="w-7 h-7 sm:w-9 sm:h-9 object-contain" loading="lazy" decoding="async" />
           </span>
           <span className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#FFC928] text-[#041A5A] flex items-center justify-center shadow" aria-hidden="true">
             <Sparkles className="w-3 h-3" />
