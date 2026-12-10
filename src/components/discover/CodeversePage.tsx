@@ -173,6 +173,10 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
   const upcoming = age || difficulty ? [] : roadmap.filter(game => category === 'Semua' || game.category === category);
   const select = 'min-h-11 rounded-xl border border-[#DCE7FB] bg-white px-3 text-sm font-semibold text-[#041A5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]';
   const open = playing || playing3d;
+  const countFor = (item: string) => item === 'Semua'
+    ? worlds.length + 2
+    : worlds.filter(game => game.category === item).length + (['Logika', 'Urutan'].includes(item) ? 1 : 0) + (['Logika', 'Pola & debugging'].includes(item) ? 1 : 0);
+  const shown = (showRoboRush ? 1 : 0) + (showChallenges ? 1 : 0) + prototypes.length;
 
   return (
     <>
@@ -194,11 +198,10 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a className={primary} href="#main-roborush" onClick={() => setPlaying(true)}>Mulai Bermain <ArrowRight size={18} aria-hidden="true" /></a>
-              <a className={ghost} href="#codeverse-library">Jelajahi katalog</a>
-              <a className={ghost} href="#cara-belajar">Cara belajar</a>
+              <a className={ghost} href="#codeverse-library">Lihat semua game</a>
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-6">
-              {[['10', 'misi RoboRush'], [String(worlds.length), 'arena 3D'], ['3', 'level per arena']].map(([n, l]) => (
+              {[[String(worlds.length + 2), 'game gratis'], ['10', 'misi RoboRush'], ['0', 'akun diperlukan']].map(([n, l]) => (
                 <div key={l}><dt className="sr-only">{l}</dt><dd className="text-3xl font-black text-[#FFC928]">{n}<span className="mt-1 block text-xs font-semibold text-blue-100">{l}</span></dd></div>
               ))}
             </dl>
@@ -258,16 +261,23 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
 
       {/* Catalog */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="codeverse-library">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1870FF]">Katalog</p>
-        <h2 id="codeverse-library" tabIndex={-1} className="mt-2 scroll-mt-24 text-3xl font-black tracking-tight text-[#041A5A] sm:text-4xl">Katalog game</h2>
-        <p className="mt-3 max-w-2xl text-slate-600">Rakit rangkaian, kemudikan mobil, atau bangun maket. Setiap arena punya tiga level dan rekor yang bisa disimpan dengan username.</p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.14em] text-[#1870FF]">Katalog</p>
+            <h2 id="codeverse-library" tabIndex={-1} className="mt-2 scroll-mt-24 text-3xl font-black tracking-tight text-[#041A5A] sm:text-4xl">Pilih game, latih satu konsep</h2>
+            <p className="mt-3 max-w-2xl text-slate-600">Setiap game melatih satu konsep coding. Mulai dari yang ramah pemula, lalu naik ke arena 3D dengan tiga level dan rekor skor.</p>
+          </div>
+          <p className="rounded-full bg-[#EAF1FF] px-4 py-2 text-sm font-black text-[#1870FF]" role="status">{shown} game ditampilkan</p>
+        </div>
 
-        <div className="mt-6 rounded-2xl border border-[#E3EAF8] bg-white p-4 shadow-sm sm:p-5">
+        <div className="mt-6 rounded-2xl border border-[#E3EAF8] bg-white p-4 shadow-sm sm:p-5 lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div role="group" aria-label="Kategori dan keterampilan game" className="flex flex-wrap gap-2">
             {categories.map(item => <button type="button" key={item} aria-pressed={item === category} onClick={() => setCategory(item)}
-              className="min-h-10 cursor-pointer rounded-full border border-[#DCE7FB] px-4 text-sm font-bold text-[#041A5A] transition-colors hover:border-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] aria-pressed:border-[#1870FF] aria-pressed:bg-[#1870FF] aria-pressed:text-white">{item}</button>)}
+              className="group inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-[#DCE7FB] pl-4 pr-2 text-sm font-bold text-[#041A5A] transition-colors hover:border-[#1870FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] aria-pressed:border-[#1870FF] aria-pressed:bg-[#1870FF] aria-pressed:text-white">
+              {item}<span className="grid min-w-6 place-items-center rounded-full bg-[#F0F5FF] px-1.5 text-xs font-black text-[#1870FF] group-aria-pressed:bg-white/20 group-aria-pressed:text-white">{countFor(item)}</span>
+            </button>)}
           </div>
-          <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-4">
+          <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-4 lg:mt-0 lg:shrink-0 lg:border-0 lg:pt-0">
             <label className="grid gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">Usia
               <select value={age} onChange={event => setAge(event.target.value)} className={select}>
                 <option value="">Semua usia</option><option>7–12</option><option>13+</option>
@@ -298,7 +308,8 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
           )}
         </div>
 
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {(showRoboRush || showChallenges) && <h3 className="mt-10 flex items-center gap-3 text-lg font-black text-[#041A5A]"><span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-black uppercase tracking-wider text-emerald-700">Pemula · 7–12</span>Mulai dari sini</h3>}
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {showRoboRush && (
             <li className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
               <div className={`${HERO_BG} p-5 text-white`}>
@@ -307,7 +318,8 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-black text-[#041A5A]">RoboRush</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Bawa robot ke portal sambil mengumpulkan kristal.</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Bawa robot ke portal sambil mengumpulkan kristal. 10 misi, bisa pakai blok atau Python.</p>
+                <p className="mt-3 text-xs font-bold text-slate-500">Konsep: <span className="rounded-md bg-[#EAF1FF] px-2 py-0.5 font-black text-[#1870FF]">Urutan dan pengulangan</span></p>
                 <a className={`${solid} mt-5 w-full`} href="#main-roborush" onClick={() => setPlaying(true)}><Play size={14} aria-hidden="true" /> Mainkan RoboRush</a>
               </div>
             </li>
@@ -324,6 +336,7 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-black text-[#041A5A]">Tantangan berpikir komputasional</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Siapa pulang dulu dari dermaga? Baca peta, telusuri antrean, dan pecahkan enam soal orisinal SPI ala Bebras.</p>
+                <p className="mt-3 text-xs font-bold text-slate-500">Konsep: <span className="rounded-md bg-[#EAF1FF] px-2 py-0.5 font-black text-[#1870FF]">Pola dan penalaran</span></p>
                 <button type="button" className={`${solid} mt-5 w-full`} aria-expanded={challengesOpen} aria-controls="thinking-challenges" onClick={() => {
                   const next = !challengesOpen;
                   setChallengesOpen(next);
@@ -334,26 +347,35 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
               </div>
             </li>
           )}
+        </ul>
+        {showChallenges && <div id="thinking-challenges" className="scroll-mt-24">
+          {challengesOpen && <GameLoadBoundary><Suspense fallback={<p role="status">Memuat tantangan…</p>}><ThinkingChallenges /></Suspense></GameLoadBoundary>}
+        </div>}
+
+        {(prototypes.length > 0 || upcoming.length > 0) && <h3 className="mt-12 flex items-center gap-3 text-lg font-black text-[#041A5A]"><span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-black uppercase tracking-wider text-violet-700">Menengah · 9+</span>Arena 3D</h3>}
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {prototypes.map(game => (
-            <li key={game.id} className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
-              <div className={`${HERO_BG} p-5`}>
+            <li key={game.id} className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E3EAF8] bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_44px_-28px_rgba(4,26,90,0.5)]">
+              <div className="p-4" style={{ background: `linear-gradient(140deg, ${game.color}, ${game.color}cc 60%, ${game.sky})` }}>
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`${badge} bg-white/20 text-white`}>{game.category}</span>
-                  <span className={`${badge} bg-white/15 text-white/90`}>3D · 3 level</span>
+                  <span className={`${badge} bg-white/20 text-white`}>{game.icon} {game.category}</span>
+                  <span className={`${badge} bg-black/20 text-white/90`}>3D · 3 level</span>
                 </div>
-                <div className="mt-4"><WorldCover world={game} /></div>
+                <div className="mt-3 overflow-hidden rounded-2xl ring-1 ring-white/25 transition-transform duration-300 group-hover:scale-[1.02]"><WorldCover world={game} /></div>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="break-words text-xl font-black text-[#041A5A]">{game.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{describe(game.id,0,initialActivity(game.id,0)).brief}</p>
-                <p className="mt-3 inline-flex w-fit rounded-lg bg-[#F4F8FF] px-2.5 py-1 text-sm font-bold text-[#041A5A]">{describe(game.id,0,initialActivity(game.id,0)).title}</p>
-                <p className="mt-2 text-xs font-semibold text-slate-500">Usia 9+ · Menengah</p>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="break-words text-xl font-black text-[#041A5A]">{game.name}</h3>
+                  <span className="shrink-0 pt-1 text-xs font-bold text-slate-400">Usia 9+</span>
+                </div>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{describe(game.id,0,initialActivity(game.id,0)).brief}</p>
+                <p className="mt-3 text-xs font-bold text-slate-500">Konsep: <span className="rounded-md px-2 py-0.5 font-black" style={{ color: game.color, background: `${game.sky}55` }}>{game.skill}</span></p>
                 <button type="button" onClick={event => {
                   worldTrigger.current = event.currentTarget;
                   if (world === game) worldHeading.current?.focus();
                   else setWorld(game);
-                }} className={`${solid} mt-5 w-full`}>
-                  <Play size={14} aria-hidden="true" /> Mainkan {game.name}
+                }} className="mt-5 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-bold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2" style={{ background: game.color }}>
+                  <Play size={14} aria-hidden="true" /> Mainkan
                 </button>
               </div>
             </li>
@@ -366,9 +388,6 @@ export function CodeversePage({ onOpenTrial }: { onOpenTrial: () => void }) {
             </li>
           ))}
         </ul>
-        {showChallenges && <div id="thinking-challenges" className="scroll-mt-24">
-          {challengesOpen && <GameLoadBoundary><Suspense fallback={<p role="status">Memuat tantangan…</p>}><ThinkingChallenges /></Suspense></GameLoadBoundary>}
-        </div>}
       </section>
 
       {/* Learning path */}

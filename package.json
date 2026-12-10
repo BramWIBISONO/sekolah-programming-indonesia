@@ -23,6 +23,7 @@
     "test:holiday": "node scripts/test-holiday.mjs",
     "test:ebook": "node scripts/test-ebook.mjs",
     "test:clicks": "node scripts/test-click-tracker.mjs",
+    "test:recommender": "node scripts/test-recommender.mjs",
     "holiday:qr": "node scripts/generate-holiday-qr.mjs"
   },
   "dependencies": {

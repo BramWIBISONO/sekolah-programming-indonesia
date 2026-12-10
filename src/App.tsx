@@ -332,7 +332,7 @@ function AppContent() {
         )}
 
         {currentPath === '/discover' && (
-          <><ProgramSelectorSection onNavigate={handleNavigate} /><CodeversePage onOpenTrial={() => handleOpenTrial('SPI Core')} /></>
+          <><ProgramSelectorSection onNavigate={handleNavigate} onOpenTrial={handleOpenTrial} /><CodeversePage onOpenTrial={() => handleOpenTrial('SPI Core')} /></>
         )}
 
         {currentPath === '/discover/report' && (
