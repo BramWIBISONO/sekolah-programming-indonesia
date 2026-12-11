@@ -222,7 +222,7 @@ export const WhySPISection: React.FC = () => {
   };
 
   return (
-    <section id="why-spi-section" className="relative py-8 sm:py-24 bg-white dark:bg-[#070D18] overflow-hidden transition-colors">
+    <section id="why-spi-section" className="relative py-8 sm:py-20 bg-white dark:bg-[#070D18] overflow-hidden transition-colors">
       <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#EEF4FF] dark:bg-[#1870FF]/10 blur-3xl pointer-events-none" aria-hidden="true" />
       {/* Phones: three short reasons. The Think, Build, Innovate flow has its own section right after this one. */}
       <div className="relative px-4 sm:hidden">

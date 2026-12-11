@@ -23,7 +23,6 @@ export const ClassroomExperienceSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-12">
         <div className="sm:text-center max-w-3xl mx-auto space-y-1.5 sm:space-y-4">
           <h2 className="text-3xl lg:text-4xl font-black text-[#041A5A] tracking-tight text-balance">{t('classroom.title')}</h2>
-          <div className="hidden sm:block w-20 h-1 bg-[#1870FF] mx-auto rounded-full" />
           <p className="text-slate-600 text-[13px] sm:text-base">{t('classroom.desc')}</p>
         </div>
 

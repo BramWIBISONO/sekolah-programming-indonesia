@@ -17,7 +17,7 @@ export const WhyCodingAISection: React.FC = () => {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="why-coding-section" className="py-16 sm:py-24 bg-white overflow-hidden">
+    <section id="why-coding-section" className="py-8 sm:py-20 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto mb-5 sm:mb-14 space-y-2 sm:space-y-3 sm:text-center">
           <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('whycode.eyebrow')}</p>
@@ -64,12 +64,12 @@ export const WhyCodingAISection: React.FC = () => {
                         aria-expanded={isOpen}
                         aria-controls={`whycode-panel-${key}`}
                         onClick={() => setOpen(isOpen ? -1 : i)}
-                        className="w-full flex items-center gap-4 py-5 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] rounded-lg"
+                        className="w-full flex items-center gap-3 py-3 sm:gap-4 sm:py-5 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] rounded-lg"
                       >
-                        <span className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${isOpen ? 'bg-[#EEF4FF]' : 'bg-[#F7F8FC]'}`}>
+                        <span className={`shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-colors ${isOpen ? 'bg-[#EEF4FF]' : 'bg-[#F7F8FC]'}`}>
                           <SpiIcon name={icon} size={30} animate="none" />
                         </span>
-                        <span className={`flex-1 text-base sm:text-lg font-black leading-snug transition-colors ${isOpen ? 'text-[#1870FF]' : 'text-[#041A5A] group-hover:text-[#1870FF]'}`}>
+                        <span className={`flex-1 text-[14px] sm:text-lg font-bold sm:font-black leading-snug transition-colors ${isOpen ? 'text-[#1870FF]' : 'text-[#041A5A] group-hover:text-[#1870FF]'}`}>
                           {t(`whycode.${key}.title`)}
                         </span>
                         <ChevronDown className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#1870FF]' : 'text-slate-400'}`} aria-hidden="true" />
@@ -83,7 +83,7 @@ export const WhyCodingAISection: React.FC = () => {
                       className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                     >
                       <div className="overflow-hidden">
-                        <p className="pb-5 pl-[60px] pr-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">{t(`whycode.${key}.desc`)}</p>
+                        <p className="pb-3.5 sm:pb-5 pl-[52px] sm:pl-[60px] pr-2 text-[13px] sm:text-[15px] text-slate-600 leading-relaxed">{t(`whycode.${key}.desc`)}</p>
                       </div>
                     </div>
                   </li>

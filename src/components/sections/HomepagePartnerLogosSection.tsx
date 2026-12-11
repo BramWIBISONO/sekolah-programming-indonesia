@@ -72,12 +72,11 @@ export const HomepagePartnerLogosSection: React.FC<HomepagePartnerLogosSectionPr
         }
       `}</style>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-12 relative z-10">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6 relative z-10">
         <div className="max-w-3xl mx-auto sm:space-y-4 sm:text-center">
           <h2 className="text-3xl sm:text-4xl font-black sm:font-extrabold text-[#041A5A] tracking-tight">
             {t('partners.title')}
           </h2>
-          <div className="hidden sm:block w-20 h-1 bg-[#1870FF] mx-auto rounded-full" />
           <p className="hidden sm:block text-slate-500 text-sm sm:text-base font-semibold leading-relaxed">
             {t('partners.desc_long')}
           </p>
@@ -110,7 +109,7 @@ export const HomepagePartnerLogosSection: React.FC<HomepagePartnerLogosSectionPr
         </div>
 
         {onNavigate && (
-          <div className="sm:pt-4 sm:text-center">
+          <div className="sm:text-center">
             <button
               onClick={() => onNavigate('/partnership')}
               className="inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-bold text-[#1870FF] hover:text-[#0D47A1] transition-colors cursor-pointer group"

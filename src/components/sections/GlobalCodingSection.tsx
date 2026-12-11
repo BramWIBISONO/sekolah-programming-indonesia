@@ -64,7 +64,7 @@ export const GlobalCodingSection: React.FC<{ onOpenTrial?: (program: string) => 
     document.getElementById('programs-section')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 
   return (
-    <section id="learning-pathway" className="py-16 sm:py-24 bg-white overflow-hidden">
+    <section id="learning-pathway" className="py-16 sm:py-20 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end mb-14 sm:mb-16">

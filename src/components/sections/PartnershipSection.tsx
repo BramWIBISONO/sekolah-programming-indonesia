@@ -46,7 +46,7 @@ export const PartnershipSection: React.FC<PartnershipSectionProps> = ({ onNaviga
         };
 
   return (
-    <section id="partnership-section" className="py-16 sm:py-24 bg-[#F7F8FC] dark:bg-[#070D18] transition-colors">
+    <section id="partnership-section" className="py-16 sm:py-20 bg-[#F7F8FC] dark:bg-[#070D18] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header + actions */}

@@ -141,7 +141,7 @@ export const LearningExperienceSection: React.FC = () => {
   };
 
   return (
-    <section id="method-section" className="py-8 sm:py-24 bg-[#F7F8FC]">
+    <section id="method-section" className="py-8 sm:py-20 bg-[#F7F8FC]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="max-w-3xl space-y-1.5 sm:space-y-3 mb-4 sm:mb-12">

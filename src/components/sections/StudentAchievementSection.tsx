@@ -24,7 +24,7 @@ export const StudentAchievementSection: React.FC<StudentAchievementSectionProps>
   }));
 
   return (
-    <section className="py-8 sm:py-24 bg-white">
+    <section className="py-8 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 sm:gap-4 lg:gap-12 items-end mb-4 sm:mb-12">
           <div className="lg:col-span-7 space-y-1.5 sm:space-y-4">

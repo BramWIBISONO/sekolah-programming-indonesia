@@ -37,7 +37,7 @@ export const ProgramSection: React.FC<ProgramSectionProps> = ({ onSelectProgram,
   ];
 
   return (
-    <section id="programs-section" className="py-8 sm:py-24 bg-[#F7F8FC]">
+    <section id="programs-section" className="py-8 sm:py-20 bg-[#F7F8FC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-1.5 sm:gap-4 lg:gap-12 items-end mb-4 sm:mb-14">
