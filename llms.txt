@@ -1,0 +1,71 @@
+# Sekolah Programming Indonesia (SPI)
+
+> Sekolah Programming Indonesia (SPI) is a coding school and technology education ecosystem for children and teenagers in Indonesia. SPI teaches computational thinking, programming, robotics and artificial intelligence (AI) through real projects, using the Think → Build → Innovate method. Classes run at SPI branches (Jakarta Barat, Surabaya, Malang, Solo, Yogyakarta) and online, and parents can book a free trial class.
+
+Indonesian: Sekolah Programming Indonesia (SPI) adalah sekolah programming / kursus coding untuk anak dan remaja di Indonesia: computational thinking, coding, robotika, dan AI lewat proyek nyata. Kelas offline di cabang SPI dan kelas online, dengan kelas percobaan gratis.
+
+Key facts:
+- Website: https://www.sekolahprogrammingindonesia.com
+- Contact: WhatsApp +62 812-4690-6335 (https://wa.me/6281246906335), email informasi@sekolahprogrammingindonesia.com
+- Languages on the site: Indonesian, English, Mandarin
+- Learning method: Think (understand the problem) → Build (turn the idea into a program, prototype or app) → Innovate (evaluate, improve and explain the work)
+- Parents receive a written student report at the end of every level: the project the child built, skill levels, and what to learn next
+- Free trial class: https://www.sekolahprogrammingindonesia.com/classes
+
+## Programs
+
+- [SPI Core](https://www.sekolahprogrammingindonesia.com/program/spi-core): foundations in computational thinking and programming for beginners, including children who have never coded. Scratch, mBlock, Arduino robotics, MIT App Inventor, Python, web development, IoT, data science. Outcomes: games, apps and robotics projects.
+- [SPI Lab](https://www.sekolahprogrammingindonesia.com/program/spi-lab): digital skills, AI for work, productivity (Excel, Docs, Slides) and digital design, for students, parents, teachers and professionals.
+- [SPI Engineering](https://www.sekolahprogrammingindonesia.com/program/spi-engineering): advanced track in software engineering, AI engineering, data science and machine learning engineering, through real-world projects.
+- [SPI InSchool](https://www.sekolahprogrammingindonesia.com/program/spi-inschool): technology learning programs for schools and educational institutions, with teacher training and assessment.
+- [Classes and free trial](https://www.sekolahprogrammingindonesia.com/classes): class list and registration.
+
+## SPI Core curriculum (in order)
+
+- Early Discovery: Preschool (coding with LEGO-style building before using a screen)
+- Foundation 1.0: Block-Based Programming (Scratch, mBlock)
+- Foundation 1.1: Robotics (Arduino Uno, mBlock)
+- Foundation 1.2: Mobile App Development (MIT App Inventor)
+- Development 2.0–2.4: AI with MIT App Inventor, Python, Web Development, Internet of Things, Data Science
+
+## Branches
+
+- Sekolah Programming Indonesia Jakarta Barat: Jl. Taman Surya 5 No.1 Ruko, Pegadungan, Kalideres, Jakarta 11830
+- Sekolah Programming Indonesia Surabaya: Lagoon Avenue Mall Sungkono, Jl. KH Abdul Wahab Siamin Kav 9, Dukuhpakis, Surabaya 60225
+- Sekolah Programming Indonesia Malang: Jl. Galunggung No.78b, Gading Kasri, Klojen, Malang 65115
+- Sekolah Programming Indonesia Solo: Jl. Veteran No.2, Pasar Kliwon, Surakarta 57116
+- Sekolah Programming Indonesia Yogyakarta: Jl. Tata Bumi No.1A, Banyuraden, Gamping, Sleman 55293
+- Online classes are also available.
+
+## Free resources for parents
+
+- [Ebook "Berpikir Seperti Programmer"](https://www.sekolahprogrammingindonesia.com/ebook): free 30-page ebook for parents (in Indonesian) with 6 screen-free activities for children aged 6–12 on decomposition, pattern recognition, abstraction and algorithms. The PDF is sent by email.
+- [Free Resources](https://www.sekolahprogrammingindonesia.com/free-resources): free learning guides (Scratch, robotics, AI, Python, web development) coming soon.
+
+## Events and student work
+
+- [Events](https://www.sekolahprogrammingindonesia.com/acara): workshops, Hour of Code, competitions
+- [Holiday Program](https://www.sekolahprogrammingindonesia.com/holiday): school-holiday bootcamps (Python and AI)
+- [Student projects](https://www.sekolahprogrammingindonesia.com/projects): real projects built by SPI students
+- [Gerakan AI Literacy Indonesia](https://www.sekolahprogrammingindonesia.com/gerakan-ai-literacy): AI literacy movement
+
+## About
+
+- [About SPI](https://www.sekolahprogrammingindonesia.com/about)
+- [Partnership](https://www.sekolahprogrammingindonesia.com/partnership)
+- [Blog](https://www.sekolahprogrammingindonesia.com/blog)
+
+## Branch pages (one per city)
+- [Kursus coding anak Jakarta Barat](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-jakarta-barat)
+- [Kursus coding anak Surabaya](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-surabaya)
+- [Kursus coding anak Malang](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-malang)
+- [Kursus coding anak Solo](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-solo)
+- [Kursus coding anak Yogyakarta](https://www.sekolahprogrammingindonesia.com/kursus-coding-anak-yogyakarta)
+
+## Guides for parents (Indonesian)
+- [Usia berapa anak sebaiknya mulai belajar coding?](https://www.sekolahprogrammingindonesia.com/artikel/usia-berapa-anak-mulai-belajar-coding)
+- [Scratch atau Python: mana yang lebih dulu untuk anak?](https://www.sekolahprogrammingindonesia.com/artikel/scratch-atau-python-dulu-untuk-anak)
+- [Cara memilih kursus coding anak: 8 hal yang perlu dicek](https://www.sekolahprogrammingindonesia.com/artikel/cara-memilih-kursus-coding-anak)
+- [Belajar robotik untuk anak](https://www.sekolahprogrammingindonesia.com/artikel/belajar-robotik-untuk-anak-apa-yang-dipelajari)
+- [Kelas coding anak: online atau tatap muka?](https://www.sekolahprogrammingindonesia.com/artikel/kelas-coding-anak-online-atau-tatap-muka)
+- [Program advisor (which class to start with)](https://www.sekolahprogrammingindonesia.com/discover): answers a few questions about age, interest and experience and names one SPI class to start with, with reasons.

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPI Codeverse 3D — RoboRush: The Robot Adventure | Play. Think. Code. Create.</title>
+
+  <!-- Google Fonts: Poppins (Headings), Inter (Body), JetBrains Mono (Live Python Panel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+
+  <style>
+    :root {
+      --spi-blue: #176DF8;
+      --spi-accent: #1683FF;
+      --spi-light: #89BEFF;
+      --spi-navy: #041A5A;
+      --spi-yellow: #FFC928;
+      --spi-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F7F8FC;
+      color: #041A5A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Custom Scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .thin-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-track {
+      background: rgba(4, 26, 90, 0.06);
+      border-radius: 999px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(23, 109, 248, 0.32);
+      border-radius: 999px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(23, 109, 248, 0.55);
+    }
+
+    /* Tactile Game Button Transitions */
+    .btn-game {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-game:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Highlighted Block During Execution */
+    .block-executing {
+      outline: 3px solid #FFC928 !important;
+      box-shadow: 0 0 0 4px rgba(255, 201, 40, 0.35), 0 10px 24px -4px rgba(4, 26, 90, 0.25) !important;
+      transform: scale(1.015);
+    }
+
+    /* 3D WebGL Canvas Container */
+    #three-stage {
+      touch-action: none;
+      cursor: grab;
+    }
+    #three-stage:active {
+      cursor: grabbing;
+    }
+    #three-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script type="module" crossorigin src="/sekolah-programming-indonesia/assets/roborush3d-eCZDMoYO.js"></script>
+  <link rel="modulepreload" crossorigin href="/sekolah-programming-indonesia/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/sekolah-programming-indonesia/assets/three.module-BdMZo7zQ.js">
+  <link rel="stylesheet" crossorigin href="/sekolah-programming-indonesia/assets/roborush3d-gtVPN0E7.css">
+</head>
+<body class="min-h-screen flex flex-col bg-spi-surface text-spi-navy selection:bg-spi-yellow selection:text-spi-navy">
+
+  <!-- ======================================================================= -->
+  <!-- TOP ECOSYSTEM HEADER & LEVEL SELECTOR BAR                               -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-spi-navy text-white border-b border-white/10 shadow-md">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-spi-blue to-spi-accent flex items-center justify-center shadow-inner border border-white/25 shrink-0" aria-hidden="true">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="9" width="20" height="15" rx="4" fill="#FFFFFF"/>
+            <rect x="9" y="13" width="14" height="6" rx="2" fill="#041A5A"/>
+            <circle cx="13" cy="16" r="1.6" fill="#38BDF8"/>
+            <circle cx="19" cy="16" r="1.6" fill="#38BDF8"/>
+            <path d="M16 4V9" stroke="#FFC928" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="4" r="2.5" fill="#FFC928"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-bold text-sm sm:text-lg tracking-tight leading-none">
+              SPI Codeverse 3D
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-spi-blue/45 text-spi-light border border-spi-light/30">
+              RoboRush WebGL
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-spi-light mt-0.5 font-medium">
+            Play. Think. Code. Create. <span class="hidden md:inline text-white/60">• Sekolah Programming Indonesia</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Telemetry Pills (XP vs Concept Mastery) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-xl px-2.5 sm:px-3 py-1.5 min-h-[40px]" title="Experience Points dari penyelesaian misi coding">
+          <svg class="w-4 h-4 text-spi-yellow shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+          </svg>
+          <span class="text-xs sm:text-sm font-bold tabular-nums" id="header-xp">0 XP</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-2.5 sm:px-3 py-1.5 min-h-[40px]" title="Concept Mastery dibuka lewat refleksi pemahaman pasca-level">
+          <svg class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span class="text-xs sm:text-sm font-bold text-emerald-200 tabular-nums" id="header-mastery">0/10 Mastery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10-LEVEL SELECTOR STRIP -->
+    <div class="bg-[#062270] border-t border-white/10">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex items-center gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-spi-light shrink-0 hidden md:inline">
+          Misi 3D:
+        </span>
+        <div
+          id="level-selector-bar"
+          role="tablist"
+          aria-label="Pilih Level RoboRush 3D"
+          class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full"
+        >
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MOBILE VIEW SWITCHER TABS (< 1024px)                                    -->
+  <!-- ======================================================================= -->
+  <nav aria-label="Tampilan Workspace Mobile" class="lg:hidden bg-white border-b border-slate-200 px-3 py-2 sticky top-[102px] z-30 shadow-xs">
+    <div role="tablist" class="grid grid-cols-3 gap-1.5 bg-spi-surface p-1 rounded-xl border border-slate-200/80">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-mobile-view="world"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-bold bg-spi-blue text-white shadow-xs transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🌐</span> <span>3D World</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-mobile-view="blocks"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-semibold text-spi-navy/75 hover:text-spi-navy transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🧩</span> <span>Blocks</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-mobile-view="python"
+        class="mobile-tab-btn min-h-[44px] rounded-lg text-xs font-heading font-semibold text-spi-navy/75 hover:text-spi-navy transition-colors flex items-center justify-center gap-1.5"
+      >
+        <span>🐍</span> <span>Python</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE SPLIT LAYOUT                                             -->
+  <!-- ======================================================================= -->
+  <p id="webgl-unavailable" hidden role="alert" class="mx-auto w-full max-w-[1440px] bg-amber-100 px-4 py-3 text-amber-950">
+    Game 3D memerlukan WebGL 2. Coba aktifkan akselerasi grafis atau mainkan RoboRush 2D di <a class="font-bold underline" href="./discover" target="_top">Discover</a>.
+  </p>
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+      <!-- LEFT COLUMN (7 Cols): 3D WEBGL VIEWPORT & EXECUTION CONTROLS -->
+      <section id="panel-world" aria-label="Dunia 3D RoboRush" class="lg:col-span-7 flex flex-col gap-3.5">
+
+        <!-- Mission Brief Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="mission-stage-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-spi-blue">
+                  Sequence
+                </span>
+                <span id="mission-optimal-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                  Target Optimal: 4 Blok
+                </span>
+              </div>
+              <h1 id="mission-title" class="font-heading font-bold text-lg sm:text-xl text-spi-navy">
+                Level 1: First Steps
+              </h1>
+            </div>
+
+            <!-- Crystal Counter HUD -->
+            <div class="flex items-center gap-2 bg-spi-surface border border-slate-200 rounded-xl px-3 py-1.5">
+              <span class="text-lg leading-none" aria-hidden="true">💎</span>
+              <div class="text-xs">
+                <span class="text-slate-500 block leading-none">Kristal Energi</span>
+                <span id="hud-crystals" class="font-heading font-bold text-sm text-spi-navy">0 / 1</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="mission-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Gerakkan ROBO-SPI maju menyusuri pulau langit, ambil kristal energi, dan masuk ke portal tujuan.
+          </p>
+
+          <!-- Progressive 2-Stage Hint Box -->
+          <div id="hint-box" class="hidden mt-3 rounded-xl bg-amber-50 border border-amber-300/85 p-3 text-xs sm:text-sm text-amber-950">
+            <div class="flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5" aria-hidden="true">💡</span>
+              <div class="flex-1">
+                <p id="hint-stage-label" class="font-heading font-bold text-amber-900 text-xs uppercase tracking-wide mb-0.5">
+                  Petunjuk Tahap 1 — Strategi Konsep
+                </p>
+                <p id="hint-text" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D THREE.JS WEBGL STAGE -->
+        <div class="relative bg-spi-navy rounded-2xl overflow-hidden border-2 border-spi-navy shadow-lg aspect-[4/3] sm:aspect-[16/10] w-full">
+          <div id="three-stage" class="w-full h-full" aria-label="Kanvas 3D Interaktif RoboRush"></div>
+
+          <!-- Top-Left Camera Presets & Tile Legend -->
+          <div class="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <!-- Camera Preset Pills -->
+            <div class="flex items-center gap-1 bg-spi-navy/85 backdrop-blur-md p-1 rounded-xl border border-white/15 pointer-events-auto">
+              <button
+                type="button"
+                data-cam-preset="isometric"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-bold bg-spi-blue text-white transition-colors"
+              >
+                Isometric
+              </button>
+              <button
+                type="button"
+                data-cam-preset="follow"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-semibold text-white/80 hover:text-white transition-colors"
+              >
+                Follow Robot
+              </button>
+              <button
+                type="button"
+                data-cam-preset="top"
+                class="cam-preset-btn min-h-[34px] px-2.5 rounded-lg text-[11px] font-heading font-semibold text-white/80 hover:text-white transition-colors"
+              >
+                Top-Down
+              </button>
+            </div>
+
+            <!-- Right Controls: 3D Drive Mode, Speed & Sound -->
+            <div class="flex items-center gap-1.5 pointer-events-auto">
+              <button
+                id="btn-drive-mode"
+                type="button"
+                aria-pressed="false"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-heading font-bold border border-white/20 backdrop-blur-md transition-colors flex items-center gap-1"
+                title="Kendalikan robot secara manual dengan keyboard (WASD / Panah / Spasi / E)"
+              >
+                <span>🕹️</span>
+                <span>3D Drive Mode</span>
+              </button>
+
+              <button
+                id="btn-speed"
+                type="button"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-heading font-bold border border-white/20 backdrop-blur-md transition-colors"
+                title="Kecepatan animasi"
+              >
+                1x
+              </button>
+
+              <button
+                id="btn-sound"
+                type="button"
+                aria-pressed="true"
+                class="min-h-[36px] px-2.5 rounded-xl bg-spi-navy/85 hover:bg-spi-navy text-white text-[11px] font-semibold border border-white/20 backdrop-blur-md transition-colors flex items-center gap-1"
+                title="Suara efek"
+              >
+                <span id="sound-icon" aria-hidden="true">🔊</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional 3D Drive Mode Touch/Keyboard HUD Overlay -->
+          <div id="drive-mode-hud" class="hidden absolute top-14 right-2.5 bg-spi-navy/90 backdrop-blur-md border border-spi-yellow/50 rounded-2xl p-2.5 text-white shadow-xl pointer-events-auto">
+            <p class="text-[10px] font-heading font-bold uppercase tracking-wider text-spi-yellow mb-1.5 text-center">
+              3D Manual Test Drive
+            </p>
+            <div class="grid grid-cols-3 gap-1 w-[132px] mx-auto">
+              <div></div>
+              <button type="button" data-drive-action="MOVE_FORWARD" class="h-9 rounded-lg bg-spi-blue hover:bg-spi-accent font-bold text-xs" title="Maju (W / ↑)">↑</button>
+              <div></div>
+              <button type="button" data-drive-action="TURN_LEFT" class="h-9 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-xs" title="Belok Kiri (A / ←)">↺</button>
+              <button type="button" data-drive-action="JUMP" class="h-9 rounded-lg bg-sky-500 hover:bg-sky-400 font-bold text-[10px]" title="Lompat (Spasi)">JUMP</button>
+              <button type="button" data-drive-action="TURN_RIGHT" class="h-9 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-xs" title="Belok Kanan (D / →)">↻</button>
+            </div>
+            <button type="button" data-drive-action="COLLECT" class="mt-1.5 w-full h-8 rounded-lg bg-spi-yellow text-spi-navy font-heading font-bold text-[11px]" title="Ambil Kristal (E)">
+              💎 Collect (E)
+            </button>
+            <p class="text-[10px] text-spi-light text-center mt-1">
+              Drag layar untuk orbit kamera
+            </p>
+          </div>
+
+          <!-- Bottom-Left Camera Orbit Hint -->
+          <div class="hidden sm:flex items-center gap-2 absolute bottom-14 left-2.5 pointer-events-none text-[11px] text-spi-light/85 bg-spi-navy/70 px-2.5 py-1 rounded-lg border border-white/10">
+            <span>🖱️ Drag: Orbit 3D</span>
+            <span>•</span>
+            <span>Scroll/Pinch: Zoom</span>
+          </div>
+
+          <!-- Bottom Diagnostic Status Banner -->
+          <div
+            id="status-banner"
+            role="status"
+            aria-live="polite"
+            class="absolute bottom-2.5 left-2.5 right-2.5 bg-spi-navy/90 backdrop-blur-md text-white border border-white/20 rounded-xl px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 shadow-md transition-all"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="status-message" class="font-medium truncate sm:whitespace-normal">
+                Susun blok kode di panel kanan, lalu tekan RUN untuk menjalankan robot 3D.
+              </span>
+            </div>
+            <span id="step-counter-badge" class="text-[11px] font-mono text-spi-light shrink-0">Siap</span>
+          </div>
+        </div>
+
+        <!-- PRIMARY EXECUTION CONTROLS BAR -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial">
+            <button
+              id="btn-run"
+              type="button"
+              class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-spi-blue hover:bg-spi-accent text-white font-heading font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl min-h-[46px] shadow-sm shadow-spi-blue/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-navy"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>RUN</span>
+            </button>
+
+            <button
+              id="btn-step"
+              type="button"
+              class="btn-game inline-flex items-center justify-center gap-1.5 bg-spi-surface hover:bg-blue-50 text-spi-navy border border-slate-300 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-blue"
+              title="Eksekusi satu langkah per klik untuk debugging visual"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+              <span>STEP</span>
+            </button>
+
+            <button
+              id="btn-reset"
+              type="button"
+              class="btn-game inline-flex items-center justify-center gap-1.5 bg-spi-surface hover:bg-slate-200/70 text-spi-navy border border-slate-300 font-heading font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-spi-blue"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>RESET</span>
+            </button>
+          </div>
+
+          <button
+            id="btn-hint"
+            type="button"
+            class="btn-game inline-flex items-center justify-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-heading font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl min-h-[46px] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+          >
+            <span>💡</span>
+            <span id="btn-hint-text">HINT (1/2)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (5 Cols): VISUAL BLOCK WORKSPACE & LIVE PYTHON SYNC -->
+      <aside class="lg:col-span-5 flex flex-col gap-3.5">
+
+        <!-- BLOCK CODING WORKSPACE -->
+        <div id="panel-blocks" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-heading font-bold text-base text-spi-navy flex items-center gap-2">
+              <span>🧩 Block Workspace</span>
+              <span id="block-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-spi-surface text-spi-blue border border-blue-200">
+                0 Blok
+              </span>
+            </h2>
+            <button
+              id="btn-clear-blocks"
+              type="button"
+              class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg min-h-[36px] transition-colors"
+            >
+              Hapus Semua
+            </button>
+          </div>
+
+          <!-- Active Insertion Target Bar -->
+          <div class="flex items-center justify-between gap-2 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 text-xs">
+            <span class="text-spi-navy font-medium">
+              Target Blok: <strong id="insertion-target-label" class="text-spi-blue">Program Utama</strong>
+            </span>
+            <button
+              id="btn-reset-target"
+              type="button"
+              class="hidden text-[11px] font-bold bg-spi-blue text-white px-2.5 py-1 rounded-lg hover:bg-spi-accent"
+            >
+              Ke Program Utama
+            </button>
+          </div>
+
+          <!-- Visual Command Palette -->
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Tambahkan Perintah:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="block-palette">
+              <button
+                type="button"
+                data-add-block="MOVE_FORWARD"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-spi-blue hover:bg-spi-accent text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>⬆️</span> <span>Move Forward</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="TURN_LEFT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>↺</span> <span>Turn Left</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="TURN_RIGHT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>↻</span> <span>Turn Right</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="JUMP"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>⤴️</span> <span>Jump</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="COLLECT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>💎</span> <span>Collect</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="REPEAT"
+                class="btn-game min-h-[42px] px-2 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1 shadow-xs"
+              >
+                <span>🔁</span> <span>Repeat (N)</span>
+              </button>
+
+              <button
+                type="button"
+                data-add-block="IF_BLUE"
+                class="btn-game col-span-2 sm:col-span-3 min-h-[42px] px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-heading font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <span>📡</span> <span>If Sensor == Blue (Then / Else)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nested Program Tree Container -->
+          <div
+            id="program-list"
+            class="min-h-[210px] max-h-[340px] overflow-y-auto thin-scrollbar bg-spi-surface rounded-xl border border-dashed border-slate-300 p-2.5 flex flex-col gap-2"
+            aria-label="Susunan Program Robot"
+          >
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- LIVE PYTHON CODE SYNC PANEL -->
+        <div id="panel-python" class="hidden lg:flex bg-[#07153B] text-white rounded-2xl border border-spi-navy p-3.5 sm:p-4 shadow-md flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-spi-yellow"></span>
+              <h2 class="font-heading font-bold text-sm text-white">
+                🐍 Live Python Code Sync
+              </h2>
+            </div>
+            <button
+              id="btn-copy-python"
+              type="button"
+              class="text-xs font-semibold bg-white/10 hover:bg-white/20 text-spi-light px-2.5 py-1.5 rounded-lg min-h-[34px] transition-colors"
+            >
+              Salin Kode
+            </button>
+          </div>
+          <p class="text-[11px] text-spi-light/85 leading-snug">
+            Terjemahan sintaks Python real-time dengan penyorotan baris aktif saat robot berjalan.
+          </p>
+          <pre
+            id="python-code-output"
+            class="font-mono text-xs sm:text-[13px] leading-relaxed bg-[#040E29] border border-white/10 rounded-xl p-3 overflow-x-auto thin-scrollbar max-h-[220px]"
+          ><code># Susun blok untuk melihat kode Python...</code></pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- POST-LEVEL MASTERY CHECK & REFLECTION MODAL                             -->
+  <!-- ======================================================================= -->
+  <div
+    id="modal-reflection"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reflection-modal-title"
+    class="hidden fixed inset-0 z-50 bg-spi-navy/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-center justify-center"
+  >
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-spi-navy via-[#0A2E8A] to-spi-blue text-white p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-bold bg-spi-yellow text-spi-navy">
+            🎉 Misi 3D Tuntas!
+          </span>
+          <span class="text-sm font-heading font-bold text-spi-yellow">
+            +100 XP
+          </span>
+        </div>
+        <h2 id="reflection-modal-title" class="font-heading font-bold text-xl sm:text-2xl">
+          Level 1 Selesai!
+        </h2>
+        <div class="mt-2">
+          <span id="modal-efficiency-badge" class="inline-block text-xs bg-white/15 border border-white/20 px-3 py-1 rounded-lg font-medium">
+            4 Blok Digunakan (Target Optimal: 4 Blok)
+          </span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 flex flex-col gap-4">
+        <div class="bg-spi-surface border border-blue-100 rounded-2xl p-4">
+          <p class="text-xs font-heading font-bold uppercase tracking-wider text-spi-blue mb-1">
+            Konsep Computational Thinking: <span id="modal-concept-name">Sequence</span>
+          </p>
+          <p id="modal-concept-explanation" class="text-sm text-slate-700 leading-relaxed">
+            Penjelasan konsep...
+          </p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading font-bold text-sm sm:text-base text-spi-navy">
+              🧠 Mastery Check (Buka Lencana Concept Mastery)
+            </h3>
+            <span id="modal-mastery-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+              Jawab untuk Mastery
+            </span>
+          </div>
+          <p id="modal-reflection-question" class="text-sm text-slate-700 font-medium mb-3">
+            Pertanyaan refleksi...
+          </p>
+          <div id="modal-reflection-options" class="flex flex-col gap-2"></div>
+          <div id="modal-reflection-feedback" class="hidden mt-3 rounded-xl p-3 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <button
+            id="btn-replay-level"
+            type="button"
+            class="btn-game min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 text-spi-navy font-heading font-semibold text-xs sm:text-sm hover:bg-slate-50"
+          >
+            Main Ulang Level
+          </button>
+          <button
+            id="btn-next-level"
+            type="button"
+            class="btn-game flex-1 sm:flex-initial min-h-[46px] px-5 py-2.5 rounded-xl bg-spi-blue hover:bg-spi-accent text-white font-heading font-bold text-xs sm:text-sm shadow-sm"
+          >
+            Lanjut ke Level Berikutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN APPLICATION LOGIC: 3D THREE.JS ENGINE, RUNTIME & UI                -->
+  <!-- ======================================================================= -->
+</body>
+</html>
