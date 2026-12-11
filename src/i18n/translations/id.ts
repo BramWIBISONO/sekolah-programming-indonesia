@@ -135,7 +135,7 @@ export const idTranslations: Record<string, string> = {
 
   // ─── Partner Logos ───────────────────────────────────────
   'partners.title': 'Dipercaya oleh Sekolah & Organisasi',
-  'partners.cta': 'Lihat Program Kemitraan →',
+  'partners.cta': 'Lihat Program Kemitraan',
 
   // ─── Find SPI ────────────────────────────────────────────
   'find.title': 'Temukan SPI di Dekat Anda',

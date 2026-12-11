@@ -41,7 +41,7 @@ export const HomepagePartnerLogosSection: React.FC<HomepagePartnerLogosSectionPr
   const marqueeItems = [...TRUSTED_SCHOOLS, ...TRUSTED_SCHOOLS, ...TRUSTED_SCHOOLS];
 
   return (
-    <section className="py-12 bg-[#F8FAFC] dark:bg-[#070D18] overflow-hidden relative border-y border-slate-100/50 dark:border-slate-800/50 transition-colors">
+    <section className="py-7 sm:py-12 bg-[#F8FAFC] dark:bg-[#070D18] overflow-hidden relative border-y border-slate-100/50 dark:border-slate-800/50 transition-colors">
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
@@ -72,29 +72,29 @@ export const HomepagePartnerLogosSection: React.FC<HomepagePartnerLogosSectionPr
         }
       `}</style>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#041A5A] tracking-tight">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-12 relative z-10">
+        <div className="max-w-3xl mx-auto sm:space-y-4 sm:text-center">
+          <h2 className="text-3xl sm:text-4xl font-black sm:font-extrabold text-[#041A5A] tracking-tight">
             {t('partners.title')}
           </h2>
-          <div className="w-20 h-1 bg-[#1870FF] mx-auto rounded-full" />
-          <p className="text-slate-500 text-sm sm:text-base font-semibold leading-relaxed">
+          <div className="hidden sm:block w-20 h-1 bg-[#1870FF] mx-auto rounded-full" />
+          <p className="hidden sm:block text-slate-500 text-sm sm:text-base font-semibold leading-relaxed">
             {t('partners.desc_long')}
           </p>
         </div>
 
         {/* Carousel Wrapper with fading masks at edges */}
-        <div className="relative w-full overflow-hidden py-4">
+        <div className="relative w-full overflow-hidden py-1 sm:py-4">
           {/* Gradient Masks */}
-          <div className="absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/90 to-transparent z-20 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#F8FAFC] via-[#F8FAFC]/90 to-transparent z-20 pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-8 sm:w-32 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/90 to-transparent z-20 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-8 sm:w-32 bg-gradient-to-l from-[#F8FAFC] via-[#F8FAFC]/90 to-transparent z-20 pointer-events-none" />
 
           {/* Marquee Content */}
-          <div className="flex w-max gap-6 animate-marquee marquee-container">
+          <div className="flex w-max gap-2.5 sm:gap-6 animate-marquee marquee-container">
             {marqueeItems.map((school, idx) => (
               <div 
                 key={`${school.name}-${idx}`} 
-                className="marquee-item flex-shrink-0 w-36 h-24 sm:w-44 sm:h-28 bg-[#FFFFFF] rounded-[20px] border border-[#DCE7F5] shadow-sm hover:shadow-[0_12px_30px_rgba(24, 112, 255,0.12)] hover:border-[#1870FF] hover:-translate-y-1 transition-all duration-250 p-6 flex items-center justify-center cursor-pointer"
+                className="marquee-item flex-shrink-0 w-[92px] h-16 sm:w-44 sm:h-28 bg-[#FFFFFF] rounded-xl sm:rounded-[20px] border border-[#DCE7F5] sm:shadow-sm hover:shadow-[0_12px_30px_rgba(24, 112, 255,0.12)] hover:border-[#1870FF] hover:-translate-y-1 transition-all duration-250 p-2.5 sm:p-6 flex items-center justify-center"
                 title={school.name}
               >
                 <img
@@ -110,10 +110,10 @@ export const HomepagePartnerLogosSection: React.FC<HomepagePartnerLogosSectionPr
         </div>
 
         {onNavigate && (
-          <div className="text-center pt-4">
+          <div className="sm:pt-4 sm:text-center">
             <button
               onClick={() => onNavigate('/partnership')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#1870FF] hover:text-[#0D47A1] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-bold text-[#1870FF] hover:text-[#0D47A1] transition-colors cursor-pointer group"
             >
               <span>{t('partners.cta')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

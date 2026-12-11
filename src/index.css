@@ -424,3 +424,8 @@ button:not(:disabled):not([aria-disabled='true']):active {
   .spi-skeleton, .spi-loading-bar::before { animation: none; }
   #spi-route-progress { display: none; }
 }
+
+/* Swipe rows on phones: snapping keeps the page margin, so the first card never sticks to the screen edge. */
+@media (max-width: 639px) {
+  :where(.snap-x) { scroll-padding-inline: 1rem; }
+}

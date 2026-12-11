@@ -12,7 +12,7 @@ export const faqTranslations: Record<string, TriText> = {
     zh: '了解有关 SPI、课程项目、教学方法及报名流程的常见问题解答。',
   },
   'faq.eyebrow': { id: 'FAQ', en: 'FAQ', zh: '常见问题' },
-  'faq.search': { id: 'Cari pertanyaan, misalnya "online" atau "biaya"', en: 'Search questions, e.g. "online" or "fees"', zh: '搜索问题，例如“线上”或“费用”' },
+  'faq.search': { id: 'Cari pertanyaan, misalnya biaya', en: 'Search questions, e.g. fees', zh: '搜索问题，例如费用' },
   'faq.cat.all': { id: 'Semua', en: 'All', zh: '全部' },
   'faq.cat.about': { id: 'Tentang SPI', en: 'About SPI', zh: '关于 SPI' },
   'faq.cat.program': { id: 'Program', en: 'Programs', zh: '课程' },

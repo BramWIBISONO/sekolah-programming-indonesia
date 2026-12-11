@@ -65,18 +65,18 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
   const pick = (i: number) => { setActive(i); stripRef.current?.scrollTo({ left: 0 }); };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="student-report-title" data-track-section="Contoh student report">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-[#1870FF]">Laporan perkembangan</p>
-        <h2 id="student-report-title" className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-[#041A5A] dark:text-white text-balance sm:text-4xl">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16" aria-labelledby="student-report-title" data-track-section="Contoh student report">
+      <div className="mx-auto max-w-2xl sm:text-center">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#1870FF] sm:font-black sm:tracking-[0.16em]">Laporan perkembangan</p>
+        <h2 id="student-report-title" className="mt-1.5 text-3xl font-black leading-tight sm:mt-2 sm:font-extrabold tracking-tight text-[#041A5A] dark:text-white text-balance sm:text-4xl">
           Contoh Student Report SPI
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-3 sm:text-lg">
           Di akhir setiap level, orang tua menerima laporan tertulis: proyek apa yang dibuat anak, seberapa kuat kemampuannya, dan materi apa yang siap ia pelajari berikutnya.
         </p>
       </div>
 
-      <div role="tablist" aria-label="Pilih contoh laporan" className="mx-auto mt-7 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-[#EEF3FF] p-1 dark:bg-white/10 [scrollbar-width:none]">
+      <div role="tablist" aria-label="Pilih contoh laporan" className="mt-4 flex w-fit max-w-full gap-1 sm:mx-auto sm:mt-7 overflow-x-auto rounded-full bg-[#EEF3FF] p-1 dark:bg-white/10 [scrollbar-width:none]">
         {REPORTS.map((r, i) => (
           <button
             key={r.id}
@@ -85,7 +85,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
             aria-selected={active === i}
             aria-controls="student-report-panel"
             onClick={() => pick(i)}
-            className={`shrink-0 rounded-full px-4 py-2.5 text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
+            className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-bold sm:px-4 sm:py-2.5 sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] ${
               active === i ? 'bg-white text-[#041A5A] shadow dark:bg-[#1870FF] dark:text-white' : 'text-slate-600 hover:text-[#041A5A] dark:text-slate-300'
             }`}
           >
@@ -94,12 +94,12 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
         ))}
       </div>
 
-      <div id="student-report-panel" role="tabpanel" className={`mt-6 overflow-hidden rounded-[28px] bg-gradient-to-br ${report.tone} p-5 sm:p-10 dark:from-[#0F1E3A] dark:to-[#0B1424]`}>
+      <div id="student-report-panel" role="tabpanel" className={`mt-3 overflow-hidden rounded-2xl bg-gradient-to-br ${report.tone} p-4 sm:mt-6 sm:rounded-[28px] sm:p-10 dark:from-[#0F1E3A] dark:to-[#0B1424]`}>
         {/* every page of the report, in order: a swipe row on phones, a scroll row with arrows on larger screens */}
         <div className="relative">
-          <ul ref={stripRef} aria-label={`Semua ${report.total} halaman laporan`} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
+          <ul ref={stripRef} aria-label={`Semua ${report.total} halaman laporan`} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:gap-4 sm:pb-3 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
             {pages.map((n) => (
-              <li key={`${report.id}-${n}`} className="w-[62%] shrink-0 snap-start min-[480px]:w-[44%] sm:w-[30%] lg:w-[23%]">
+              <li key={`${report.id}-${n}`} className="w-[42%] shrink-0 snap-start sm:w-[30%] lg:w-[23%]">
                 <button
                   type="button"
                   onClick={() => setZoom(n - 1)}
@@ -109,7 +109,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
                   <img
                     src={thumbPage(report.id, n)}
                     srcSet={`${thumbPage(report.id, n)} 360w, ${fullPage(report.id, n)} 900w`}
-                    sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 62vw"
+                    sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 42vw"
                     alt={`Student report SPI ${report.level}, halaman ${n} dari ${report.total}`}
                     width={360}
                     height={509}
@@ -119,7 +119,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
                   />
                   <span className="absolute bottom-2 right-2 grid size-9 place-items-center rounded-full bg-[#041A5A]/80 text-white opacity-90 transition-opacity group-hover:opacity-100"><ZoomIn className="size-4" aria-hidden="true" /></span>
                 </button>
-                <p className="mt-2 text-center text-sm font-bold tabular-nums text-[#041A5A] dark:text-slate-200">Halaman {n}</p>
+                <p className="mt-2 hidden text-center text-sm font-bold tabular-nums text-[#041A5A] sm:block dark:text-slate-200">Halaman {n}</p>
               </li>
             ))}
           </ul>
@@ -129,28 +129,28 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
             <button type="button" onClick={() => scrollStrip(1)} aria-label="Halaman berikutnya" className="grid size-10 cursor-pointer place-items-center rounded-full bg-white text-[#041A5A] shadow ring-1 ring-black/5 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"><ChevronRight className="size-5" aria-hidden="true" /></button>
           </div>
         </div>
-        <p className="mt-4 text-center text-sm font-bold text-[#041A5A] dark:text-white">{report.project}</p>
-        <div className="mt-4 flex justify-center">
+        <p className="mt-3 text-center text-[13px] font-bold text-[#041A5A] sm:mt-4 sm:text-sm dark:text-white">{report.project}</p>
+        <div className="mt-2.5 flex justify-center sm:mt-4">
           <button
             type="button"
             data-track={`Student report: buka lengkap ${report.id}`}
             onClick={() => setZoom(0)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#041A5A] px-6 text-[15px] font-extrabold text-white shadow-[0_14px_28px_-16px_rgba(4,26,90,0.8)] transition-colors hover:bg-[#0B2A7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1870FF] px-5 text-[13px] font-bold text-white transition-colors sm:min-h-12 sm:bg-[#041A5A] sm:px-6 sm:text-[15px] sm:font-extrabold sm:shadow-[0_14px_28px_-16px_rgba(4,26,90,0.8)] sm:hover:bg-[#0B2A7A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
           >
             <BookOpen className="size-5" aria-hidden="true" /> Baca dari halaman 1 ({report.total} halaman)
           </button>
         </div>
-        <p className="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">Laporan asli siswa SPI. Nama dan foto siswa disamarkan.</p>
+        <p className="mt-2 text-center text-[11.5px] text-slate-600 sm:mt-1 sm:text-xs sm:text-slate-500 dark:text-slate-400">Laporan asli siswa SPI. Nama dan foto siswa disamarkan.</p>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <ul className="grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 grid gap-6 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <ul className="grid max-sm:divide-y max-sm:divide-slate-100 max-sm:rounded-2xl max-sm:ring-1 max-sm:ring-slate-100 sm:grid-cols-3 sm:gap-3">
           {WHAT.map((w) => (
-            <li key={w.t} className="flex gap-3 rounded-2xl border border-[#E3EAF8] bg-white p-4 dark:border-white/10 dark:bg-[#0B1424]">
+            <li key={w.t} className="flex gap-3 px-4 py-3 sm:rounded-2xl sm:border sm:border-[#E3EAF8] sm:bg-white sm:p-4 sm:dark:border-white/10 sm:dark:bg-[#0B1424]">
               <FileText className="mt-0.5 size-5 shrink-0 text-[#1870FF]" aria-hidden="true" />
               <div>
-                <p className="font-extrabold text-[#041A5A] dark:text-white">{w.t}</p>
-                <p className="mt-0.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{w.d}</p>
+                <p className="text-[13.5px] font-bold text-[#041A5A] sm:text-base sm:font-extrabold dark:text-white">{w.t}</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">{w.d}</p>
               </div>
             </li>
           ))}
@@ -159,7 +159,7 @@ export const StudentReportSection: React.FC<{ onOpenTrial: () => void }> = ({ on
           type="button"
           data-track="Student report: coba kelas gratis"
           onClick={onOpenTrial}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-7 text-base font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(24,112,255,0.8)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
+          className="hidden min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1870FF] px-7 text-base sm:inline-flex font-extrabold text-white shadow-[0_14px_28px_-14px_rgba(24,112,255,0.8)] transition-colors hover:bg-[#1059D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2"
         >
           Coba Kelas Gratis <ArrowRight className="size-5" aria-hidden="true" />
         </button>

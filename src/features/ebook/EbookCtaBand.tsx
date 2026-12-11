@@ -13,8 +13,24 @@ export const EbookCtaBand: React.FC<{ onNavigate: (path: string) => void }> = ({
   const [open, setOpen] = useState(false);
   const go = (path: string) => { setOpen(false); onNavigate(path); };
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14" aria-labelledby="ebook-band-title" data-track-section="Ebook gratis">
-      <div className="relative grid items-center gap-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0B3FA8] via-[#1059D4] to-[#1870FF] px-6 pb-8 pt-10 text-white sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12 sm:p-12">
+    <section className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-14" aria-labelledby="ebook-band-title" data-track-section="Ebook gratis">
+      {/* Phones: book and text side by side on a light card */}
+      <div className="flex items-center gap-4 overflow-hidden rounded-2xl bg-[#EEF4FF] p-4 sm:hidden dark:bg-white/5">
+        <button type="button" onClick={() => setOpen(true)} aria-label={`Dapatkan ebook ${EBOOK.title}`} className="shrink-0 cursor-pointer pl-1">
+          <Book3D cover={EBOOK.coverSmall} alt={`Sampul ebook ${EBOOK.title}`} widthClass="w-[88px]" />
+        </button>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11.5px] font-bold text-[#1870FF]">{EBOOK.eyebrow}</p>
+          <h2 className="mt-0.5 text-[16px] font-black leading-tight text-[#041A5A] dark:text-white">{EBOOK.title}</h2>
+          <p className="mt-1 text-[12.5px] leading-snug text-slate-600 dark:text-slate-300">30 halaman, 6 aktivitas tanpa komputer.</p>
+          <div className="mt-3 flex items-center gap-3">
+            <button type="button" data-track="Ebook gratis (beranda HP): minta" onClick={() => setOpen(true)} className="h-10 cursor-pointer rounded-full bg-[#1870FF] px-4 text-[12.5px] font-bold text-white transition-transform active:scale-[0.98]">Minta ebook</button>
+            <button type="button" data-track="Ebook gratis (beranda HP): lihat isi" onClick={() => onNavigate('/ebook')} className="h-10 cursor-pointer text-[12.5px] font-bold text-[#1870FF]">Lihat isi</button>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative hidden items-center gap-8 overflow-hidden rounded-[28px] sm:grid bg-gradient-to-br from-[#0B3FA8] via-[#1059D4] to-[#1870FF] px-6 pb-8 pt-10 text-white sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-12 sm:p-12">
         <span aria-hidden="true" className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
         <span aria-hidden="true" className="absolute -bottom-28 right-10 h-72 w-72 rounded-full bg-[#FFC928]/15 blur-3xl" />
 

@@ -222,9 +222,28 @@ export const WhySPISection: React.FC = () => {
   };
 
   return (
-    <section id="why-spi-section" className="relative py-16 sm:py-24 bg-white dark:bg-[#070D18] overflow-hidden transition-colors">
+    <section id="why-spi-section" className="relative py-8 sm:py-24 bg-white dark:bg-[#070D18] overflow-hidden transition-colors">
       <div className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#EEF4FF] dark:bg-[#1870FF]/10 blur-3xl pointer-events-none" aria-hidden="true" />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Phones: three short reasons. The Think, Build, Innovate flow has its own section right after this one. */}
+      <div className="relative px-4 sm:hidden">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#1870FF]">{t('whyspi.eyebrow')}</p>
+        <h2 className="mt-1.5 text-[19px] font-black leading-snug text-[#041A5A] dark:text-white">{t('whyspi.title')}</h2>
+        <ul className="mt-4 space-y-2.5">
+          {POINTS.map(({ key, icon }) => (
+            <li key={key} className="flex items-start gap-3.5 rounded-2xl bg-[#F4F8FF] p-3.5 dark:bg-white/5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white dark:bg-white/10">
+                <SpiIcon name={icon} size={34} animate="none" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[14px] font-bold text-[#041A5A] dark:text-white">{t(`whyspi.${key}.title`)}</h3>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-400">{t(`whyspi.${key}.desc`)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="relative mx-auto hidden max-w-6xl px-4 sm:block sm:px-6 lg:px-8">
 
         {/* Statement: the CTA's blue rounded container, with the SPI Core illustration beside the text */}
         <div className="relative mb-10 overflow-hidden rounded-[28px] bg-[#1870FF] px-6 py-10 text-white shadow-[0_40px_80px_-40px_rgba(24,112,255,0.75)] sm:mb-14 sm:px-12 sm:py-14">

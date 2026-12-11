@@ -134,7 +134,7 @@ export const enTranslations: Record<string, string> = {
 
   // ─── Partner Logos ───────────────────────────────────────
   'partners.title': 'Trusted by Schools & Organizations',
-  'partners.cta': 'View Partnership Program →',
+  'partners.cta': 'View Partnership Program',
 
   // ─── Find SPI ────────────────────────────────────────────
   'find.title': 'Find SPI Near You',

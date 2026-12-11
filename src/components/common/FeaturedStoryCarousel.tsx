@@ -53,10 +53,10 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} onKeyDown={onKey} className="relative">
-      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-12 items-center">
         {/* Image on a blue stage: 16:9, so a poster fits without being cut */}
         <div className="lg:col-span-7 relative">
-          <div className="relative aspect-video rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1870FF] via-[#1463E6] to-[#0F56D1]">
+          <div className="relative aspect-video rounded-2xl sm:rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1870FF] via-[#1463E6] to-[#0F56D1]">
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <circle cx="360" cy="30" r="90" fill="#fff" opacity="0.08" />
               <circle cx="20" cy="260" r="110" fill="#fff" opacity="0.06" />
@@ -91,7 +91,7 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
         </div>
 
         {/* Story text */}
-        <div className="lg:col-span-5 min-h-[180px]" aria-live="polite">
+        <div className="lg:col-span-5 min-h-[132px] sm:min-h-[180px]" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}
@@ -99,16 +99,16 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="space-y-3"
+              className="space-y-1.5 sm:space-y-3"
             >
               {current.badge && (
-                <span className="inline-block text-xs font-black uppercase tracking-wider text-[#041A5A] bg-[#FFE38A] rounded-md px-2.5 py-1">
+                <span className="inline-block text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#041A5A] bg-[#FFE38A] rounded-md px-2.5 py-1">
                   {current.badge}
                 </span>
               )}
-              <h3 className="text-2xl sm:text-3xl font-black text-[#041A5A] leading-tight tracking-tight text-balance">{current.title}</h3>
-              {current.subtitle && <p className="text-sm sm:text-base font-bold text-[#1870FF]">{current.subtitle}</p>}
-              {current.description && <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{current.description}</p>}
+              <h3 className="text-[16px] sm:text-3xl font-black text-[#041A5A] leading-tight tracking-tight text-balance">{current.title}</h3>
+              {current.subtitle && <p className="text-[13px] sm:text-base font-bold text-[#1870FF]">{current.subtitle}</p>}
+              {current.description && <p className="text-[13px] sm:text-base text-slate-600 leading-relaxed">{current.description}</p>}
               {current.meta && <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{current.meta}</p>}
               {current.action && (
                 <button
@@ -123,7 +123,7 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-6 hidden items-center gap-3 sm:flex">
             <button type="button" onClick={() => go(index - 1)} aria-label={t('common.previous')} className={arrow}>
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -138,7 +138,7 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
       </div>
 
       {/* Thumbnail strip */}
-      <div ref={thumbsRef} className="mt-6 pt-2 flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 hide-scrollbar">
+      <div ref={thumbsRef} className="mt-2 sm:mt-6 pt-2 flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 hide-scrollbar">
         {items.map((item, i) => {
           const selected = i === index;
           return (
@@ -148,8 +148,8 @@ export const FeaturedStoryCarousel: React.FC<FeaturedStoryCarouselProps> = ({ it
               onClick={() => go(i)}
               aria-label={item.title}
               aria-current={selected ? 'true' : undefined}
-              className={`relative shrink-0 snap-start w-[44%] sm:w-[30%] lg:w-[calc((100%-4rem)/5)] aspect-video rounded-2xl overflow-hidden bg-[#0F56D1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2 ${
-                selected ? 'ring-4 ring-[#1870FF] ring-offset-2' : 'opacity-75 hover:opacity-100'
+              className={`relative shrink-0 snap-start w-[34%] sm:w-[30%] lg:w-[calc((100%-4rem)/5)] aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-[#0F56D1] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF] focus-visible:ring-offset-2 ${
+                selected ? 'ring-2 sm:ring-4 ring-[#1870FF] ring-offset-2' : 'opacity-75 hover:opacity-100'
               }`}
             >
               <img

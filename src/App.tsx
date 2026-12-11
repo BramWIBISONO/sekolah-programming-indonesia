@@ -16,7 +16,6 @@ import { WhatsAppButton } from './components/common/WhatsAppButton';
 import { LanguageProvider, useLanguage } from './i18n';
 import { ThemeProvider } from './utils/theme';
 import { SEO_PAGES, NOINDEX_PREFIXES, CANONICAL_OVERRIDES } from './constants/seo';
-import { PhoneCollapse } from './components/common/PhoneCollapse';
 import { startClickTracking, trackPageView } from './features/analytics/clickTracker';
 import { SPI_CONFIG } from './constants/config';
 import { getArticle } from './data/spiArticles';
@@ -250,7 +249,7 @@ function AppContent() {
                 <WhyCodingAISection />
             </LazyMount>
             <LazyMount>
-                <PhoneCollapse collapsedHeight={460}><WhySPISection /></PhoneCollapse>
+                <WhySPISection />
             </LazyMount>
 
             {/* 03. Think → Build → Innovate: Computational Thinking & Method Example */}

@@ -203,6 +203,8 @@ export const sectionTranslations: Record<string, TriText> = {
   'mhome.b4.eyebrow': { id: 'Karya siswa', en: 'Student work', zh: '学生作品' },
   'mhome.b4.title': { id: 'Belajar lewat proyek nyata', en: 'Learning through real projects', zh: '通过真实项目学习' },
   'mhome.b4.cta': { id: 'Lihat karya', en: 'See projects', zh: '查看作品' },
+  'mhome.menu.trial': { id: 'Coba gratis', en: 'Free trial', zh: '免费体验' },
+  'mhome.menu.classes': { id: 'Semua kelas', en: 'All classes', zh: '全部课程' },
   'mhome.menu.codeverse': { id: 'Game coding', en: 'Coding games', zh: '编程游戏' },
   'mhome.menu.locations': { id: 'Lokasi', en: 'Locations', zh: '分校' },
   'mhome.menu.events': { id: 'Acara', en: 'Events', zh: '活动' },
@@ -539,6 +541,7 @@ export const sectionTranslations: Record<string, TriText> = {
 
   // Achievements carousel (homepage)
   'ach.eyebrow': { id: 'Prestasi', en: 'Achievements', zh: '成就' },
+  'ach.all_short': { id: 'Lihat semua', en: 'See all', zh: '查看全部' },
   'ach.all': { id: 'Lihat semua prestasi', en: 'See all achievements', zh: '查看全部成就' },
   'ach.level.international': { id: 'Internasional', en: 'International', zh: '国际' },
   'ach.level.national': { id: 'Nasional', en: 'National', zh: '全国' },

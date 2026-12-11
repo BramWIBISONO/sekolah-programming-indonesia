@@ -25,6 +25,8 @@ const CATEGORIES: Array<{ key: CategoryKey; icon: React.ElementType }> = [
 
 /** Questions shown before "show all", so the section stays calm. */
 const FIRST_VIEW = 8;
+/** Phones start with fewer questions; "see all" opens the rest. */
+const PHONE_FIRST_VIEW = 5;
 
 export const FAQSection: React.FC = () => {
   const { t } = useLanguage();
@@ -74,7 +76,7 @@ export const FAQSection: React.FC = () => {
           </label>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
           {/* Categories: a sidebar on desktop, a scrolling chip row on phones */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div role="tablist" aria-label={t('faq.eyebrow')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:flex-col lg:gap-1 lg:rounded-3xl lg:bg-white lg:p-2 lg:ring-1 lg:ring-slate-100 dark:lg:bg-slate-900 dark:lg:ring-slate-800">
@@ -87,7 +89,7 @@ export const FAQSection: React.FC = () => {
                     type="button"
                     aria-selected={active}
                     onClick={() => pick(key)}
-                    className={`flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full px-4 py-2 text-sm font-bold transition lg:rounded-2xl lg:px-3 lg:py-2.5 ${active ? 'bg-[#1870FF] text-white shadow-[0_10px_24px_-14px_rgba(24,112,255,0.9)]' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#1870FF] lg:bg-transparent lg:ring-0 lg:hover:bg-[#F1F6FF] dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700'}`}
+                    className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-bold transition sm:gap-2.5 sm:px-4 sm:text-sm lg:rounded-2xl lg:px-3 lg:py-2.5 ${active ? 'bg-[#1870FF] text-white shadow-[0_10px_24px_-14px_rgba(24,112,255,0.9)]' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-[#1870FF] lg:bg-transparent lg:ring-0 lg:hover:bg-[#F1F6FF] dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700'}`}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{t(`faq.cat.${key}`)}</span>
@@ -108,23 +110,23 @@ export const FAQSection: React.FC = () => {
 
           {/* Questions */}
           <div>
-            <div key={category + q} className="spi-panel-in overflow-hidden rounded-3xl bg-white ring-1 ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
+            <div key={category + q} className="spi-panel-in overflow-hidden rounded-2xl bg-white ring-1 sm:rounded-3xl ring-slate-100 dark:bg-slate-900 dark:ring-slate-800">
               {visible.length === 0 && <p className="p-6 text-sm text-slate-500">{t('faq.none')}</p>}
               <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-                {visible.map((item) => {
+                {visible.map((item, i) => {
                   const open = openId === item.id;
                   const panelId = `${baseId}-${item.id}`;
                   return (
-                    <li key={item.id}>
+                    <li key={item.id} className={limited && i >= PHONE_FIRST_VIEW ? 'max-sm:hidden' : undefined}>
                       <h3>
                         <button
                           type="button"
                           aria-expanded={open}
                           aria-controls={panelId}
                           onClick={() => setOpenId(open ? null : item.id)}
-                          className="group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#F8FAFF] sm:px-6 dark:hover:bg-white/5"
+                          className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-[#F8FAFF] sm:gap-4 sm:px-6 sm:py-4 dark:hover:bg-white/5"
                         >
-                          <span className={`text-sm font-bold leading-snug sm:text-[15px] ${open ? 'text-[#1870FF]' : 'text-[#041A5A] dark:text-white'}`}>{item.question}</span>
+                          <span className={`min-w-0 text-sm font-bold leading-snug sm:text-[15px] ${open ? 'text-[#1870FF]' : 'text-[#041A5A] dark:text-white'}`}>{item.question}</span>
                           <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition ${open ? 'rotate-180 bg-[#1870FF] text-white' : 'bg-[#F1F6FF] text-[#1870FF] group-hover:bg-[#E3EDFF] dark:bg-white/10'}`}>
                             <ChevronDown className="h-4 w-4" aria-hidden="true" />
                           </span>
@@ -132,7 +134,7 @@ export const FAQSection: React.FC = () => {
                       </h3>
                       <div id={panelId} role="region" className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                         <div className="overflow-hidden">
-                          <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6 dark:text-slate-300">{item.answer}</p>
+                          <p className="px-4 pb-4 text-[13px] leading-relaxed text-slate-600 sm:px-6 sm:pb-5 sm:text-sm dark:text-slate-300">{item.answer}</p>
                         </div>
                       </div>
                     </li>

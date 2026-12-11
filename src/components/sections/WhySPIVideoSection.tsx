@@ -163,9 +163,9 @@ export const WhySPIVideoSection: React.FC<WhySPIVideoSectionProps> = ({ onOpenTr
   useParallax(sceneRef);
 
   return (
-    <section ref={sceneRef} className="relative overflow-hidden bg-[#1870FF]">
+    <section ref={sceneRef} className="relative overflow-hidden bg-white sm:bg-[#1870FF]">
       {/* Phones: the landscape is a band on top; desktop: it fills the section */}
-      <div className="absolute inset-x-0 top-0 h-[260px] sm:h-[360px] lg:h-full pointer-events-none">
+      <div className="absolute inset-x-0 top-0 hidden sm:block sm:h-[360px] lg:h-full pointer-events-none">
         <Landscape />
       </div>
 
@@ -178,21 +178,21 @@ export const WhySPIVideoSection: React.FC<WhySPIVideoSectionProps> = ({ onOpenTr
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute z-10 right-3 top-[92px] w-24 sm:right-[8%] sm:top-[150px] sm:w-36 lg:top-[96px] lg:right-[7%] lg:w-44 drop-shadow-[0_18px_24px_rgba(4,26,90,0.35)]"
+        className="absolute z-10 hidden sm:block sm:right-[8%] sm:top-[150px] sm:w-36 lg:top-[96px] lg:right-[7%] lg:w-44 drop-shadow-[0_18px_24px_rgba(4,26,90,0.35)]"
         loading="lazy"
         decoding="async"
       />
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[230px] sm:pt-[320px] lg:pt-[330px] pb-14 sm:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <div className="lg:col-span-5 lg:order-2 text-white space-y-4 lg:pb-6">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-[320px] lg:pt-[330px] pb-8 sm:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-end">
+          <div className="lg:col-span-5 lg:order-2 space-y-1.5 text-[#041A5A] sm:space-y-4 sm:text-white lg:pb-6">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-balance">{t('whykids.title')}</h2>
-            <p className="text-base sm:text-lg text-blue-50/90 leading-relaxed">{t('whykids.passion')}</p>
+            <p className="text-[13px] sm:text-lg text-slate-600 sm:text-blue-50/90 leading-relaxed">{t('whykids.passion')}</p>
             {onOpenTrial && (
               <button
                 type="button"
                 onClick={onOpenTrial}
-                className="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-white text-[#1870FF] font-bold text-sm sm:text-base shadow-lg hover:bg-blue-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
+                className="hidden sm:inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-white text-[#1870FF] font-bold text-sm sm:text-base shadow-lg hover:bg-blue-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
               >
                 {t('cta.free_trial')}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -203,10 +203,10 @@ export const WhySPIVideoSection: React.FC<WhySPIVideoSectionProps> = ({ onOpenTr
           <div className="lg:col-span-7 lg:order-1">
             <div className="[perspective:1400px]">
             <div
-              className="rounded-[24px] p-1.5 sm:p-2 bg-white/90 shadow-[0_40px_80px_-40px_rgba(4,26,90,0.7)]"
+              className="rounded-2xl sm:rounded-[24px] sm:p-2 sm:bg-white/90 sm:shadow-[0_40px_80px_-40px_rgba(4,26,90,0.7)]"
               style={{ transform: 'rotateY(calc(var(--px, 0) * 4deg)) rotateX(calc(var(--py, 0) * -3deg))', transition: 'transform 0.3s ease-out' }}
             >
-              <div className="rounded-[18px] overflow-hidden">
+              <div className="rounded-2xl sm:rounded-[18px] overflow-hidden">
                 <YouTubeEmbed
                   videoId={WHY_KIDS_VIDEO.id}
                   title={t('whykids.title')}

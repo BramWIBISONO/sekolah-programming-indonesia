@@ -150,11 +150,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.p>
 
             {/* CTA Buttons */}
-            <motion.div {...rise(0.24)} className="pt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+            <motion.div {...rise(0.24)} className="pt-1 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 id="hero-free-trial-btn"
                 onClick={onOpenTrial}
-                className="group relative overflow-hidden w-full sm:w-auto justify-center h-12 sm:h-14 px-8 bg-white text-[#1870FF] hover:bg-blue-50 font-bold text-sm sm:text-base rounded-2xl shadow-[0_18px_36px_-16px_rgba(2,18,70,0.62)] hover:shadow-[0_22px_40px_-16px_rgba(2,18,70,0.72)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
+                className="group relative overflow-hidden w-full sm:w-auto justify-center h-11 sm:h-14 px-3 sm:px-8 whitespace-nowrap bg-white text-[#1870FF] hover:bg-blue-50 font-bold text-sm sm:text-base rounded-2xl shadow-[0_18px_36px_-16px_rgba(2,18,70,0.62)] hover:shadow-[0_22px_40px_-16px_rgba(2,18,70,0.72)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1870FF]"
               >
                 <span className="absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-[#1870FF]/10 transition-transform duration-700 group-hover:translate-x-[420%]" aria-hidden="true" />
                 <span className="relative">{t('nav.trial')}</span>
@@ -164,7 +164,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 id="hero-explore-program-btn"
                 onClick={onExplorePrograms}
-                className="group w-full sm:w-auto justify-center h-12 sm:h-14 px-7 bg-white/10 hover:bg-white/20 backdrop-blur text-white font-bold text-sm sm:text-base rounded-2xl border border-white/60 transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="group w-full sm:w-auto justify-center h-11 sm:h-14 px-3 sm:px-7 whitespace-nowrap bg-white/10 hover:bg-white/20 backdrop-blur text-white font-bold text-sm sm:text-base rounded-2xl border border-white/60 transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>{t('hero.explore')}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

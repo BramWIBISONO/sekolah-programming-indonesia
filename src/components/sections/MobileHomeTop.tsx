@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  BadgeCheck, BookOpen, Briefcase, Gift, Handshake, Info, Trophy, CalendarDays, ChevronRight, Code2, Cpu, Gamepad2, MapPin, Newspaper, School, Search,
+  BadgeCheck, BookOpen, CalendarDays, ChevronRight, Gamepad2, Gift, Handshake, Info, LayoutGrid, MapPin, Newspaper, Search, Sparkles, Trophy,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { ASSETS } from '../../constants/assets';
@@ -30,10 +30,10 @@ export const MobileHomeTop: React.FC<Props> = ({ onOpenTrial, onNavigate }) => {
   ];
 
   const menu = [
-    { icon: Code2, label: 'SPI Core', go: () => onNavigate('/program/spi-core') },
-    { icon: Briefcase, label: 'SPI Lab', go: () => onNavigate('/program/spi-lab') },
-    { icon: Cpu, label: 'Engineering', go: () => onNavigate('/program/spi-engineering') },
-    { icon: School, label: 'InSchool', go: () => onNavigate('/program/spi-inschool') },
+    { icon: Sparkles, label: t('mhome.menu.trial'), go: onOpenTrial },
+    { icon: LayoutGrid, label: t('mhome.menu.classes'), go: () => onNavigate('/classes') },
+    { icon: BookOpen, label: 'Ebook', go: () => onNavigate('/ebook') },
+    { icon: Trophy, label: t('mhome.more.projects'), go: () => onNavigate('/projects') },
     { icon: Gamepad2, label: t('mhome.menu.codeverse'), go: () => onNavigate('/discover') },
     { icon: MapPin, label: t('mhome.menu.locations'), go: () => scrollToId('find-spi-section') },
     { icon: CalendarDays, label: t('mhome.menu.events'), go: () => onNavigate('/acara') },

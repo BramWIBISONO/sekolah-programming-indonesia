@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ASSETS } from '../../constants/assets';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { YouTubeEmbed } from '../common/YouTubeEmbed';
 import { useLanguage } from '../../i18n';
-import { ListTree, LayoutGrid, EyeOff, Waypoints, Search, Brain, Hammer, Lightbulb, Trophy } from 'lucide-react';
+import { ListTree, LayoutGrid, EyeOff, Waypoints, Search, Brain, Hammer, Lightbulb, Trophy, type LucideIcon } from 'lucide-react';
 
-const FLOW_STEPS = [
-  { icon: Search, title: 'Rasa Ingin Tahu', desc: 'Menstimulasi pertanyaan mendasar anak terhadap dunia di sekitarnya.' },
+const FLOW_STEPS: { icon: LucideIcon; title: string; short?: string; desc: string }[] = [
+  { icon: Search, title: 'Rasa Ingin Tahu', short: 'Ingin tahu', desc: 'Menstimulasi pertanyaan mendasar anak terhadap dunia di sekitarnya.' },
   { icon: Brain, title: 'Think', desc: 'Menguraikan masalah (decomposition) dan merancang pola logika pemecahan.' },
   { icon: Hammer, title: 'Build', desc: 'Merakit logika ke dalam kode atau sirkuit robotika secara bertahap.' },
   { icon: Lightbulb, title: 'Innovate', desc: 'Menguji, mencari kesalahan (debugging), dan menyempurnakan fitur.' },
@@ -15,6 +15,7 @@ const FLOW_STEPS = [
 
 export const ComputationalThinkingSection: React.FC = () => {
   const { t } = useLanguage();
+  const [step, setStep] = useState(0);
 
   const concepts = [
     { key: 'decomposition', icon: ListTree },
@@ -29,26 +30,39 @@ export const ComputationalThinkingSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Phones: the five stages as one quiet list card */}
-        <div className="mb-10 sm:hidden">
+        {/* Phones: the five stages in one row; tapping a stage shows what happens in it */}
+        <div className="mb-9 sm:hidden">
           <p className="text-xs font-bold uppercase tracking-widest text-[#1870FF]">Alur belajar SPI</p>
-          <h3 className="mt-1.5 text-[19px] font-black leading-snug text-[#041A5A]">Dari rasa ingin tahu menjadi karya nyata</h3>
-          <ol className="mt-4 divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-100">
-            {FLOW_STEPS.map((step, i) => {
-              const Icon = step.icon;
+          <h3 className="mt-1.5 text-[19px] font-black leading-snug text-[#041A5A] text-balance">Dari rasa ingin tahu menjadi karya nyata</h3>
+          <div role="tablist" aria-label="Tahap belajar SPI" className="relative mt-4 grid grid-cols-5">
+            <span aria-hidden="true" className="absolute left-[10%] right-[10%] top-[21px] h-0.5 rounded-full bg-[#DCE7FB]" />
+            <span aria-hidden="true" className="absolute left-[10%] top-[21px] h-0.5 w-[80%] origin-left rounded-full bg-[#1870FF] transition-transform duration-300 ease-out" style={{ transform: `scaleX(${step / (FLOW_STEPS.length - 1)})` }} />
+            {FLOW_STEPS.map((s, i) => {
+              const Icon = s.icon;
+              const on = i === step;
               return (
-                <li key={step.title} className="flex items-start gap-3 px-3.5 py-3">
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${i === FLOW_STEPS.length - 1 ? 'bg-[#FFF4CC] text-[#B7791F]' : 'bg-[#EEF4FF] text-[#1870FF]'}`}>
-                    <Icon className="size-[18px]" aria-hidden="true" />
+                <button
+                  key={s.title}
+                  type="button"
+                  role="tab"
+                  id={`flow-tab-${i}`}
+                  aria-selected={on}
+                  aria-controls="flow-panel"
+                  onClick={() => setStep(i)}
+                  className="relative flex cursor-pointer flex-col items-center gap-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1870FF]"
+                >
+                  <span className={`grid size-11 place-items-center rounded-full ring-4 ring-white transition-colors duration-200 ${i <= step ? 'bg-[#1870FF] text-white' : 'bg-[#EEF4FF] text-[#1870FF]'}`}>
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-[13.5px] font-bold text-[#041A5A]"><span className="mr-1.5 text-[#1870FF]">{i + 1}.</span>{step.title}</p>
-                    <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">{step.desc}</p>
-                  </div>
-                </li>
+                  <span className={`text-center text-[11px] leading-tight ${on ? 'font-bold text-[#1870FF]' : 'font-medium text-slate-600'}`}>{s.short ?? s.title}</span>
+                </button>
               );
             })}
-          </ol>
+          </div>
+          <div key={step} id="flow-panel" role="tabpanel" aria-labelledby={`flow-tab-${step}`} className="spi-panel-in mt-3.5 rounded-2xl bg-[#F4F8FF] px-4 py-3">
+            <p className="text-[13.5px] font-bold text-[#041A5A]">{FLOW_STEPS[step].title}</p>
+            <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-600">{FLOW_STEPS[step].desc}</p>
+          </div>
         </div>
 
         {/* Filosofi Belajar Visual Flow: Rasa ingin tahu → Think → Build → Innovate → Karya nyata */}
@@ -90,14 +104,14 @@ export const ComputationalThinkingSection: React.FC = () => {
         </div>
 
         {/* Phones: heading → video → concepts. Desktop: heading + concepts left, media right. */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-20 gap-y-8 lg:gap-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-20 gap-y-4 sm:gap-y-8 lg:gap-y-10">
 
-          <div className="space-y-4 lg:col-start-1 lg:row-start-1">
+          <div className="space-y-1.5 sm:space-y-4 lg:col-start-1 lg:row-start-1">
             <p className="text-xs sm:text-sm font-bold text-[#1870FF] uppercase tracking-widest">{t('ct.eyebrow')}</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#041A5A] leading-[1.1] tracking-tight text-balance">
               {t('ct.title')}
             </h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">{t('ct.desc')}</p>
+            <p className="text-slate-600 text-[13px] sm:text-lg leading-relaxed max-w-xl">{t('ct.desc')}</p>
           </div>
 
           <div className="space-y-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">

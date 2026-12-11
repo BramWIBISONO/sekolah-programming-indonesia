@@ -135,7 +135,7 @@ export const zhTranslations: Record<string, string> = {
 
   // ─── Partner Logos ───────────────────────────────────────
   'partners.title': '受到学校和机构的信赖',
-  'partners.cta': '查看合作项目 →',
+  'partners.cta': '查看合作项目',
 
   // ─── Find SPI ────────────────────────────────────────────
   'find.title': '寻找附近的SPI',
