@@ -52,7 +52,7 @@ export const FAQSection: React.FC = () => {
   const pick = (key: CategoryKey) => { setCategory(key); setShowAll(false); };
 
   return (
-    <section id="faq-section" className="scroll-mt-20 bg-[#F6F8FC] py-14 sm:py-20 dark:bg-[#070D18]">
+    <section id="faq-section" className="scroll-mt-20 bg-[#F6F8FC] py-8 sm:py-20 dark:bg-[#070D18]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + search */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

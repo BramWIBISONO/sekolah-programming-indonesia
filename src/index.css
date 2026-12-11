@@ -429,3 +429,9 @@ button:not(:disabled):not([aria-disabled='true']):active {
 @media (max-width: 639px) {
   :where(.snap-x) { scroll-padding-inline: 1rem; }
 }
+
+/* Touch feedback: buttons give way slightly under the finger, as in an app. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :where(main button) { transition: scale .15s ease-out; }
+  main button:active:not(:disabled) { scale: .98; }
+}

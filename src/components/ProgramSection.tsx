@@ -20,9 +20,9 @@ interface ProgramCard {
 /** One colour per product: the illustration's backdrop, the tag and the button. */
 const TONES: Record<ProgramCard['key'], { bg: string; ink: string }> = {
   core: { bg: 'from-[#DCEBFF] to-[#B9D5FF]', ink: '#1870FF' },
-  lab: { bg: 'from-[#EDE7FF] to-[#D5C8FF]', ink: '#6D4AFF' },
-  engineering: { bg: 'from-[#FFEBDD] to-[#FFD2B3]', ink: '#E8590C' },
-  inschool: { bg: 'from-[#DDF7EC] to-[#B7EBD4]', ink: '#0E9F6E' },
+  lab: { bg: 'from-[#DCEBFF] to-[#B9D5FF]', ink: '#1870FF' },
+  engineering: { bg: 'from-[#DCEBFF] to-[#B9D5FF]', ink: '#1870FF' },
+  inschool: { bg: 'from-[#DCEBFF] to-[#B9D5FF]', ink: '#1870FF' },
 };
 
 export const ProgramSection: React.FC<ProgramSectionProps> = ({ onSelectProgram, onOpenTrial }) => {

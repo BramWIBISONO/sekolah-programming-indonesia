@@ -128,21 +128,21 @@ export const ComputationalThinkingSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Concepts: swipeable on phones, 2×2 grid from sm up */}
-          <ul className="lg:col-start-1 lg:row-start-2 flex sm:grid sm:grid-cols-2 gap-4 lg:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 hide-scrollbar">
+          {/* Concepts: a compact 2×2 grid on phones (no swiping needed), roomy cards from sm up */}
+          <ul className="lg:col-start-1 lg:row-start-2 grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6">
             {concepts.map((concept) => {
               const Icon = concept.icon;
               return (
                 <li
                   key={concept.key}
-                  className="group w-[72%] shrink-0 snap-start sm:w-auto bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-[#1870FF]/20 transition-all duration-300 flex flex-col"
+                  className="group min-w-0 bg-[#F4F8FF] sm:bg-white p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl sm:border border-slate-100 sm:shadow-sm sm:hover:shadow-xl hover:border-[#1870FF]/20 transition-all duration-300 flex flex-col"
                 >
-                  <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-3 sm:mb-5 bg-[#EEF4FF] text-[#1870FF] transition-transform group-hover:scale-110 group-hover:rotate-3">
+                  <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-2.5 sm:mb-5 bg-white sm:bg-[#EEF4FF] text-[#1870FF] transition-transform group-hover:scale-110 group-hover:rotate-3">
                     <Icon className="w-[18px] h-[18px] sm:w-7 sm:h-7" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[15px] sm:text-lg font-bold text-[#041A5A] mb-1.5 sm:mb-2">{t(`ct.${concept.key}`)}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-3">{t(`ct.${concept.key}_desc`)}</p>
-                  <div className="mt-auto rounded-xl bg-[#F4F8FF] p-3">
+                  <h3 className="text-[13.5px] sm:text-lg font-bold leading-snug text-[#041A5A] mb-1 sm:mb-2">{t(`ct.${concept.key}`)}</h3>
+                  <p className="text-[12px] sm:text-sm text-slate-600 leading-relaxed sm:mb-3">{t(`ct.${concept.key}_desc`)}</p>
+                  <div className="mt-auto hidden rounded-xl bg-[#F4F8FF] p-3 sm:block">
                     <p className="text-[11px] font-bold text-[#1870FF] uppercase tracking-wider mb-0.5">{t('ct.example_label')}</p>
                     <p className="text-xs text-slate-600 leading-relaxed">{t(`ct.${concept.key}_example`)}</p>
                   </div>

@@ -26,7 +26,9 @@ const prefersManualPlayback = () => {
   if (typeof window === 'undefined') return false;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  return Boolean(reducedMotion || saveData);
+  // Phones show the thumbnail first: no black loading box while scrolling, and no mobile data used until a tap.
+  const phone = window.matchMedia?.('(max-width: 639px)').matches;
+  return Boolean(reducedMotion || saveData || phone);
 };
 
 const sendPlayerCommand = (iframe: HTMLIFrameElement | null, func: 'playVideo' | 'pauseVideo') => {
